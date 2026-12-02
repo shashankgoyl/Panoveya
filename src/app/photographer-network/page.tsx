@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Join the 360° Photographer Network",
   description:
-    "360° and virtual tour photographers in India: register your interest in the PanoVeya network with your location, experience and equipment.",
+    "360° and virtual tour photographers in India: register your interest in the SpotVibe network with your location, experience and equipment.",
   path: "/photographer-network",
 });
 
@@ -73,7 +73,7 @@ export default function PhotographerNetworkPage() {
         ]}
         eyebrow="Photographer network"
         title="Turn Your 360° Skills Into Opportunities."
-        intro="PanoVeya is building a nationwide network of trained 360° photographers to serve hotels, restaurants, venues and property across India. Register your interest and be considered for future assignments in your area."
+        intro="SpotVibe is building a nationwide network of trained 360° photographers to serve hotels, restaurants, venues and property across India. Register your interest and be considered for future assignments in your area."
       >
         <ButtonLink href="#apply" size="lg">
           Apply to Join the Network

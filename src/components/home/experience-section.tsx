@@ -39,7 +39,7 @@ export function ExperienceSection() {
             description={
               <>
                 These are genuine 360° panoramas you can explore right here. They&apos;re sample scenes
-                (CC0 imagery from Poly Haven), not PanoVeya client projects — they show how your own
+                (CC0 imagery from Poly Haven), not SpotVibe client projects — they show how your own
                 space could be experienced online.
               </>
             }

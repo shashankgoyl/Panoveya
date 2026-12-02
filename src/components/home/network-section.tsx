@@ -22,7 +22,7 @@ export function NetworkSection() {
             Turn Your 360° Skills Into Opportunities.
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
-            PanoVeya is building a nationwide network of trained 360° photographers. Register your
+            SpotVibe is building a nationwide network of trained 360° photographers. Register your
             interest with your location and equipment, and we&apos;ll consider you for future
             assignments as we grow into new cities and towns.
           </p>

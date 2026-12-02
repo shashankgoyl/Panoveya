@@ -1,7 +1,7 @@
 import type { ServiceSlug } from "./route-slugs";
 
 /**
- * Services offered by PanoVeya.
+ * Services offered by SpotVibe.
  *
  * `status` must stay honest:
  *  - "available": offered from launch.
@@ -143,11 +143,11 @@ export const servicePages: ServicePage[] = [
     shortTitle: "360° Virtual Tours",
     metaTitle: "360° Virtual Tours for Businesses in India",
     metaDescription:
-      "Branded, interactive 360° virtual tours for hotels, restaurants, venues, property and retail. Professional capture, hotspots and website embedding by PanoVeya.",
+      "Branded, interactive 360° virtual tours for hotels, restaurants, venues, property and retail. Professional capture, hotspots and website embedding by SpotVibe.",
     eyebrow: "Core service",
     headline: "Interactive 360° virtual tours that live on your website",
     intro:
-      "A 360° virtual tour lets people look around your space in every direction and move between rooms from their phone or computer. PanoVeya plans the route through your space, captures it with professional 360° equipment, and assembles a branded tour you can embed on your website and share in your marketing.",
+      "A 360° virtual tour lets people look around your space in every direction and move between rooms from their phone or computer. SpotVibe plans the route through your space, captures it with professional 360° equipment, and assembles a branded tour you can embed on your website and share in your marketing.",
     status: "available",
     definition: {
       question: "What is a 360° virtual tour?",
@@ -238,11 +238,11 @@ export const servicePages: ServicePage[] = [
     shortTitle: "Google Maps Virtual Tours",
     metaTitle: "Google Maps & Street View–Compatible 360° Tours",
     metaDescription:
-      "360° photography of your business captured to Google's published specifications, ready to add to Google Maps and your Business Profile. Honest guidance from PanoVeya.",
+      "360° photography of your business captured to Google's published specifications, ready to add to Google Maps and your Business Profile. Honest guidance from SpotVibe.",
     eyebrow: "Visibility service",
     headline: "Let people look inside your business straight from Google Maps",
     intro:
-      "Many customers first meet your business on Google Maps. PanoVeya captures 360° imagery of your interior and entrance to the specifications Google publishes for user-contributed 360° photos, and helps you publish it through Google's own tools. We are an independent studio and are not affiliated with or endorsed by Google.",
+      "Many customers first meet your business on Google Maps. SpotVibe captures 360° imagery of your interior and entrance to the specifications Google publishes for user-contributed 360° photos, and helps you publish it through Google's own tools. We are an independent studio and are not affiliated with or endorsed by Google.",
     status: "available",
     definition: {
       question: "How is a Google Maps tour different from a website virtual tour?",
@@ -297,7 +297,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "Are you Google-certified or a Google partner?",
         answer:
-          "No. PanoVeya is an independent business. We are not affiliated with, endorsed by or certified by Google.",
+          "No. SpotVibe is an independent business. We are not affiliated with, endorsed by or certified by Google.",
       },
       {
         question: "Will 360° photos improve my Google ranking?",
@@ -325,11 +325,11 @@ export const servicePages: ServicePage[] = [
     shortTitle: "3D Virtual Tours",
     metaTitle: "3D Virtual Tours, Digital Twins & Floor Plans",
     metaDescription:
-      "Understand when a 3D digital twin or floor-plan experience is worth it for property, venues and large spaces. Scoped on request by PanoVeya.",
+      "Understand when a 3D digital twin or floor-plan experience is worth it for property, venues and large spaces. Scoped on request by SpotVibe.",
     eyebrow: "Advanced capture — scoped on request",
     headline: "3D digital twins and floor-plan experiences for complex spaces",
     intro:
-      "Some projects need more than panoramas: buyers want to understand how rooms connect, and event planners need to picture layouts. A 3D digital twin is a measured model of a space that can be explored from a dollhouse or floor-plan view. PanoVeya scopes these projects individually because the right approach depends on the size of the space, the equipment and platform involved, and how you plan to use the result.",
+      "Some projects need more than panoramas: buyers want to understand how rooms connect, and event planners need to picture layouts. A 3D digital twin is a measured model of a space that can be explored from a dollhouse or floor-plan view. SpotVibe scopes these projects individually because the right approach depends on the size of the space, the equipment and platform involved, and how you plan to use the result.",
     status: "on-request",
     definition: {
       question: "What is a 3D digital twin of a building?",

@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Contact & Free Quote",
   description:
-    "Request a free, no-obligation quote for a 360° virtual tour of your hotel, restaurant, venue, property, showroom or campus. PanoVeya serves businesses across India.",
+    "Request a free, no-obligation quote for a 360° virtual tour of your hotel, restaurant, venue, property, showroom or campus. SpotVibe serves businesses across India.",
   path: "/contact",
 });
 
@@ -99,7 +99,7 @@ export default function ContactPage() {
               <Camera aria-hidden className="size-6 text-mint-300" />
               <h2 className="mt-3 font-semibold">Are you a 360° photographer?</h2>
               <p className="mt-2 text-sm text-slate-300">
-                Use our separate application form to register your interest in the PanoVeya network.
+                Use our separate application form to register your interest in the SpotVibe network.
               </p>
               <Link
                 href="/photographer-network#apply"

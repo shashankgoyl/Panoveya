@@ -1,5 +1,5 @@
 /**
- * Central site settings for PanoVeya.
+ * Central site settings for SpotVibe.
  *
  * Every piece of company information shown on the website (contact details,
  * social profiles, brand copy) is read from this file. Update it here once and
@@ -27,13 +27,13 @@ export type SocialLink = {
 };
 
 export const siteConfig = {
-  name: "PanoVeya",
-  legalName: null as string | null, // e.g. "PanoVeya Technologies Pvt. Ltd." once registered
+  name: "SpotVibe",
+  legalName: null as string | null, // e.g. "SpotVibe Technologies Pvt. Ltd." once registered
   tagline: "Experience Every Space Before You Arrive.",
   mission:
     "Help people experience physical places digitally and help businesses turn online visitors into real customers.",
   description:
-    "PanoVeya is an Indian startup creating immersive 360° virtual tours for hotels, restaurants, wedding venues, real estate, retail and institutions, and building a nationwide network of professional 360° photographers.",
+    "SpotVibe is an Indian startup creating immersive 360° virtual tours for hotels, restaurants, wedding venues, real estate, retail and institutions, and building a nationwide network of professional 360° photographers.",
   url: resolveSiteUrl(),
   locale: "en_IN",
   country: "India",
@@ -63,7 +63,7 @@ export const siteConfig = {
     { label: "X (Twitter)", href: null },
   ] satisfies SocialLink[] as SocialLink[],
 
-  /** Optional handle for Twitter/X card metadata, e.g. "@panoveya". */
+  /** Optional handle for Twitter/X card metadata, e.g. "@spotvibe". */
   twitterHandle: null as string | null,
 } as const;
 

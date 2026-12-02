@@ -1,8 +1,8 @@
-# PanoVeya — Website (Level 1)
+# SpotVibe — Website (Level 1)
 
 **Experience Every Space Before You Arrive.**
 
-PanoVeya is an Indian startup creating immersive 360° virtual tours for businesses and building a
+SpotVibe is an Indian startup creating immersive 360° virtual tours for businesses and building a
 nationwide network of professional 360° photographers. This repository is the Level 1 marketing and
 lead-generation website: it explains the services, demonstrates a genuine 360° viewer, and collects
 business enquiries and photographer applications.
@@ -70,9 +70,9 @@ See `.env.example` for the full annotated list.
 
 | Variable                 | Required          | Purpose                                                              |
 | ------------------------ | ----------------- | -------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`   | Yes in production | Canonical domain, e.g. `https://www.panoveya.com` (no trailing `/`)  |
+| `NEXT_PUBLIC_SITE_URL`   | Yes in production | Canonical domain, e.g. `https://www.spotvibe.com` (no trailing `/`)  |
 | `RESEND_API_KEY`         | For forms         | Server-only Resend API key                                           |
-| `LEAD_NOTIFICATION_FROM` | For forms         | Sender on your verified domain, e.g. `PanoVeya Leads <leads@…>`      |
+| `LEAD_NOTIFICATION_FROM` | For forms         | Sender on your verified domain, e.g. `SpotVibe Leads <leads@…>`      |
 | `LEAD_NOTIFICATION_TO`   | For forms         | Recipient(s) for new leads, comma-separated                          |
 
 Secrets are only read on the server (`src/lib/leads/*` imports `server-only`) and are never sent to
@@ -128,7 +128,7 @@ social: [
   { label: "LinkedIn",  href: "https://www.linkedin.com/company/yourcompany" },
   ...
 ],
-legalName: "PanoVeya Technologies Pvt. Ltd.",  // once registered
+legalName: "SpotVibe Technologies Pvt. Ltd.",  // once registered
 twitterHandle: "@yourhandle",
 ```
 
@@ -139,7 +139,7 @@ add one only once a verified business address exists.
 ## Connect the email provider (Resend)
 
 1. Create an account at <https://resend.com>.
-2. **Domains → Add Domain** (e.g. `panoveya.com`) and add the DNS records Resend shows at your
+2. **Domains → Add Domain** (e.g. `spotvibe.com`) and add the DNS records Resend shows at your
    domain registrar. Wait until the domain shows **Verified**.
 3. **API Keys → Create API Key** with "Sending access". Copy it (starts with `re_`).
 4. Set `RESEND_API_KEY`, `LEAD_NOTIFICATION_FROM` (an address on the verified domain) and
@@ -178,10 +178,10 @@ Add an entry to `services.ts`, `industries.ts` or `insights.ts` **and** add its 
 ```bash
 git init
 git add .
-git commit -m "PanoVeya website — Level 1"
+git commit -m "SpotVibe website — Level 1"
 git branch -M main
 # Create an empty repository on github.com first (no README/licence), then:
-git remote add origin https://github.com/<your-username>/panoveya.git
+git remote add origin https://github.com/<your-username>/spotvibe.git
 git push -u origin main
 ```
 
@@ -189,7 +189,7 @@ Before every push: `npm run check`.
 
 ## Deploy to Vercel
 
-1. Sign in at <https://vercel.com> with GitHub → **Add New… → Project** → import `panoveya`.
+1. Sign in at <https://vercel.com> with GitHub → **Add New… → Project** → import `spotvibe`.
 2. Framework preset: **Next.js** (auto-detected). Leave build/output settings at their defaults.
 3. Add environment variables (**Settings → Environment Variables**): `NEXT_PUBLIC_SITE_URL`,
    `RESEND_API_KEY`, `LEAD_NOTIFICATION_FROM`, `LEAD_NOTIFICATION_TO`.
@@ -198,10 +198,10 @@ Before every push: `npm run check`.
 
 ## Custom domain & canonical URL
 
-1. In Vercel: **Project → Settings → Domains → Add** `panoveya.com` and `www.panoveya.com`.
+1. In Vercel: **Project → Settings → Domains → Add** `spotvibe.com` and `www.spotvibe.com`.
 2. Add the DNS records Vercel shows at your registrar. Pick one primary host (e.g. `www`) and let
    Vercel redirect the other to it.
-3. Set `NEXT_PUBLIC_SITE_URL` to exactly that primary origin (e.g. `https://www.panoveya.com`) and
+3. Set `NEXT_PUBLIC_SITE_URL` to exactly that primary origin (e.g. `https://www.spotvibe.com`) and
    **redeploy** — canonical tags, Open Graph URLs, the sitemap and structured data use it.
 
 ## After launch: verify and submit the sitemap

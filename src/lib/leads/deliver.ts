@@ -41,7 +41,7 @@ function renderText(lead: Lead, receivedAt: string) {
     ...lead.fields.map((f) => `${f.label}: ${f.value || "—"}`),
     "",
     `Received: ${receivedAt}`,
-    "Sent from the PanoVeya website.",
+    "Sent from the SpotVibe website.",
   ].join("\n");
 }
 
