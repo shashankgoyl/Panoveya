@@ -13,7 +13,7 @@ import waterfront from "@/assets/images/waterfront-architecture.jpg";
  * Ordinary photos will look distorted and must never be listed here.
  *
  * The sample scenes below are CC0 panoramas from Poly Haven (polyhaven.com),
- * tonemapped for the web. They are concept demos, not PanoVeya client work.
+ * tonemapped for the web. They are concept demos, not SpotVibe client work.
  * Replace or extend them with your own captures — if the list is empty,
  * the site shows a configuration fallback instead of a viewer.
  */

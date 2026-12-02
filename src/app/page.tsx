@@ -17,7 +17,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: `${siteConfig.name} — 360° Virtual Tours for Hotels, Venues & Businesses in India`,
   description:
-    "PanoVeya creates immersive 360° virtual tours for hotels, restaurants, wedding venues, real estate, retail and institutions in India. Get a free quote.",
+    "SpotVibe creates immersive 360° virtual tours for hotels, restaurants, wedding venues, real estate, retail and institutions in India. Get a free quote.",
   path: "/",
   absoluteTitle: true,
 });

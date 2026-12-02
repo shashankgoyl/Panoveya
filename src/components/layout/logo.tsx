@@ -40,7 +40,7 @@ export function Logo({
     >
       <LogoMark />
       <span>
-        Pano<span className={tone === "light" ? "text-mint-300" : "text-mint-700"}>Veya</span>
+        Spot<span className={tone === "light" ? "text-mint-300" : "text-mint-700"}>Vibe</span>
       </span>
     </Link>
   );

@@ -19,7 +19,7 @@ export function GET() {
     `Mission: ${siteConfig.mission}`,
     `Country: ${siteConfig.country}`,
     "",
-    "Notes: PanoVeya is independent and not affiliated with Google. Portfolio items on the website are labelled concept demos until client projects are published. No guaranteed results are offered.",
+    "Notes: SpotVibe is independent and not affiliated with Google. Portfolio items on the website are labelled concept demos until client projects are published. No guaranteed results are offered.",
     "",
     "## Services",
     ...serviceSummaries.map((s) => `- ${s.title} (${serviceStatusLabel[s.status]}): ${s.summary}`),

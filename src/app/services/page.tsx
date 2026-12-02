@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "360° Virtual Tour Services",
   description:
-    "PanoVeya's virtual tour services: Google Maps–ready 360° imagery, branded website tours, 360° photography, hotspots, multi-room walkthroughs and 3D digital twins.",
+    "SpotVibe's virtual tour services: Google Maps–ready 360° imagery, branded website tours, 360° photography, hotspots, multi-room walkthroughs and 3D digital twins.",
   path: "/services",
 });
 

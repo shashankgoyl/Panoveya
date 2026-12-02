@@ -55,7 +55,7 @@ export default async function OpengraphImage() {
               <circle cx="35.2" cy="14.4" r="3.2" fill="#3ee6c7" />
             </svg>
             <div style={{ display: "flex", fontSize: 44, fontWeight: 700, color: "#fff" }}>
-              Pano<span style={{ color: "#7ff0da" }}>Veya</span>
+              Spot<span style={{ color: "#7ff0da" }}>Vibe</span>
             </div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", maxWidth: 720 }}>

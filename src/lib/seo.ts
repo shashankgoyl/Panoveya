@@ -5,7 +5,7 @@ type PageMetaInput = {
   title: string;
   description: string;
   path: string;
-  /** Use the full title as-is instead of applying the "| PanoVeya" template. */
+  /** Use the full title as-is instead of applying the "| SpotVibe" template. */
   absoluteTitle?: boolean;
   type?: "website" | "article";
   publishedTime?: string;

@@ -163,7 +163,7 @@ export function PhotographerApplicationForm({ fallback }: { fallback: FallbackCo
         error={errors.consent}
         label={
           <>
-            I agree that PanoVeya may store my details and contact me about photography
+            I agree that SpotVibe may store my details and contact me about photography
             opportunities, as described in the{" "}
             <Link href="/privacy" className="font-semibold text-mint-700 underline underline-offset-2">
               privacy policy

@@ -183,7 +183,7 @@ export function BusinessEnquiryForm({ fallback }: { fallback: FallbackContact })
         error={errors.consent}
         label={
           <>
-            I agree that PanoVeya may contact me by email or phone about this enquiry, as described
+            I agree that SpotVibe may contact me by email or phone about this enquiry, as described
             in the{" "}
             <Link href="/privacy" className="font-semibold text-mint-700 underline underline-offset-2">
               privacy policy
@@ -197,7 +197,7 @@ export function BusinessEnquiryForm({ fallback }: { fallback: FallbackContact })
         <SubmitAlert
           outcome={outcome}
           fallback={fallback}
-          mailtoSubject="Business enquiry for PanoVeya"
+          mailtoSubject="Business enquiry for SpotVibe"
           mailtoBody={summary}
         />
       </div>

@@ -43,7 +43,7 @@ export const industries: Industry[] = [
       "Multi-room 360° virtual tours for hotels, resorts, homestays and boutique stays. Show room categories, amenities and event spaces before guests book.",
     headline: "Show guests their stay before they book it",
     intro:
-      "Guests compare properties on photos that are often cropped, wide-angle or out of date. A multi-room virtual tour lets them look around each room category, follow the route from reception to the pool, and see your restaurant and event spaces in context. PanoVeya captures hotels, resorts, homestays and boutique stays, and builds tours you can use on your website, in sales enquiries and with event clients.",
+      "Guests compare properties on photos that are often cropped, wide-angle or out of date. A multi-room virtual tour lets them look around each room category, follow the route from reception to the pool, and see your restaurant and event spaces in context. SpotVibe captures hotels, resorts, homestays and boutique stays, and builds tours you can use on your website, in sales enquiries and with event clients.",
     customerQuestions: [
       "How big is the room, and what's the view from the window?",
       "What's the difference between the deluxe room and the suite?",
@@ -108,7 +108,7 @@ export const industries: Industry[] = [
       "Show your restaurant or café's ambience, seating and private dining through a 360° virtual tour on Google Maps and your website.",
     headline: "Let diners feel the ambience before they reserve",
     intro:
-      "Diners choose a restaurant for the food and the atmosphere. Menus and plated photos show the first; a 360° tour shows the second. PanoVeya captures your dining room, terraces, private areas and entrance so people know whether you're right for a date night, a family lunch or a group celebration.",
+      "Diners choose a restaurant for the food and the atmosphere. Menus and plated photos show the first; a 360° tour shows the second. SpotVibe captures your dining room, terraces, private areas and entrance so people know whether you're right for a date night, a family lunch or a group celebration.",
     customerQuestions: [
       "Is it suitable for a date, a family meal or a large group?",
       "Is there outdoor or rooftop seating?",
@@ -171,7 +171,7 @@ export const industries: Industry[] = [
       "360° virtual tours for wedding venues, banquet halls, lawns and event spaces. Help families and planners explore layouts and capacities remotely.",
     headline: "Help couples and planners explore every function space",
     intro:
-      "Wedding decisions involve families, planners and guests who are often in different cities. A virtual tour lets everyone explore the banquet hall, lawns, mandap area, bridal rooms, parking and entrance without arranging multiple site visits. PanoVeya captures venues so people can understand layouts and picture each function before they commit.",
+      "Wedding decisions involve families, planners and guests who are often in different cities. A virtual tour lets everyone explore the banquet hall, lawns, mandap area, bridal rooms, parking and entrance without arranging multiple site visits. SpotVibe captures venues so people can understand layouts and picture each function before they commit.",
     customerQuestions: [
       "Will the hall accommodate our guest list comfortably?",
       "Where would the stage, mandap, dining and dance floor go?",
@@ -236,7 +236,7 @@ export const industries: Industry[] = [
       "360° and 3D virtual tours for property listings, show flats and commercial spaces. Help buyers, tenants and NRI investors understand layouts remotely.",
     headline: "Help buyers understand a property before the site visit",
     intro:
-      "Listing photos rarely show how rooms connect or how much light a home gets. A virtual tour lets buyers and tenants walk through a property at their own pace, which is especially useful for out-of-town and NRI buyers. PanoVeya works with agents, owners and developers on resale homes, rentals, show flats and commercial spaces.",
+      "Listing photos rarely show how rooms connect or how much light a home gets. A virtual tour lets buyers and tenants walk through a property at their own pace, which is especially useful for out-of-town and NRI buyers. SpotVibe works with agents, owners and developers on resale homes, rentals, show flats and commercial spaces.",
     customerQuestions: [
       "How do the rooms connect, and how big do they feel?",
       "Which direction does the balcony face, and what's the view?",
@@ -360,7 +360,7 @@ export const industries: Industry[] = [
       "360° virtual campus tours for schools, colleges, coaching institutes and training centres. Show classrooms, labs, hostels and facilities to students and parents.",
     headline: "A campus visit for every applicant, wherever they live",
     intro:
-      "Parents and students increasingly shortlist institutions online, often from other cities. A virtual campus tour shows classrooms, labs, libraries, hostels, sports grounds and transport areas so families can understand the environment before admissions visits. PanoVeya captures schools, colleges, coaching institutes and training centres with attention to privacy and safeguarding.",
+      "Parents and students increasingly shortlist institutions online, often from other cities. A virtual campus tour shows classrooms, labs, libraries, hostels, sports grounds and transport areas so families can understand the environment before admissions visits. SpotVibe captures schools, colleges, coaching institutes and training centres with attention to privacy and safeguarding.",
     customerQuestions: [
       "What are the classrooms, labs and library like?",
       "What are the hostel rooms and mess facilities like?",

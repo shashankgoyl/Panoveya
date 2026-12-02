@@ -10,7 +10,7 @@ export const faqs: Faq[] = [
   {
     question: "How is it different from Google Maps Street View?",
     answer:
-      "360° imagery on Google Maps is hosted and displayed by Google inside its own interface, with no custom branding or clickable links. A website virtual tour is hosted for your own site and can include your branding, hotspots, information panels and enquiry buttons. Many businesses use both. PanoVeya is independent and not affiliated with Google.",
+      "360° imagery on Google Maps is hosted and displayed by Google inside its own interface, with no custom branding or clickable links. A website virtual tour is hosted for your own site and can include your branding, hotspots, information panels and enquiry buttons. Many businesses use both. SpotVibe is independent and not affiliated with Google.",
   },
   {
     question: "Can the tour be embedded on my website?",

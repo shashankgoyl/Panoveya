@@ -17,7 +17,7 @@ export const photographerCta: NavItem = {
 };
 
 export const companyLinks: NavItem[] = [
-  { label: "About PanoVeya", href: "/about" },
+  { label: "About SpotVibe", href: "/about" },
   { label: "Photographer Network", href: "/photographer-network" },
   { label: "Insights", href: "/insights" },
   { label: "Pricing", href: "/#pricing" },

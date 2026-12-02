@@ -9,9 +9,9 @@ import { siteConfig } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About PanoVeya",
+  title: "About SpotVibe",
   description:
-    "PanoVeya is an Indian startup creating 360° virtual tours for businesses and building a nationwide network of 360° photographers. Our mission, principles and roadmap.",
+    "SpotVibe is an Indian startup creating 360° virtual tours for businesses and building a nationwide network of 360° photographers. Our mission, principles and roadmap.",
   path: "/about",
 });
 
@@ -57,7 +57,7 @@ const roadmap = [
     items: [
       "Photographer onboarding and quality standards",
       "Client project tracking",
-      "Hosted tours managed by PanoVeya",
+      "Hosted tours managed by SpotVibe",
     ],
   },
   {
@@ -129,7 +129,7 @@ export default function AboutPage() {
             id="roadmap-heading"
             tone="dark"
             eyebrow="Roadmap"
-            title="Where PanoVeya is heading"
+            title="Where SpotVibe is heading"
             description="Only the first column is available today. Later phases are plans, not commitments, and may change based on what our clients need."
           />
           <ol className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -161,7 +161,7 @@ export default function AboutPage() {
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-ink-500">
             Sample panoramas and the stills derived from them are CC0 (public domain) assets from Poly
-            Haven, used as concept demos. They are not PanoVeya client projects.
+            Haven, used as concept demos. They are not SpotVibe client projects.
           </p>
           <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
             {panoramaScenes.map((s) => (

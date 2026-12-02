@@ -29,7 +29,7 @@ export function Hero() {
             Before They Arrive.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
-            Turn your physical space into an immersive digital experience. PanoVeya helps hotels,
+            Turn your physical space into an immersive digital experience. SpotVibe helps hotels,
             restaurants, venues and businesses showcase their spaces through interactive 360° virtual
             tours.
           </p>

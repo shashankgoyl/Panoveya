@@ -149,7 +149,7 @@ export const articles: Article[] = [
       },
       {
         type: "note",
-        text: "PanoVeya is an independent studio and is not affiliated with, endorsed by or certified by Google.",
+        text: "SpotVibe is an independent studio and is not affiliated with, endorsed by or certified by Google.",
       },
     ],
     related: [
@@ -214,7 +214,7 @@ export const articles: Article[] = [
       },
       {
         type: "note",
-        text: "PanoVeya shares a tailored version of this checklist with every client before their shoot.",
+        text: "SpotVibe shares a tailored version of this checklist with every client before their shoot.",
       },
     ],
     related: [
