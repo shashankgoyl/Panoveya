@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 import banquetBalcony from "@/assets/images/banquet-hall-balcony.jpg";
 import cafeCorner from "@/assets/images/cafe-corner.jpg";
+import cafeCornerNight from "@/assets/images/cafe-corner-night.jpg";
 import eventStage from "@/assets/images/event-hall-stage.jpg";
 import garden from "@/assets/images/garden-courtyard.jpg";
 import loft from "@/assets/images/heritage-loft.jpg";
@@ -27,6 +28,19 @@ export type PanoramaHotspot = {
   body: string;
 };
 
+/**
+ * Optional second capture of the same space in different lighting, e.g. a
+ * night or low-light shoot. When present the viewer shows a Day / Night switch.
+ * Shoot both from the same tripod position so the view lines up when switching.
+ */
+export type PanoramaLightingVariant = {
+  src: string;
+  poster: StaticImageData;
+  posterAlt: string;
+  /** Shown under the viewer while this lighting is selected. */
+  note: string;
+};
+
 export type PanoramaScene = {
   id: string;
   label: string;
@@ -39,6 +53,8 @@ export type PanoramaScene = {
   defaultYaw: number;
   defaultPitch?: number;
   hotspots: PanoramaHotspot[];
+  /** Night / low-light capture of the same space, if one exists. */
+  night?: PanoramaLightingVariant;
   credit: { label: string; href: string };
 };
 
@@ -67,6 +83,12 @@ export const panoramaScenes: PanoramaScene[] = [
         body: "Navigation points can take visitors upstairs to the next scene.",
       },
     ],
+    night: {
+      src: "/panoramas/cafe-night.jpg",
+      poster: cafeCornerNight,
+      posterAlt: "The same café corner in the evening, lit by a warm birdcage wall lamp",
+      note: "Night view for this demo is a simulated low-light edit of the daytime panorama. For clients we shoot a real second capture after dark from the same spot.",
+    },
     credit: { label: "Comfy Café — Poly Haven (CC0)", href: "https://polyhaven.com/a/comfy_cafe" },
   },
   {

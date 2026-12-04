@@ -4,12 +4,24 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Viewer as PsvViewer } from "@photo-sphere-viewer/core";
 import type { MarkersPlugin as PsvMarkersPlugin } from "@photo-sphere-viewer/markers-plugin";
-import { AlertTriangle, Hand, Info, Loader2, Move3d, RotateCcw } from "lucide-react";
+import { AlertTriangle, Hand, Info, Loader2, Moon, Move3d, RotateCcw, Sun } from "lucide-react";
 import type { PanoramaScene } from "@/content/panoramas";
 import { cn } from "@/lib/utils";
 import { OPEN_SCENE_EVENT, type OpenSceneDetail } from "./panorama-events";
 
 type Status = "idle" | "loading" | "ready" | "error";
+type Lighting = "day" | "night";
+
+/** The image, poster and caption to show for a scene in the chosen lighting. */
+function viewFor(scene: PanoramaScene, lighting: Lighting) {
+  const night = lighting === "night" ? scene.night : undefined;
+  return {
+    src: night?.src ?? scene.src,
+    poster: night?.poster ?? scene.poster,
+    posterAlt: night?.posterAlt ?? scene.posterAlt,
+    caption: `${scene.label}${scene.night ? (night ? " · Night" : " · Day") : ""} — concept demo`,
+  };
+}
 
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -39,6 +51,9 @@ function toMarkers(scene: PanoramaScene) {
 
 export function PanoramaExperience({ scenes }: { scenes: PanoramaScene[] }) {
   const [activeId, setActiveId] = useState(scenes[0]?.id);
+  const [lighting, setLighting] = useState<Lighting>("day");
+  // Mirrors `lighting` for callbacks that must not be re-created on every switch.
+  const lightingRef = useRef<Lighting>("day");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -47,6 +62,13 @@ export function PanoramaExperience({ scenes }: { scenes: PanoramaScene[] }) {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   const active = scenes.find((s) => s.id === activeId) ?? scenes[0];
+  const activeLighting: Lighting = active?.night ? lighting : "day";
+  const view = active ? viewFor(active, activeLighting) : null;
+
+  const applyLighting = (next: Lighting) => {
+    lightingRef.current = next;
+    setLighting(next);
+  };
 
   const start = useCallback(async (scene: PanoramaScene) => {
     if (viewerRef.current || !containerRef.current) return;
@@ -60,11 +82,12 @@ export function PanoramaExperience({ scenes }: { scenes: PanoramaScene[] }) {
     try {
       const { Viewer, MarkersPlugin } = await import("./psv-loader");
       if (!containerRef.current) return;
+      const initial = viewFor(scene, lightingRef.current);
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const viewer = new Viewer({
         container: containerRef.current,
-        panorama: scene.src,
-        caption: `${scene.label} — concept demo`,
+        panorama: initial.src,
+        caption: initial.caption,
         defaultYaw: `${scene.defaultYaw}deg`,
         defaultPitch: `${scene.defaultPitch ?? 0}deg`,
         defaultZoomLvl: 30,
@@ -106,10 +129,12 @@ export function PanoramaExperience({ scenes }: { scenes: PanoramaScene[] }) {
       setActiveId(scene.id);
       const viewer = viewerRef.current;
       if (viewer) {
+        // Keep Night selected when moving between scenes that both have it.
+        const next = viewFor(scene, lightingRef.current);
         markersRef.current?.clearMarkers();
-        await viewer.setPanorama(scene.src, {
+        await viewer.setPanorama(next.src, {
           position: { yaw: `${scene.defaultYaw}deg`, pitch: `${scene.defaultPitch ?? 0}deg` },
-          caption: `${scene.label} — concept demo`,
+          caption: next.caption,
           zoom: 30,
         });
         markersRef.current?.setMarkers(toMarkers(scene));
@@ -142,6 +167,27 @@ export function PanoramaExperience({ scenes }: { scenes: PanoramaScene[] }) {
     [],
   );
 
+  /** Swap between the day and night captures while keeping the visitor's current view. */
+  const switchLighting = async (next: Lighting) => {
+    if (!active?.night || next === activeLighting) return;
+    applyLighting(next);
+    const viewer = viewerRef.current;
+    if (!viewer) return;
+    const target = viewFor(active, next);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try {
+      markersRef.current?.clearMarkers();
+      await viewer.setPanorama(target.src, {
+        caption: target.caption,
+        showLoader: false,
+        transition: reduceMotion ? false : { speed: 700, rotation: false, effect: "fade" },
+      });
+      markersRef.current?.setMarkers(toMarkers(active));
+    } catch {
+      // A newer switch interrupted this one; the latest request wins.
+    }
+  };
+
   const retry = () => {
     viewerRef.current?.destroy();
     viewerRef.current = null;
@@ -149,7 +195,7 @@ export function PanoramaExperience({ scenes }: { scenes: PanoramaScene[] }) {
     if (active) void start(active);
   };
 
-  if (!active) return null;
+  if (!active || !view) return null;
 
   return (
     <div ref={sectionRef} className="grid gap-6 lg:grid-cols-[1fr_17rem]">
@@ -162,14 +208,50 @@ export function PanoramaExperience({ scenes }: { scenes: PanoramaScene[] }) {
             ref={containerRef}
             className={cn("absolute inset-0", status === "idle" && "pointer-events-none")}
             role="application"
-            aria-label={`Interactive 360° view: ${active.label}. Drag or swipe to look around.`}
+            aria-label={`Interactive 360° view: ${active.label}${active.night ? `, ${activeLighting} lighting` : ""}. Drag or swipe to look around.`}
           />
+
+          {active.night && (
+            <div
+              role="group"
+              aria-label="Lighting"
+              className="absolute top-3 left-3 z-10 inline-flex rounded-full bg-midnight-950/75 p-1 shadow-lg ring-1 ring-white/15 backdrop-blur sm:top-4 sm:left-4"
+            >
+              {(
+                [
+                  { mode: "day", label: "Day", Icon: Sun },
+                  { mode: "night", label: "Night", Icon: Moon },
+                ] as const
+              ).map(({ mode, label, Icon }) => {
+                const selected = activeLighting === mode;
+                return (
+                  <button
+                    key={mode}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => void switchLighting(mode)}
+                    className={cn(
+                      "inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold transition",
+                      selected
+                        ? mode === "day"
+                          ? "bg-amber-300 text-midnight-950"
+                          : "bg-indigo-400 text-midnight-950"
+                        : "text-slate-200 hover:bg-white/10 hover:text-white",
+                    )}
+                  >
+                    <Icon aria-hidden className="size-4" />
+                    {label} mode
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {status !== "ready" && (
             <div className="absolute inset-0">
               <Image
-                src={active.poster}
-                alt={active.posterAlt}
+                src={view.poster}
+                alt={view.posterAlt}
                 fill
                 sizes="(min-width: 1024px) 60vw, 100vw"
                 placeholder="blur"
@@ -262,6 +344,13 @@ export function PanoramaExperience({ scenes }: { scenes: PanoramaScene[] }) {
                     className="h-10 w-14 shrink-0 rounded-md object-cover"
                   />
                   <span className="font-medium">{scene.label}</span>
+                  {scene.night && (
+                    <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-white/8 px-2 py-0.5 text-[0.7rem] font-semibold text-slate-300 ring-1 ring-white/10">
+                      <Sun aria-hidden className="size-3" />
+                      <Moon aria-hidden className="size-3" />
+                      <span className="sr-only">Day and night views</span>
+                    </span>
+                  )}
                 </button>
               </li>
             );
@@ -274,6 +363,16 @@ export function PanoramaExperience({ scenes }: { scenes: PanoramaScene[] }) {
               <strong className="text-white">{active.label}.</strong> {active.description}
             </span>
           </p>
+          {active.night && (
+            <p className="mt-3 flex items-start gap-2 border-t border-white/8 pt-3 text-xs text-slate-400">
+              <Moon aria-hidden className="mt-0.5 size-3.5 shrink-0 text-indigo-300" />
+              <span>
+                <span className="font-semibold text-slate-200">Day &amp; Night views.</span> Switch the lighting
+                with the toggle on the viewer to see how the space feels after dark.{" "}
+                {activeLighting === "night" && active.night.note}
+              </span>
+            </p>
+          )}
           {active.hotspots.length > 0 && (
             <ul className="mt-3 space-y-1.5 border-t border-white/8 pt-3 text-xs text-slate-400">
               {active.hotspots.map((h) => (
