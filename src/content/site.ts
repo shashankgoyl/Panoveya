@@ -41,12 +41,15 @@ export const siteConfig = {
   foundingYear: 2026,
 
   contact: {
-    /** Public enquiry email. Placeholder until a real inbox exists. */
-    email: null as string | null,
+    /** Public enquiry email. */
+    email: "spotvibe360@gmail.com" as string | null,
     /** Public phone number with country code, e.g. "+91 98xxxxxxx". */
-    phone: "+91 79063 38849" as string | null,
+    phone: "+91 93184 19914" as string | null,
     /** WhatsApp number in international format without "+", e.g. "9198xxxxxxxx". */
-    whatsapp: "917906338849" as string | null,
+    whatsapp: "919318419914" as string | null,
+    /** Message pre-filled in WhatsApp when a visitor taps a WhatsApp button. */
+    whatsappGreeting:
+      "Hi SpotVibe! I found you on your website and I'm interested in a 360° virtual tour for my business. Could you share more details?",
     /** Registered or office address. Leave null unless verified. */
     address: null as string | null,
     /** Short statement about service coverage shown on contact pages. */
@@ -70,6 +73,13 @@ export const siteConfig = {
 export const hasContactEmail = () => Boolean(siteConfig.contact.email);
 export const activeSocialLinks = () =>
   siteConfig.social.filter((s): s is { label: string; href: string } => Boolean(s.href));
+
+/** wa.me link for the public WhatsApp number, with an optional pre-filled message. */
+export function whatsappUrl(text: string = siteConfig.contact.whatsappGreeting) {
+  const number = siteConfig.contact.whatsapp;
+  if (!number) return null;
+  return `https://wa.me/${number}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+}
 
 export function absoluteUrl(path = "/") {
   return `${siteConfig.url}${path.startsWith("/") ? path : `/${path}`}`;

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Camera, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BusinessEnquiryForm } from "@/components/forms/business-enquiry-form";
 import { PageHero } from "@/components/layout/page-hero";
-import { siteConfig } from "@/content/site";
+import { siteConfig, whatsappUrl } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -81,7 +81,7 @@ export default function ContactPage() {
                 </ContactRow>
                 {contact.whatsapp && (
                   <ContactRow icon={MessageCircle} label="WhatsApp">
-                    <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer">
+                    <a href={whatsappUrl() ?? undefined} target="_blank" rel="noopener noreferrer">
                       Chat on WhatsApp
                     </a>
                   </ContactRow>

@@ -3,7 +3,7 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { companyLinks, legalLinks } from "@/content/navigation";
 import { industries } from "@/content/industries";
 import { servicePages } from "@/content/services";
-import { activeSocialLinks, siteConfig } from "@/content/site";
+import { activeSocialLinks, siteConfig, whatsappUrl } from "@/content/site";
 import { Logo } from "./logo";
 
 async function CopyrightYear() {
@@ -107,12 +107,12 @@ export function SiteFooter() {
               <li className="flex gap-2.5">
                 <MessageCircle aria-hidden className="mt-0.5 size-4 shrink-0 text-mint-400" />
                 <a
-                  href={`https://wa.me/${contact.whatsapp}`}
+                  href={whatsappUrl() ?? undefined}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white"
                 >
-                  WhatsApp
+                  Chat on WhatsApp
                 </a>
               </li>
             )}
