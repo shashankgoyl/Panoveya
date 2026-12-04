@@ -1,11 +1,20 @@
 import type { StaticImageData } from "next/image";
 import banquetBalcony from "@/assets/images/banquet-hall-balcony.jpg";
+import banquetBalconyNight from "@/assets/images/banquet-hall-balcony-night.jpg";
 import cafeCorner from "@/assets/images/cafe-corner.jpg";
 import cafeCornerNight from "@/assets/images/cafe-corner-night.jpg";
 import eventStage from "@/assets/images/event-hall-stage.jpg";
+import eventStageNight from "@/assets/images/event-hall-stage-night.jpg";
 import garden from "@/assets/images/garden-courtyard.jpg";
+import gardenNight from "@/assets/images/garden-courtyard-night.jpg";
 import loft from "@/assets/images/heritage-loft.jpg";
+import loftNight from "@/assets/images/heritage-loft-night.jpg";
 import waterfront from "@/assets/images/waterfront-architecture.jpg";
+import waterfrontNight from "@/assets/images/waterfront-architecture-night.jpg";
+
+/** Shared note: the demo night views are edits, not real after-dark captures. */
+const SIMULATED_NIGHT_NOTE =
+  "Night views in this demo are simulated lighting edits of the daytime panoramas. For clients we shoot a real second capture after dark from the same spot.";
 
 /**
  * 360° scenes available to the interactive viewer.
@@ -87,7 +96,7 @@ export const panoramaScenes: PanoramaScene[] = [
       src: "/panoramas/cafe-night.jpg",
       poster: cafeCornerNight,
       posterAlt: "The same café corner in the evening, lit by a warm birdcage wall lamp",
-      note: "Night view for this demo is a simulated low-light edit of the daytime panorama. For clients we shoot a real second capture after dark from the same spot.",
+      note: SIMULATED_NIGHT_NOTE,
     },
     credit: { label: "Comfy Café — Poly Haven (CC0)", href: "https://polyhaven.com/a/comfy_cafe" },
   },
@@ -116,6 +125,12 @@ export const panoramaScenes: PanoramaScene[] = [
         body: "Show couples how guests arrive and where the stage would face.",
       },
     ],
+    night: {
+      src: "/panoramas/banquet-hall-night.jpg",
+      poster: banquetBalconyNight,
+      posterAlt: "The banquet hall in the evening with its chandeliers lit, glowing on the columns and balcony",
+      note: SIMULATED_NIGHT_NOTE,
+    },
     credit: { label: "Vestibule — Poly Haven (CC0)", href: "https://polyhaven.com/a/vestibule" },
   },
   {
@@ -135,6 +150,12 @@ export const panoramaScenes: PanoramaScene[] = [
         body: "Information panels can list AV equipment, stage size and seating layouts.",
       },
     ],
+    night: {
+      src: "/panoramas/event-hall-night.jpg",
+      poster: eventStageNight,
+      posterAlt: "The event hall at night with ceiling lights on and a warm spotlight on the stage",
+      note: SIMULATED_NIGHT_NOTE,
+    },
     credit: { label: "Dancing Hall — Poly Haven (CC0)", href: "https://polyhaven.com/a/dancing_hall" },
   },
   {
@@ -154,6 +175,12 @@ export const panoramaScenes: PanoramaScene[] = [
         body: "Property tours can flag features, finishes or facing direction.",
       },
     ],
+    night: {
+      src: "/panoramas/heritage-loft-night.jpg",
+      poster: loftNight,
+      posterAlt: "The heritage room at night, lit by a desk lamp and candles with dark windows",
+      note: SIMULATED_NIGHT_NOTE,
+    },
     credit: {
       label: "Photo Studio Loft Hall — Poly Haven (CC0)",
       href: "https://polyhaven.com/a/photo_studio_loft_hall",
@@ -176,6 +203,12 @@ export const panoramaScenes: PanoramaScene[] = [
         body: "Resorts can highlight outdoor dining, event lawns or guided walks.",
       },
     ],
+    night: {
+      src: "/panoramas/garden-courtyard-night.jpg",
+      poster: gardenNight,
+      posterAlt: "The garden courtyard under a starry sky with the pagoda and lanterns glowing",
+      note: SIMULATED_NIGHT_NOTE,
+    },
     credit: { label: "Chinese Garden — Poly Haven (CC0)", href: "https://polyhaven.com/a/chinese_garden" },
   },
   {
@@ -195,6 +228,12 @@ export const panoramaScenes: PanoramaScene[] = [
         body: "Exterior scenes help visitors recognise the approach and entrance.",
       },
     ],
+    night: {
+      src: "/panoramas/waterfront-plaza-night.jpg",
+      poster: waterfrontNight,
+      posterAlt: "The waterfront plaza at night with lit windows, floor lights and a starry sky",
+      note: SIMULATED_NIGHT_NOTE,
+    },
     credit: {
       label: "Modern Buildings 2 — Poly Haven (CC0)",
       href: "https://polyhaven.com/a/modern_buildings_2",
