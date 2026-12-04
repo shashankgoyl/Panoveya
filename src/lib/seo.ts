@@ -72,6 +72,11 @@ export function organizationJsonLd() {
     slogan: siteConfig.tagline,
     description: siteConfig.description,
     areaServed: { "@type": "Country", name: siteConfig.country },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: siteConfig.city,
+      addressCountry: "IN",
+    },
     knowsAbout: [
       "360° virtual tours",
       "360° photography",

@@ -37,6 +37,9 @@ export const siteConfig = {
   url: resolveSiteUrl(),
   locale: "en_IN",
   country: "India",
+  city: "Delhi",
+  /** Where the business is based, as shown on the site. */
+  location: "Delhi, India",
   /** Year the business started trading — used in the copyright line. */
   foundingYear: 2026,
 
@@ -54,7 +57,7 @@ export const siteConfig = {
     address: null as string | null,
     /** Short statement about service coverage shown on contact pages. */
     serviceArea:
-      "Based in India. We are building a photographer network to serve businesses across Indian cities and towns.",
+      "Based in Delhi, India. We are building a photographer network to serve businesses across Indian cities and towns.",
     /** Typical response time statement. Keep it honest. */
     responseTime: "We aim to reply to new enquiries within two working days.",
   },

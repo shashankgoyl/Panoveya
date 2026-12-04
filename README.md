@@ -72,8 +72,8 @@ See `.env.example` for the full annotated list.
 | ------------------------ | ----------------- | -------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL`   | Yes in production | Canonical domain, e.g. `https://www.spotvibe.com` (no trailing `/`)  |
 | `RESEND_API_KEY`         | For forms         | Server-only Resend API key                                           |
-| `LEAD_NOTIFICATION_FROM` | For forms         | Sender on your verified domain, e.g. `SpotVibe Leads <leads@…>`      |
-| `LEAD_NOTIFICATION_TO`   | For forms         | Recipient(s) for new leads, comma-separated                          |
+| `LEAD_NOTIFICATION_TO`   | Optional          | Recipient(s), comma-separated. Defaults to the contact email in `site.ts` |
+| `LEAD_NOTIFICATION_FROM` | Optional          | Sender. Defaults to `onboarding@resend.dev` (delivers only to the Resend account's own email) |
 
 Secrets are only read on the server (`src/lib/leads/*` imports `server-only`) and are never sent to
 the browser. `.env*` files are git-ignored except `.env.example`.
@@ -138,11 +138,17 @@ add one only once a verified business address exists.
 
 ## Connect the email provider (Resend)
 
+**Quick start:** create a Resend account with the same email as `contact.email` in `site.ts`, create
+an API key, and set only `RESEND_API_KEY` in Vercel. Leads then arrive in that inbox, sent from
+Resend's shared `onboarding@resend.dev` address.
+
+To send to other addresses or from your own domain:
+
 1. Create an account at <https://resend.com>.
 2. **Domains → Add Domain** (e.g. `spotvibe.com`) and add the DNS records Resend shows at your
    domain registrar. Wait until the domain shows **Verified**.
 3. **API Keys → Create API Key** with "Sending access". Copy it (starts with `re_`).
-4. Set `RESEND_API_KEY`, `LEAD_NOTIFICATION_FROM` (an address on the verified domain) and
+4. Set `RESEND_API_KEY`, `LEAD_NOTIFICATION_FROM` (an address on the verified domain) and optionally
    `LEAD_NOTIFICATION_TO` in `.env.local` locally and in Vercel for Production (and Preview if wanted).
 5. Restart `npm run dev` / redeploy, submit a test enquiry, and confirm the email arrives. Replying
    to the notification email replies directly to the person who submitted the form.
