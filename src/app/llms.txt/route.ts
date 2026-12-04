@@ -17,7 +17,7 @@ export function GET() {
     "",
     `Tagline: ${siteConfig.tagline}`,
     `Mission: ${siteConfig.mission}`,
-    `Country: ${siteConfig.country}`,
+    `Location: ${siteConfig.location}`,
     "",
     "Notes: SpotVibe is independent and not affiliated with Google. Portfolio items on the website are labelled concept demos until client projects are published. No guaranteed results are offered.",
     "",

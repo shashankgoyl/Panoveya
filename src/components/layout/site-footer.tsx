@@ -121,7 +121,7 @@ export function SiteFooter() {
               {contact.address ? (
                 <span>{contact.address}</span>
               ) : (
-                <span>{siteConfig.country}</span>
+                <span>{siteConfig.location}</span>
               )}
             </li>
           </ul>

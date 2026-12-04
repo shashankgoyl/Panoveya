@@ -323,34 +323,36 @@ export function PanoramaExperience({ scenes }: { scenes: PanoramaScene[] }) {
           {scenes.map((scene) => {
             const selected = scene.id === active.id;
             return (
-              <li key={scene.id}>
+              <li key={scene.id} className="min-w-0">
                 <button
                   type="button"
                   aria-pressed={selected}
                   onClick={() => void showScene(scene)}
                   className={cn(
-                    "flex w-full items-center gap-3 rounded-xl p-2 text-left text-sm transition",
+                    "flex h-full w-full min-w-0 items-center gap-2.5 rounded-xl p-2 text-left text-sm transition sm:gap-3",
                     selected
                       ? "bg-white/10 text-white ring-1 ring-mint-400/60"
                       : "text-slate-300 ring-1 ring-white/8 hover:bg-white/5 hover:text-white",
                   )}
                 >
-                  <Image
-                    src={scene.poster}
-                    alt=""
-                    width={56}
-                    height={40}
-                    sizes="56px"
-                    className="h-10 w-14 shrink-0 rounded-md object-cover"
-                  />
-                  <span className="font-medium">{scene.label}</span>
-                  {scene.night && (
-                    <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-white/8 px-2 py-0.5 text-[0.7rem] font-semibold text-slate-300 ring-1 ring-white/10">
-                      <Sun aria-hidden className="size-3" />
-                      <Moon aria-hidden className="size-3" />
-                      <span className="sr-only">Day and night views</span>
-                    </span>
-                  )}
+                  <span className="relative shrink-0">
+                    <Image
+                      src={viewFor(scene, scene.night ? lighting : "day").poster}
+                      alt=""
+                      width={56}
+                      height={40}
+                      sizes="56px"
+                      className="h-10 w-14 rounded-md object-cover"
+                    />
+                    {scene.night && (
+                      // Small corner badge so the label keeps the full width of the button.
+                      <span className="absolute -right-1.5 -bottom-1.5 grid size-5 place-items-center rounded-full bg-midnight-950 text-indigo-300 ring-1 ring-white/15">
+                        <Moon aria-hidden className="size-3" />
+                        <span className="sr-only">Day and night views</span>
+                      </span>
+                    )}
+                  </span>
+                  <span className="min-w-0 leading-snug font-medium break-words">{scene.label}</span>
                 </button>
               </li>
             );
