@@ -136,6 +136,44 @@ These values flow automatically into the header, footer, contact page, form fall
 Organization JSON-LD and `llms.txt`. A `LocalBusiness` schema is intentionally **not** included —
 add one only once a verified business address exists.
 
+## Supabase: form submissions and visitor analytics
+
+Every enquiry and photographer application is saved to Supabase (even if email is not set up),
+and every page view and click on a link or button is recorded anonymously.
+
+**One-time setup**
+
+1. Supabase dashboard → your project → **SQL Editor** → New query → paste all of
+   `supabase/schema.sql` → **Run**. It creates three tables (`business_enquiries`,
+   `photographer_applications`, `site_events`) and four reports (`report_daily_traffic`,
+   `report_top_pages`, `report_top_clicks`, `report_traffic_sources`). It is safe to run again.
+2. Supabase → **Project Settings → API / API Keys**: copy the **Project URL** and the
+   **secret key** (`service_role`, or a new `sb_secret_…` key). Never use it in browser code.
+3. Vercel → Project → **Settings → Environment Variables** (Production and Preview):
+   `SUPABASE_URL` = the Project URL, `SUPABASE_SECRET_KEY` = the secret key. Redeploy.
+4. Submit a test enquiry and click around the site, then check **Table Editor** in Supabase.
+
+**Where to look**
+
+- Leads: Table Editor → `business_enquiries`, `photographer_applications`
+  (`email_status` shows whether the notification email went out).
+- Traffic: Table Editor → `report_daily_traffic` (views, unique visitors, clicks per day),
+  `report_top_pages`, `report_top_clicks` (which buttons and links people click),
+  `report_traffic_sources` (Instagram, Google, WhatsApp campaigns via `?utm_source=`…).
+- Raw events: `site_events`.
+
+**How it works**
+
+- `src/components/analytics/site-analytics.tsx` sends page views and clicks to `/api/track`
+  (`src/app/api/track/route.ts`), which writes to Supabase with the secret key.
+- No cookies, no IP addresses, no third-party scripts. A random anonymous ID in the browser
+  counts unique visitors. Do Not Track / Global Privacy Control are respected; bots are ignored.
+- Add `data-track="Hero CTA"` to any element to give its clicks a clearer label.
+- Tables have Row Level Security on with no public policies: the public `anon` key cannot read
+  or write them. Only the website's server (secret key) writes; you read in the dashboard.
+- Tip: share links with `?utm_source=instagram` (or `whatsapp`, `youtube`) to see which channel
+  brings visitors.
+
 ## Connect the email provider (Resend)
 
 **Quick start:** create a Resend account with the same email as `contact.email` in `site.ts`, create

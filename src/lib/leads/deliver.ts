@@ -19,6 +19,10 @@ export type Lead = {
   /** Email address of the person who submitted the form, used as reply-to. */
   replyTo: string;
   fields: LeadField[];
+  /** Supabase table this lead is stored in. */
+  table: "business_enquiries" | "photographer_applications";
+  /** Column values for the Supabase row (see supabase/schema.sql). */
+  record: Record<string, string | boolean | null>;
 };
 
 export type DeliveryResult =

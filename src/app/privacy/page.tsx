@@ -36,6 +36,13 @@ export default function PrivacyPage() {
           IP address and browser type for security and to keep the site running. We use it to limit
           abusive or automated submissions.
         </li>
+        <li>
+          <strong>Usage analytics:</strong> we record which pages are viewed and which links and buttons
+          are clicked, with the referring website, device type, screen width and approximate country and
+          city. We use a random identifier stored in your browser to count unique visitors. We do not
+          store your IP address, use cookies for this, or use third-party tracking scripts. If your
+          browser sends a Do Not Track or Global Privacy Control signal, we do not record this data.
+        </li>
       </ul>
 
       <h2>How we use it</h2>
@@ -43,6 +50,7 @@ export default function PrivacyPage() {
         <li>To respond to your enquiry, prepare a quote and deliver services you request.</li>
         <li>To assess photographer applications and contact you about potential assignments.</li>
         <li>To protect the website against spam and misuse.</li>
+        <li>To understand which pages and features are useful, and improve the website.</li>
       </ul>
       <p>We do not sell your personal information.</p>
 
@@ -54,7 +62,8 @@ export default function PrivacyPage() {
 
       <h2>Service providers</h2>
       <p>
-        Form submissions are delivered to our team by email using a third-party email delivery provider,
+        Form submissions and usage analytics are stored in a database provided by Supabase, form
+        submissions are also delivered to our team by email using a third-party email delivery provider,
         and the website is hosted by a third-party hosting provider. These providers process data on our
         behalf and may store it outside India.
       </p>

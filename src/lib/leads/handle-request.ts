@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import type { z } from "zod";
 import type { LeadApiResponse } from "@/lib/forms/schemas";
 import { deliverLead, type Lead } from "./deliver";
+import { storeLead, updateEmailStatus } from "./store";
 import {
   clientKey,
   isRateLimited,
@@ -16,8 +17,8 @@ const json = (body: LeadApiResponse, status: number) =>
 
 /**
  * Shared POST handler for lead forms:
- * parse → spam checks → rate limit → validate → deliver → honest response.
- * A success response is only returned after the lead has actually been delivered.
+ * parse → spam checks → rate limit → validate → save to Supabase → email → honest response.
+ * A success response is only returned after the lead has actually been saved or emailed.
  */
 export async function handleLeadRequest<S extends z.ZodType>(
   request: Request,
@@ -82,35 +83,63 @@ export async function handleLeadRequest<S extends z.ZodType>(
     return json({ ok: true, message: "We've already received this submission." }, 200);
   }
 
-  const result = await deliverLead(toLead(parsed.data));
+  const lead = toLead(parsed.data);
 
-  if (result.status === "not_configured") {
+  // 1. Save to Supabase first, so the lead is never lost even if email fails.
+  const stored = await storeLead(lead, {
+    submissionId,
+    sourcePage: pagePath(request.headers.get("referer")),
+    country: request.headers.get("x-vercel-ip-country"),
+  });
+  if (stored.status === "duplicate") {
+    return json({ ok: true, message: "We've already received this submission." }, 200);
+  }
+  if (stored.status === "failed") console.error(`[leads] Supabase save failed: ${stored.reason}`);
+
+  // 2. Send the notification email.
+  const emailed = await deliverLead(lead);
+  if (emailed.status === "failed") console.error(`[leads] Email failed: ${emailed.reason}`);
+  if (stored.status === "stored") {
+    await updateEmailStatus(lead, stored.id, emailed.status);
+  }
+
+  // 3. Honest response: success only if the lead was saved OR emailed.
+  if (stored.status === "stored" || emailed.status === "sent") {
+    markDelivered(submissionId);
+    return json({ ok: true, message: "Thank you — your details have been received." }, 200);
+  }
+
+  if (stored.status === "not_configured" && emailed.status === "not_configured") {
     console.warn(
-      `[leads] Lead delivery is not configured. Missing: ${result.missing.join(", ")}. The submission was NOT delivered.`,
+      "[leads] Neither Supabase nor email is configured. The submission was NOT saved or sent.",
     );
     return json(
       {
         ok: false,
         code: "NOT_CONFIGURED",
         message:
-          "Our online form isn't connected to our inbox yet, so your details have not been sent.",
+          "Our online form isn't connected yet, so your details have not been sent.",
       },
       503,
     );
   }
 
-  if (result.status === "failed") {
-    console.error(`[leads] Delivery failed: ${result.reason}`);
-    return json(
-      {
-        ok: false,
-        code: "DELIVERY_FAILED",
-        message: "Something went wrong while sending your details. Please try again shortly.",
-      },
-      502,
-    );
-  }
+  return json(
+    {
+      ok: false,
+      code: "DELIVERY_FAILED",
+      message: "Something went wrong while sending your details. Please try again shortly.",
+    },
+    502,
+  );
+}
 
-  markDelivered(submissionId);
-  return json({ ok: true, message: "Thank you — your details have been received." }, 200);
+/** Path of the page the form was submitted from, taken from the Referer header. */
+function pagePath(referer: string | null) {
+  if (!referer) return null;
+  try {
+    return new URL(referer).pathname.slice(0, 300);
+  } catch {
+    return null;
+  }
 }

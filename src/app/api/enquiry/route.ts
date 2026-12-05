@@ -23,5 +23,19 @@ export async function POST(request: Request) {
       { label: "Additional requirements", value: d.message ?? "" },
       { label: "Consent to be contacted", value: d.consent ? "Yes" : "No" },
     ],
+    table: "business_enquiries",
+    record: {
+      name: d.name,
+      business_name: d.businessName,
+      business_type: d.businessType,
+      location: d.location,
+      email: d.email,
+      phone: d.phone,
+      service_required: d.serviceRequired,
+      package_interest: d.packageInterest || null,
+      venue_size: d.venueSize || null,
+      message: d.message || null,
+      consent: d.consent === true,
+    },
   }));
 }

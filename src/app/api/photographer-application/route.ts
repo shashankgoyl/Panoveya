@@ -17,5 +17,17 @@ export async function POST(request: Request) {
       { label: "Availability", value: d.availability },
       { label: "Consent to be contacted", value: d.consent ? "Yes" : "No" },
     ],
+    table: "photographer_applications",
+    record: {
+      full_name: d.fullName,
+      email: d.email,
+      phone: d.phone,
+      location: d.location,
+      experience: d.experience,
+      equipment: d.equipment,
+      portfolio_url: d.portfolioUrl || null,
+      availability: d.availability,
+      consent: d.consent === true,
+    },
   }));
 }
