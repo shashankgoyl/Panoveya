@@ -1,0 +1,117 @@
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import { getSupabaseAdmin } from "@/lib/supabase/server";
+
+/**
+ * Real shoots ("Our Work"), stored in the Supabase `shoots` table
+ * (supabase/shoots.sql). Add or edit rows in the Supabase dashboard;
+ * only rows with published = true appear. Results are cached and refreshed
+ * every few minutes, so new shoots show up without redeploying.
+ */
+export type Shoot = {
+  slug: string;
+  businessName: string;
+  category: string;
+  area: string | null;
+  city: string;
+  shootDate: string | null;
+  summary: string | null;
+  description: string | null;
+  coverImageUrl: string | null;
+  mapsUrl: string | null;
+  mapsEmbedSrc: string | null;
+  instagramUrl: string | null;
+  youtubeUrl: string | null;
+  websiteUrl: string | null;
+};
+
+type ShootRow = {
+  slug: string;
+  business_name: string;
+  category: string;
+  area: string | null;
+  city: string;
+  shoot_date: string | null;
+  summary: string | null;
+  description: string | null;
+  cover_image_url: string | null;
+  maps_url: string | null;
+  maps_embed_src: string | null;
+  instagram_url: string | null;
+  youtube_url: string | null;
+  website_url: string | null;
+};
+
+const COLUMNS =
+  "slug,business_name,category,area,city,shoot_date,summary,description,cover_image_url,maps_url,maps_embed_src,instagram_url,youtube_url,website_url";
+
+/** Only http(s) links are used; anything else is dropped. */
+function safeUrl(value: string | null) {
+  if (!value) return null;
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === "https:" || url.protocol === "http:" ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Google Maps embeds only, so the page never frames another site. */
+function safeMapsEmbed(value: string | null) {
+  const url = safeUrl(value);
+  if (!url) return null;
+  const { hostname, pathname } = new URL(url);
+  return hostname === "www.google.com" && pathname.startsWith("/maps/embed") ? url : null;
+}
+
+function toShoot(row: ShootRow): Shoot {
+  return {
+    slug: row.slug,
+    businessName: row.business_name,
+    category: row.category,
+    area: row.area,
+    city: row.city,
+    shootDate: row.shoot_date,
+    summary: row.summary,
+    description: row.description,
+    coverImageUrl: safeUrl(row.cover_image_url),
+    mapsUrl: safeUrl(row.maps_url),
+    mapsEmbedSrc: safeMapsEmbed(row.maps_embed_src),
+    instagramUrl: safeUrl(row.instagram_url),
+    youtubeUrl: safeUrl(row.youtube_url),
+    websiteUrl: safeUrl(row.website_url),
+  };
+}
+
+/** All published shoots, newest first. Never throws; returns [] if Supabase isn't set up. */
+export async function getPublishedShoots(): Promise<Shoot[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("shoots");
+
+  const supabase = getSupabaseAdmin();
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("shoots")
+    .select(COLUMNS)
+    .eq("published", true)
+    .order("sort_order", { ascending: false })
+    .order("shoot_date", { ascending: false, nullsFirst: false })
+    .order("created_at", { ascending: false })
+    .limit(500);
+  if (error) {
+    console.error(`[shoots] Could not load shoots: ${error.message}`);
+    return [];
+  }
+  return (data as ShootRow[]).map(toShoot);
+}
+
+export async function getShoot(slug: string) {
+  const shoots = await getPublishedShoots();
+  return shoots.find((s) => s.slug === slug) ?? null;
+}
+
+export async function getShootsByCategory(category: string) {
+  const shoots = await getPublishedShoots();
+  return shoots.filter((s) => s.category === category);
+}

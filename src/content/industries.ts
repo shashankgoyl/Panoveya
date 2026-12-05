@@ -7,14 +7,29 @@ import garden from "@/assets/images/garden-courtyard.jpg";
 import loft from "@/assets/images/heritage-loft.jpg";
 import waterfront from "@/assets/images/waterfront-architecture.jpg";
 
+export type IndustryIconName =
+  | "hotel"
+  | "cafe"
+  | "venue"
+  | "property"
+  | "retail"
+  | "education"
+  | "gym"
+  | "hostel"
+  | "salon"
+  | "coworking";
+
 export type Industry = {
   slug: IndustrySlug;
   name: string;
   /** Card copy on the homepage. */
   cardDescription: string;
   cardCta: string;
-  image: StaticImageData;
-  imageAlt: string;
+  /** Photo for cards and the page header. Leave out to show the icon panel instead. */
+  image?: StaticImageData;
+  imageAlt?: string;
+  /** Icon shown when there is no photo (and as a small badge). */
+  icon: IndustryIconName;
   metaTitle: string;
   metaDescription: string;
   headline: string;
@@ -32,6 +47,7 @@ export type Industry = {
 export const industries: Industry[] = [
   {
     slug: "hotels-resorts",
+    icon: "hotel",
     name: "Hotels & resorts",
     cardDescription:
       "Let guests walk through room categories, lobbies, pools, spas and dining before they book — and see exactly what each upgrade offers.",
@@ -97,6 +113,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "restaurants-cafes",
+    icon: "cafe",
     name: "Restaurants & cafés",
     cardDescription:
       "Show ambience, seating options and private dining areas so diners know what to expect — from a quick coffee to a celebration dinner.",
@@ -160,6 +177,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "wedding-venues",
+    icon: "venue",
     name: "Wedding & event venues",
     cardDescription:
       "Help couples and planners explore halls, lawns, mandap areas and entrances, and picture layouts for every function.",
@@ -225,6 +243,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "real-estate",
+    icon: "property",
     name: "Real estate & property",
     cardDescription:
       "Give buyers and tenants a clear sense of layout, light and flow — including NRI buyers and investors who can't visit easily.",
@@ -288,6 +307,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "retail-showrooms",
+    icon: "retail",
     name: "Retail & showrooms",
     cardDescription:
       "Let shoppers browse your floor, displays and product zones online, and recognise your store when they arrive.",
@@ -349,6 +369,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "education-institutions",
+    icon: "education",
     name: "Education & institutions",
     cardDescription:
       "Give prospective students and parents a campus visit from anywhere — classrooms, labs, libraries, hostels and sports facilities.",
@@ -406,6 +427,256 @@ export const industries: Industry[] = [
       {
         question: "Can large campuses be captured in phases?",
         answer: "Yes. Large campuses can be captured in phases, starting with the facilities that matter most to applicants.",
+      },
+    ],
+  },
+  {
+    slug: "gyms-fitness",
+    icon: "gym",
+    name: "Gyms & fitness studios",
+    cardDescription:
+      "Show your floor, machines, studios and changing rooms so new members know what they're signing up for before the trial visit.",
+    cardCta: "Explore gym tours",
+    metaTitle: "360° Virtual Tours for Gyms & Fitness Studios",
+    metaDescription:
+      "360° Google Maps tours for gyms, CrossFit boxes, yoga and dance studios. Let people see your equipment, space and facilities before their first visit.",
+    headline: "Let new members see the gym before the trial visit",
+    intro:
+      "Choosing a gym is a commitment. People want to know how big the floor is, which machines you have, whether it gets crowded and what the changing rooms are like — and most gyms only show a few close-up photos. A 360° view on Google Maps lets them walk your floor before they walk in. SpotVibe captures gyms, fitness studios, CrossFit boxes, yoga and dance studios, and martial arts academies.",
+    customerQuestions: [
+      "Is there enough equipment, and which brands and machines are there?",
+      "How big is the space — will it feel crowded at peak hours?",
+      "Are there separate areas for cardio, weights and functional training?",
+      "What are the changing rooms, showers and lockers like?",
+      "Is there a studio for classes such as yoga, Zumba or spinning?",
+    ],
+    whatToCapture: [
+      "Entrance and reception",
+      "Cardio zone",
+      "Free weights and strength area",
+      "Functional / CrossFit area",
+      "Group class studios",
+      "Changing rooms and lockers (empty, with permission)",
+    ],
+    useCases: [
+      {
+        title: "Fewer wasted trial visits",
+        body: "People who already like what they saw online come in ready to join, not just to look around.",
+      },
+      {
+        title: "Stand out on Google Maps",
+        body: "When someone compares gyms nearby, a walk-through of your floor makes your listing easier to choose.",
+      },
+      {
+        title: "Show off new equipment",
+        body: "Just upgraded your machines or opened a new studio? A fresh 360° shows it to everyone searching.",
+      },
+    ],
+    recommendedServices: [
+      { label: "Google Maps virtual tours", href: "/services/google-maps-virtual-tours" },
+      { label: "360° virtual tours for websites", href: "/services/360-virtual-tours" },
+    ],
+    tips: [
+      "Shoot early morning or at a quiet hour, so the floor is empty and members' privacy is protected.",
+      "Rack the weights, wipe down mirrors and switch on all lights and screens.",
+      "Capture changing rooms only when empty and only if you're happy to show them.",
+    ],
+    faqs: [
+      {
+        question: "Will members appear in the photos?",
+        answer:
+          "We shoot when the gym is empty or quiet. Anyone still visible is blurred before anything is published.",
+      },
+      {
+        question: "How long does a gym shoot take?",
+        answer:
+          "Most gyms take 30–60 minutes, depending on the number of floors and zones.",
+      },
+    ],
+  },
+  {
+    slug: "hostels-coliving",
+    icon: "hostel",
+    name: "Hostels, PGs & co-living",
+    cardDescription:
+      "Help students and young professionals see the rooms, beds, kitchen and common areas before they visit or pay a deposit.",
+    cardCta: "Explore hostel tours",
+    metaTitle: "360° Virtual Tours for Hostels, PGs & Co-living",
+    metaDescription:
+      "360° Google Maps tours for backpacker hostels, PGs, student housing and co-living spaces. Show rooms, beds, common areas and facilities before booking.",
+    headline: "Show the room before they book the bed",
+    intro:
+      "Hostel guests, students and young professionals often book from another city, and their biggest worry is whether the room will match the photos. A 360° view answers that: they can see the dorm or private room, the bathroom, the kitchen and the common areas exactly as they are. SpotVibe captures backpacker hostels, PGs, student housing and co-living spaces.",
+    customerQuestions: [
+      "How many beds are in the room, and how much space is there?",
+      "Is there storage, a locker, a desk or a window?",
+      "What do the bathrooms and kitchen look like?",
+      "Is there a common room, rooftop or work area?",
+      "Does it feel safe and clean?",
+    ],
+    whatToCapture: [
+      "Entrance, reception and security",
+      "Each room type (dorm, private, single, double sharing)",
+      "Bathrooms",
+      "Kitchen and dining area",
+      "Common room, terrace or rooftop",
+      "Laundry and work or study areas",
+    ],
+    useCases: [
+      {
+        title: "Out-of-town bookings",
+        body: "Students and travellers can choose a room from another city without guessing.",
+      },
+      {
+        title: "Parents' peace of mind",
+        body: "Families can see where their child will live before paying a deposit.",
+      },
+      {
+        title: "Fewer complaints on arrival",
+        body: "Guests who saw the real room arrive with the right expectations.",
+      },
+    ],
+    recommendedServices: [
+      { label: "Google Maps virtual tours", href: "/services/google-maps-virtual-tours" },
+      { label: "360° virtual tours for websites", href: "/services/360-virtual-tours" },
+    ],
+    tips: [
+      "Prepare one room of each type with fresh bedding and personal belongings removed.",
+      "Open curtains and switch on all lights so rooms look as bright as they really are.",
+      "Choose a time when common areas are empty to protect residents' privacy.",
+    ],
+    faqs: [
+      {
+        question: "Do residents need to move out for the shoot?",
+        answer:
+          "No. We only capture the rooms you choose, with the occupants' agreement, and common areas when they're quiet.",
+      },
+      {
+        question: "Can you capture several branches?",
+        answer: "Yes. Each property gets its own 360° view on its own Google Maps listing.",
+      },
+    ],
+  },
+  {
+    slug: "salons-spas",
+    icon: "salon",
+    name: "Salons, spas & clinics",
+    cardDescription:
+      "Let clients see a clean, calm, well-equipped space before they book — chairs, treatment rooms and the waiting area.",
+    cardCta: "Explore salon tours",
+    metaTitle: "360° Virtual Tours for Salons, Spas & Clinics",
+    metaDescription:
+      "360° Google Maps tours for hair and beauty salons, spas, nail studios and wellness clinics. Show your hygiene, ambience and facilities before clients book.",
+    headline: "Show clients a space they'll trust",
+    intro:
+      "For salons, spas and clinics, trust comes from what clients see: clean stations, calm treatment rooms and a welcoming reception. A 360° view on Google Maps lets new clients check your space before they book. SpotVibe captures hair and beauty salons, spas, nail studios, barbershops and wellness or dental clinics.",
+    customerQuestions: [
+      "Is the place clean and hygienic?",
+      "Is it calm and private, or busy and noisy?",
+      "Are there private rooms for treatments?",
+      "Is there a comfortable waiting area?",
+    ],
+    whatToCapture: [
+      "Entrance and reception",
+      "Styling stations or chairs",
+      "Treatment, massage or therapy rooms",
+      "Waiting and relaxation area",
+      "Washroom, if you'd like to show it",
+    ],
+    useCases: [
+      {
+        title: "Win first-time clients",
+        body: "A visible, clean space makes people more comfortable booking with someone new.",
+      },
+      {
+        title: "Show premium interiors",
+        body: "If you've invested in your décor, a 360° shows it better than any single photo.",
+      },
+      {
+        title: "Help people find you",
+        body: "Clients can recognise your entrance and storefront before they arrive.",
+      },
+    ],
+    recommendedServices: [
+      { label: "Google Maps virtual tours", href: "/services/google-maps-virtual-tours" },
+      { label: "360° virtual tours for websites", href: "/services/360-virtual-tours" },
+    ],
+    tips: [
+      "Shoot before opening, with stations tidy and products neatly arranged.",
+      "Use your normal ambient lighting so the mood comes through.",
+      "Never capture clients during treatments; we shoot only empty rooms.",
+    ],
+    faqs: [
+      {
+        question: "Can you avoid showing private treatment rooms?",
+        answer: "Yes. You choose which rooms appear; we only capture those.",
+      },
+      {
+        question: "Is this suitable for clinics?",
+        answer:
+          "Yes, for reception, waiting and consultation areas. We never capture patients or medical records.",
+      },
+    ],
+  },
+  {
+    slug: "coworking-spaces",
+    icon: "coworking",
+    name: "Coworking & offices",
+    cardDescription:
+      "Let freelancers and teams compare desks, cabins, meeting rooms and the café before they book a visit.",
+    cardCta: "Explore coworking tours",
+    metaTitle: "360° Virtual Tours for Coworking Spaces & Offices",
+    metaDescription:
+      "360° Google Maps tours for coworking spaces, business centres and offices for rent. Show hot desks, private cabins, meeting rooms and amenities.",
+    headline: "Let teams choose their desk from their phone",
+    intro:
+      "People choosing a coworking space compare many options quickly. They want to see the desks, the private cabins, the meeting rooms, the café and how busy it feels. A 360° view on Google Maps gives them that walk-through without a site visit. SpotVibe captures coworking spaces, business centres, serviced offices and office spaces for rent.",
+    customerQuestions: [
+      "What are the hot desks and dedicated desks like?",
+      "How big are the private cabins for a team?",
+      "Is there a meeting room or phone booth?",
+      "Is there a pantry or café, and natural light?",
+    ],
+    whatToCapture: [
+      "Entrance and reception",
+      "Open seating and hot desks",
+      "Private cabins in each size",
+      "Meeting and conference rooms",
+      "Pantry, café and breakout areas",
+    ],
+    useCases: [
+      {
+        title: "Faster decisions",
+        body: "Teams can shortlist your space without arranging a visit for everyone.",
+      },
+      {
+        title: "Fill empty cabins",
+        body: "Show each cabin size so the right team finds the right space.",
+      },
+      {
+        title: "Share with clients",
+        body: "Send the 360° link to companies and freelancers who ask for photos.",
+      },
+    ],
+    recommendedServices: [
+      { label: "Google Maps virtual tours", href: "/services/google-maps-virtual-tours" },
+      { label: "360° virtual tours for websites", href: "/services/360-virtual-tours" },
+      { label: "3D tours & floor plans", href: "/services/3d-virtual-tours" },
+    ],
+    tips: [
+      "Shoot after hours or on a weekend, so desks are empty and members' screens aren't visible.",
+      "Clear whiteboards and hide anything confidential.",
+      "Switch on all lights and open blinds to show the natural light.",
+    ],
+    faqs: [
+      {
+        question: "Will members' screens or documents be visible?",
+        answer:
+          "We shoot when the space is empty and blur anything sensitive that remains visible.",
+      },
+      {
+        question: "Can you capture several floors or centres?",
+        answer: "Yes. Larger spaces simply need more capture points; we'll quote accordingly.",
       },
     ],
   },

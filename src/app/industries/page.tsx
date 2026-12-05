@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { IndustryVisual } from "@/components/industries/industry-visual";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FinalCta } from "@/components/home/final-cta";
@@ -36,14 +36,7 @@ export default function IndustriesPage() {
                   className="group grid h-full overflow-hidden rounded-[var(--radius-card)] bg-white ring-1 ring-midnight-900/6 transition hover:shadow-[var(--shadow-soft)] sm:grid-cols-[13rem_1fr]"
                 >
                   <div className="relative aspect-[16/9] sm:aspect-auto">
-                    <Image
-                      src={industry.image}
-                      alt={industry.imageAlt}
-                      fill
-                      sizes="(min-width: 640px) 13rem, 100vw"
-                      placeholder="blur"
-                      className="object-cover"
-                    />
+                    <IndustryVisual industry={industry} sizes="(min-width: 640px) 13rem, 100vw" />
                   </div>
                   <div className="p-6">
                     <h2 className="text-xl font-semibold text-ink-900">{industry.name}</h2>

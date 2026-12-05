@@ -3,13 +3,16 @@ import { industries } from "@/content/industries";
 import { articles } from "@/content/insights";
 import { servicePages } from "@/content/services";
 import { absoluteUrl } from "@/content/site";
+import { getPublishedShoots } from "@/lib/shoots";
 
 /** Generated from the content files, so new services, industries and articles appear automatically. */
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const shoots = await getPublishedShoots();
   const staticPages: { path: string; priority: number }[] = [
     { path: "/", priority: 1 },
     { path: "/services", priority: 0.9 },
     { path: "/industries", priority: 0.9 },
+    { path: "/work", priority: 0.8 },
     { path: "/contact", priority: 0.9 },
     { path: "/photographer-network", priority: 0.8 },
     { path: "/about", priority: 0.6 },
@@ -39,6 +42,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: a.updated ?? a.published,
       changeFrequency: "yearly" as const,
       priority: 0.6,
+    })),
+    ...shoots.map((s) => ({
+      url: absoluteUrl(`/work/${s.slug}`),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
   ];
 }

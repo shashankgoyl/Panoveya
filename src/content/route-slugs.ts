@@ -18,6 +18,10 @@ export const industrySlugs = [
   "real-estate",
   "retail-showrooms",
   "education-institutions",
+  "gyms-fitness",
+  "hostels-coliving",
+  "salons-spas",
+  "coworking-spaces",
 ] as const;
 
 export const articleSlugs = [
