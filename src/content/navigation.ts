@@ -4,6 +4,7 @@ export type NavItem = { label: string; href: string };
 export const mainNav: NavItem[] = [
   { label: "Services", href: "/#services" },
   { label: "Industries", href: "/#industries" },
+  { label: "Our Work", href: "/work" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Our Network", href: "/photographer-network" },
   { label: "Insights", href: "/insights" },
@@ -18,6 +19,7 @@ export const photographerCta: NavItem = {
 
 export const companyLinks: NavItem[] = [
   { label: "About SpotVibe", href: "/about" },
+  { label: "Our Work", href: "/work" },
   { label: "Photographer Network", href: "/photographer-network" },
   { label: "Insights", href: "/insights" },
   { label: "Pricing", href: "/#pricing" },

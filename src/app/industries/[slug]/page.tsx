@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { IndustryVisual } from "@/components/industries/industry-visual";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ShootGrid } from "@/components/shoots/shoot-card";
+import { getShootsByCategory } from "@/lib/shoots";
 import { ArrowRight, Camera, Lightbulb, MessageSquareQuote } from "lucide-react";
 import { FaqList } from "@/components/home/faq-section";
 import { FinalCta } from "@/components/home/final-cta";
@@ -30,6 +32,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
   const { slug } = await params;
   const industry = getIndustry(slug);
   if (!industry) notFound();
+  const shoots = await getShootsByCategory(industry.slug);
   const path = `/industries/${industry.slug}`;
 
   return (
@@ -45,18 +48,12 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         intro={industry.intro}
         aside={
           <figure className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] ring-1 ring-white/15">
-            <Image
-              src={industry.image}
-              alt={industry.imageAlt}
-              fill
+            <IndustryVisual
+              industry={industry}
               priority
               sizes="(min-width: 1024px) 38vw, 100vw"
-              placeholder="blur"
-              className="object-cover"
+              label={industry.image ? "Illustrative image · not a client project" : undefined}
             />
-            <figcaption className="absolute bottom-3 left-3 rounded-full bg-midnight-950/70 px-2.5 py-1 text-[11px] font-semibold text-white ring-1 ring-white/15 backdrop-blur">
-              Illustrative image · not a client project
-            </figcaption>
           </figure>
         }
       >
@@ -147,6 +144,23 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
                 Read the full preparation checklist
               </Link>
             </section>
+
+            {shoots.length > 0 && (
+              <section aria-labelledby="industry-shoots">
+                <h2 id="industry-shoots" className="mb-6 text-3xl font-semibold text-ink-900">
+                  {industry.name} we&apos;ve shot
+                </h2>
+                <ShootGrid shoots={shoots.slice(0, 6)} />
+                {shoots.length > 6 && (
+                  <Link
+                    href={`/work#${industry.slug}`}
+                    className="mt-6 inline-flex text-sm font-semibold text-mint-700 underline underline-offset-4"
+                  >
+                    See all {shoots.length} shoots
+                  </Link>
+                )}
+              </section>
+            )}
 
             <section aria-labelledby="industry-faq">
               <h2 id="industry-faq" className="mb-6 text-3xl font-semibold text-ink-900">

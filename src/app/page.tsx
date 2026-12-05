@@ -10,6 +10,7 @@ import { PortfolioSection } from "@/components/home/portfolio-section";
 import { PricingSection } from "@/components/home/pricing-section";
 import { ProcessSection } from "@/components/home/process-section";
 import { ServicesSection } from "@/components/home/services-section";
+import { RecentShoots } from "@/components/shoots/recent-shoots";
 import { faqs } from "@/content/faqs";
 import { siteConfig } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -33,6 +34,7 @@ export default function HomePage() {
       <BenefitsSection />
       <NetworkSection />
       <PricingSection />
+      <RecentShoots />
       <PortfolioSection />
       <FaqSection items={faqs} />
       <FinalCta />

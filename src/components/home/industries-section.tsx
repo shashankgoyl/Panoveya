@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { IndustryVisual } from "@/components/industries/industry-visual";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -19,17 +19,12 @@ export function IndustriesSection() {
             <li key={industry.slug}>
               <article className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] bg-mist-50 ring-1 ring-midnight-900/6">
                 <div className="relative aspect-[16/10] overflow-hidden">
-                  <Image
-                    src={industry.image}
-                    alt={industry.imageAlt}
-                    fill
+                  <IndustryVisual
+                    industry={industry}
                     sizes="(min-width: 1024px) 31vw, (min-width: 768px) 46vw, 100vw"
-                    placeholder="blur"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    label="Illustrative image"
+                    imageClassName="transition-transform duration-700 group-hover:scale-[1.04]"
                   />
-                  <span className="absolute bottom-3 left-3 rounded-full bg-midnight-950/70 px-2.5 py-1 text-[11px] font-semibold text-white ring-1 ring-white/15 backdrop-blur">
-                    Illustrative image
-                  </span>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="text-xl font-semibold text-ink-900">{industry.name}</h3>

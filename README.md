@@ -136,6 +136,38 @@ These values flow automatically into the header, footer, contact page, form fall
 Organization JSON-LD and `llms.txt`. A `LocalBusiness` schema is intentionally **not** included —
 add one only once a verified business address exists.
 
+## Our Work: adding a shoot (no code needed)
+
+Every shoot you add in Supabase gets its own page at `/work/<slug>`, appears on `/work`, on the
+matching industry page and (latest 6) on the homepage. Changes show on the live site within a few
+minutes, with no redeploy.
+
+**One-time setup:** Supabase → SQL Editor → run `supabase/shoots.sql` (creates the `shoots` table
+and a public `shoots` image bucket).
+
+**To add a shoot:**
+
+1. *(Optional cover photo)* Supabase → **Storage → shoots** → Upload a JPG (landscape, ~1600 px
+   wide). Click the file → **Get URL** → copy it.
+2. Supabase → **Table Editor → shoots → Insert row** and fill in:
+   - `slug`: the web address, lowercase with dashes, e.g. `zoco-cafe-barakhamba`
+   - `business_name`: e.g. `Zoco Cafe`
+   - `category`: one of `restaurants-cafes`, `gyms-fitness`, `hostels-coliving`, `salons-spas`,
+     `coworking-spaces`, `hotels-resorts`, `wedding-venues`, `real-estate`, `retail-showrooms`,
+     `education-institutions`, `other`
+   - `area` (e.g. `Barakhamba Road, Connaught Place`), `city` (defaults to New Delhi), `shoot_date`
+   - `summary`: one line for the cards; `description`: a few lines for the shoot's page
+   - `cover_image_url`: the URL from step 1
+   - `maps_url`: the Google Maps link to the business or its 360° photo (Share → Copy link)
+   - `maps_embed_src` *(optional, shows the 360° right on the page)*: Google Maps → Share →
+     **Embed a map** → copy only the `src="…"` value (starts with `https://www.google.com/maps/embed`)
+   - `instagram_url`, `youtube_url`, `website_url` (optional)
+   - `sort_order` *(optional)*: higher numbers appear first
+3. Tick **published** and Save. To hide a shoot later, untick it.
+
+Only ask a business before publishing its shoot on your site. Links that aren't `http(s)`, and
+embeds that aren't from Google Maps, are ignored for safety.
+
 ## Supabase: form submissions and visitor analytics
 
 Every enquiry and photographer application is saved to Supabase (even if email is not set up),
