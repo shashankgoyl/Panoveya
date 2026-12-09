@@ -13,21 +13,14 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#071226",
+          background: "#181521",
         }}
       >
         <svg width="132" height="132" viewBox="0 0 40 40" fill="none">
-          <circle cx="20" cy="20" r="10" stroke="#ffffff" strokeWidth="2.6" />
-          <ellipse
-            cx="20"
-            cy="20"
-            rx="16.5"
-            ry="5.8"
-            transform="rotate(-18 20 20)"
-            stroke="#3ee6c7"
-            strokeWidth="2.6"
-          />
-          <circle cx="33.6" cy="15" r="3" fill="#3ee6c7" />
+          <path d="M20 38.5C13.4 33 6.5 25.4 6.5 16.4a13.5 13.5 0 0 1 27 0C33.5 25.4 26.6 33 20 38.5Z" fill="#FF5B3B" />
+          <ellipse cx="20" cy="16.4" rx="9.6" ry="4.4" stroke="#FFF5EA" strokeWidth="2.1" />
+          <circle cx="20" cy="16.4" r="3.1" fill="#FFF5EA" />
+          <circle cx="28.4" cy="14.6" r="1.9" fill="#FFC53D" />
         </svg>
       </div>
     ),
