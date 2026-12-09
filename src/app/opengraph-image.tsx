@@ -24,7 +24,10 @@ export default async function OpengraphImage() {
         <div
           style={{
             position: "absolute",
-            inset: 0,
+            top: 0,
+            left: 0,
+            width: 1200,
+            height: 630,
             display: "flex",
             background:
               "linear-gradient(90deg, rgba(4,10,23,0.97) 0%, rgba(4,10,23,0.88) 45%, rgba(4,10,23,0.25) 100%)",
@@ -42,20 +45,13 @@ export default async function OpengraphImage() {
         >
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
             <svg width="64" height="64" viewBox="0 0 40 40" fill="none">
-              <circle cx="20" cy="20" r="11.5" stroke="#ffffff" strokeWidth="2.6" />
-              <ellipse
-                cx="20"
-                cy="20"
-                rx="18"
-                ry="6.6"
-                transform="rotate(-18 20 20)"
-                stroke="#3ee6c7"
-                strokeWidth="2.6"
-              />
-              <circle cx="35.2" cy="14.4" r="3.2" fill="#3ee6c7" />
+              <path d="M20 38.5C13.4 33 6.5 25.4 6.5 16.4a13.5 13.5 0 0 1 27 0C33.5 25.4 26.6 33 20 38.5Z" fill="#FF5B3B" />
+              <ellipse cx="20" cy="16.4" rx="9.6" ry="4.4" stroke="#FFF5EA" strokeWidth="2.1" />
+              <circle cx="20" cy="16.4" r="3.1" fill="#FFF5EA" />
+              <circle cx="28.4" cy="14.6" r="1.9" fill="#FFC53D" />
             </svg>
             <div style={{ display: "flex", fontSize: 44, fontWeight: 700, color: "#fff" }}>
-              Spot<span style={{ color: "#7ff0da" }}>Vibe</span>
+              Spot<span style={{ color: "#FF5B3B" }}>Vibe</span>
             </div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", maxWidth: 720 }}>
