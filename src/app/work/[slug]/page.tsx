@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CalendarDays, Globe, MapPin, Move3d, PlayCircle, Camera } from "lucide-react";
+import { ArrowRight, Box, CalendarDays, Globe, MapPin, Move3d, PlayCircle, Camera } from "lucide-react";
 import { FinalCta } from "@/components/home/final-cta";
 import { PageHero, RelatedLinks } from "@/components/layout/page-hero";
 import { ShootCover, ShootGrid, categoryLabel } from "@/components/shoots/shoot-card";
@@ -50,6 +50,7 @@ export default async function ShootPage({ params }: PageProps<"/work/[slug]">) {
 
   const links = [
     shoot.mapsUrl && { href: shoot.mapsUrl, label: "Open 360° on Google Maps", icon: Move3d, primary: true },
+    shoot.tour3dUrl && { href: shoot.tour3dUrl, label: "Open 3D tour", icon: Box, primary: !shoot.mapsUrl },
     shoot.instagramUrl && { href: shoot.instagramUrl, label: "Watch on Instagram", icon: Camera },
     shoot.youtubeUrl && { href: shoot.youtubeUrl, label: "Watch on YouTube", icon: PlayCircle },
     shoot.websiteUrl && { href: shoot.websiteUrl, label: "Visit their website", icon: Globe },
@@ -89,6 +90,33 @@ export default async function ShootPage({ params }: PageProps<"/work/[slug]">) {
       <div className="bg-mist-50 py-16 lg:py-20">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_20rem]">
           <article className="min-w-0 space-y-10">
+            {shoot.tour3dUrl && (
+              <section aria-labelledby="view-3d">
+                <h2 id="view-3d" className="mb-4 text-2xl font-semibold text-ink-900">
+                  Walk through in 3D
+                </h2>
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] bg-midnight-900 ring-1 ring-midnight-900/10">
+                  <iframe
+                    src={shoot.tour3dUrl}
+                    title={`${shoot.businessName} 3D virtual tour`}
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allow="fullscreen; gyroscope; accelerometer; xr-spatial-tracking"
+                    allowFullScreen
+                    sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation"
+                    className="absolute inset-0 size-full border-0"
+                  />
+                </div>
+                <p className="mt-2 text-sm text-ink-500">
+                  Drag to look around and tap the arrows to move. Not loading?{" "}
+                  <a href={shoot.tour3dUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-mint-700 underline">
+                    Open the 3D tour in a new tab
+                  </a>
+                  .
+                </p>
+              </section>
+            )}
+
             {shoot.mapsEmbedSrc && (
               <section aria-labelledby="view-360">
                 <h2 id="view-360" className="mb-4 text-2xl font-semibold text-ink-900">

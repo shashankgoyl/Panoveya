@@ -165,11 +165,15 @@ create table if not exists public.shoots (
   cover_image_url  text,                             -- public image URL (see storage bucket below)
   maps_url         text,                             -- link to the business / 360° view on Google Maps
   maps_embed_src   text,                             -- optional: the src="…" from Google Maps "Embed a map"
+  tour_3d_url      text,                             -- optional: share link of the 3D tour (Insta360 / Ricoh app)
   instagram_url    text,
   youtube_url      text,
   website_url      text,
   sort_order       integer not null default 0        -- higher numbers show first
 );
+
+-- Added later: 3D tour link. Safe to run again on an existing table.
+alter table public.shoots add column if not exists tour_3d_url text;
 
 create index if not exists shoots_published_idx on public.shoots (published, sort_order desc, shoot_date desc);
 

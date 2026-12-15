@@ -20,6 +20,8 @@ export type Shoot = {
   coverImageUrl: string | null;
   mapsUrl: string | null;
   mapsEmbedSrc: string | null;
+  /** 3D walkthrough link (Insta360 / Ricoh tour share link). */
+  tour3dUrl: string | null;
   instagramUrl: string | null;
   youtubeUrl: string | null;
   websiteUrl: string | null;
@@ -37,13 +39,14 @@ type ShootRow = {
   cover_image_url: string | null;
   maps_url: string | null;
   maps_embed_src: string | null;
+  tour_3d_url: string | null;
   instagram_url: string | null;
   youtube_url: string | null;
   website_url: string | null;
 };
 
 const COLUMNS =
-  "slug,business_name,category,area,city,shoot_date,summary,description,cover_image_url,maps_url,maps_embed_src,instagram_url,youtube_url,website_url";
+  "slug,business_name,category,area,city,shoot_date,summary,description,cover_image_url,maps_url,maps_embed_src,tour_3d_url,instagram_url,youtube_url,website_url";
 
 /** Only http(s) links are used; anything else is dropped. */
 function safeUrl(value: string | null) {
@@ -54,6 +57,12 @@ function safeUrl(value: string | null) {
   } catch {
     return null;
   }
+}
+
+/** https links only (embedded 3D tours must be served securely). */
+function safeHttpsUrl(value: string | null) {
+  const url = safeUrl(value);
+  return url?.startsWith("https://") ? url : null;
 }
 
 /** Google Maps embeds only, so the page never frames another site. */
@@ -77,6 +86,7 @@ function toShoot(row: ShootRow): Shoot {
     coverImageUrl: safeUrl(row.cover_image_url),
     mapsUrl: safeUrl(row.maps_url),
     mapsEmbedSrc: safeMapsEmbed(row.maps_embed_src),
+    tour3dUrl: safeHttpsUrl(row.tour_3d_url),
     instagramUrl: safeUrl(row.instagram_url),
     youtubeUrl: safeUrl(row.youtube_url),
     websiteUrl: safeUrl(row.website_url),
@@ -91,19 +101,26 @@ export async function getPublishedShoots(): Promise<Shoot[]> {
 
   const supabase = getSupabaseAdmin();
   if (!supabase) return [];
-  const { data, error } = await supabase
-    .from("shoots")
-    .select(COLUMNS)
-    .eq("published", true)
-    .order("sort_order", { ascending: false })
-    .order("shoot_date", { ascending: false, nullsFirst: false })
-    .order("created_at", { ascending: false })
-    .limit(500);
-  if (error) {
-    console.error(`[shoots] Could not load shoots: ${error.message}`);
+  const load = (columns: string) =>
+    supabase
+      .from("shoots")
+      .select(columns)
+      .eq("published", true)
+      .order("sort_order", { ascending: false })
+      .order("shoot_date", { ascending: false, nullsFirst: false })
+      .order("created_at", { ascending: false })
+      .limit(500);
+
+  let { data, error } = await load(COLUMNS);
+  // Tables created before 3D tours existed have no tour_3d_url column yet; still show their shoots.
+  if (error?.message.includes("tour_3d_url")) {
+    ({ data, error } = await load(COLUMNS.replace("tour_3d_url,", "")));
+  }
+  if (error || !data) {
+    console.error(`[shoots] Could not load shoots: ${error?.message ?? "no data"}`);
     return [];
   }
-  return (data as ShootRow[]).map(toShoot);
+  return (data as unknown as Partial<ShootRow>[]).map((row) => toShoot({ tour_3d_url: null, ...row } as ShootRow));
 }
 
 export async function getShoot(slug: string) {
