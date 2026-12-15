@@ -161,12 +161,19 @@ and a public `shoots` image bucket).
    - `maps_url`: the Google Maps link to the business or its 360° photo (Share → Copy link)
    - `maps_embed_src` *(optional, shows the 360° right on the page)*: Google Maps → Share →
      **Embed a map** → copy only the `src="…"` value (starts with `https://www.google.com/maps/embed`)
+   - `tour_3d_url` *(optional, shows a 3D walkthrough on the page)*: the share link of the tour
+     from the Insta360 or Ricoh app (must start with `https://`). The shoot also gets a
+     "3D tour" badge. If the tour app doesn't allow embedding, visitors still get an
+     "Open 3D tour" button.
    - `instagram_url`, `youtube_url`, `website_url` (optional)
    - `sort_order` *(optional)*: higher numbers appear first
 3. Tick **published** and Save. To hide a shoot later, untick it.
 
-Only ask a business before publishing its shoot on your site. Links that aren't `http(s)`, and
-embeds that aren't from Google Maps, are ignored for safety.
+Only ask a business before publishing its shoot on your site. Links that aren't `http(s)`, Maps embeds that
+aren't from Google Maps, and 3D tour links that aren't `https`, are ignored for safety.
+
+**Already ran `shoots.sql` before 3D tours were added?** Run it again (or just
+`alter table public.shoots add column if not exists tour_3d_url text;`) to add the `tour_3d_url` column.
 
 ## Supabase: form submissions and visitor analytics
 

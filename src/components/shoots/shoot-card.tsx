@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, Box, MapPin } from "lucide-react";
 import { IndustryIcon } from "@/components/industries/industry-visual";
 import { getIndustry } from "@/content/industries";
 import type { Shoot } from "@/lib/shoots";
@@ -67,6 +67,11 @@ export function ShootCard({ shoot }: { shoot: Shoot }) {
         <span className="absolute top-3 left-3 rounded-full bg-mint-400 px-2.5 py-1 text-xs font-semibold text-midnight-950">
           Client project
         </span>
+        {shoot.tour3dUrl && (
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-midnight-950/85 px-2.5 py-1 text-xs font-semibold text-white ring-1 ring-white/20">
+            <Box aria-hidden className="size-3.5 text-mint-300" /> 3D tour
+          </span>
+        )}
       </div>
       <div className="flex flex-1 flex-col p-6">
         <p className="text-xs font-semibold tracking-wider text-mint-700 uppercase">
