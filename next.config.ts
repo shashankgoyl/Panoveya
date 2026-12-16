@@ -30,6 +30,20 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  /**
+   * QR code target. Printed QR codes point to /qr, so where they lead can be
+   * changed here at any time without reprinting (temporary redirect on purpose).
+   * The UTM tags let site analytics count QR scans.
+   */
+  async redirects() {
+    return [
+      {
+        source: "/qr",
+        destination: "/?utm_source=qr&utm_medium=qr_code&utm_campaign=spotvibe_qr",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
