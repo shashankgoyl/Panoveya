@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { siInstagram } from "simple-icons";
 import { companyInstagram, instagramReels, reelEmbedSrc } from "@/content/reels";
+import { InstagramEmbeds } from "./instagram-embeds";
 
 export function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -39,20 +40,7 @@ export function InstagramReels({ hideWhenEmpty = false, limit = 6 }: { hideWhenE
           </a>
         </div>
         {reels.length > 0 ? (
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {reels.map((r, i) => (
-              <li key={r.src} className="overflow-hidden rounded-[1.5rem] bg-white ring-1 ring-white/10">
-                <iframe
-                  src={r.src}
-                  title={`SpotVibe Instagram reel ${i + 1}`}
-                  loading="lazy"
-                  allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"
-                  allowFullScreen
-                  className="block h-[620px] w-full border-0"
-                />
-              </li>
-            ))}
-          </ul>
+          <InstagramEmbeds permalinks={reels.map((r) => r.link)} />
         ) : (
           <a
             href={companyInstagram.url}
