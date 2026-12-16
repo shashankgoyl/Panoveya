@@ -1,11 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import { LogoMark } from "@/components/layout/logo";
 import { ButtonLink } from "@/components/ui/button";
-import { photographerCta, primaryCta } from "@/content/navigation";
+import { primaryCta } from "@/content/navigation";
+import { whatsappUrl } from "@/content/site";
 
 export function FinalCta({
-  title = "Your Space Deserves to Be Experienced.",
-  description = "Tell us about your business and we'll recommend the right tour for your space — no obligation.",
+  title = "Ready to be seen in 360°?",
+  description = "Tell us about your space. Message us on WhatsApp and we'll plan your shoot.",
 }: {
   title?: string;
   description?: string;
@@ -24,9 +25,11 @@ export function FinalCta({
               {primaryCta.label}
               <ArrowRight aria-hidden />
             </ButtonLink>
-            <ButtonLink href={photographerCta.href} size="lg" variant="ghostLight">
-              Join the Photographer Network
-            </ButtonLink>
+            {whatsappUrl() && (
+              <ButtonLink href={whatsappUrl()!} size="lg" variant="ghostLight" target="_blank" rel="noopener noreferrer">
+                Chat on WhatsApp
+              </ButtonLink>
+            )}
           </div>
         </div>
       </div>

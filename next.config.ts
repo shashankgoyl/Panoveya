@@ -37,6 +37,7 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      { source: "/shoots", destination: "/work", permanent: true },
       {
         source: "/qr",
         destination: "/?utm_source=qr&utm_medium=qr_code&utm_campaign=spotvibe_qr",

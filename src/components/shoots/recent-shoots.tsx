@@ -1,5 +1,4 @@
 import { ButtonLink } from "@/components/ui/button";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { getPublishedShoots } from "@/lib/shoots";
 import { ShootGrid } from "./shoot-card";
 
@@ -12,12 +11,9 @@ export async function RecentShoots() {
     <section id="our-work" aria-labelledby="our-work-heading" className="bg-mist-50 py-20 lg:py-28">
       <div className="container-page">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            id="our-work-heading"
-            eyebrow="Our work"
-            title="Spaces we've recently shot in 360°"
-            description="Real businesses customers can now explore on Google Maps before they visit."
-          />
+          <h2 id="our-work-heading" className="max-w-2xl text-3xl font-semibold tracking-tight text-ink-900 sm:text-5xl">
+            Spaces we&apos;ve shot.
+          </h2>
           <ButtonLink href="/work" variant="outline" className="self-start lg:self-auto">
             See all shoots
           </ButtonLink>

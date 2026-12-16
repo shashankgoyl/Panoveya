@@ -7,3 +7,4 @@ import "@photo-sphere-viewer/markers-plugin/index.css";
 
 export { Viewer } from "@photo-sphere-viewer/core";
 export { MarkersPlugin } from "@photo-sphere-viewer/markers-plugin";
+export { AutorotatePlugin } from "@photo-sphere-viewer/autorotate-plugin";
