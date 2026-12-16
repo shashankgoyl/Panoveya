@@ -5,6 +5,8 @@ import {
   packageOptions,
   photographyExperience,
   servicesRequired,
+  spaceSizes,
+  timingOptions,
 } from "./options";
 
 /**
@@ -57,21 +59,33 @@ const antiSpam = {
   submissionId: z.string().min(8).max(64).optional(),
 };
 
+/**
+ * Indian mobile numbers may be typed without the country code (98765 43210);
+ * they are stored as +91 98765 43210. Other numbers need their country code.
+ */
+const whatsappNumber = z
+  .string({ error: "Please enter your WhatsApp number." })
+  .trim()
+  .transform((v) => {
+    const digits = v.replace(/\D/g, "");
+    if (/^[6-9]\d{9}$/.test(digits)) return `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`;
+    if (/^0[6-9]\d{9}$/.test(digits)) return `+91 ${digits.slice(1, 6)} ${digits.slice(6)}`;
+    return v;
+  })
+  .pipe(phone);
+
 export const businessEnquirySchema = z.object({
+  businessType: z.enum(businessTypes, { error: "Please pick your type of space." }),
+  serviceRequired: z.enum(servicesRequired, { error: "Please pick what you need." }),
+  // Optional choices: an untouched radio group sends null.
+  venueSize: z.enum(["", ...spaceSizes]).nullish().transform((v) => v ?? ""),
+  timing: z.enum(["", ...timingOptions]).nullish().transform((v) => v ?? ""),
   name: trimmed(2, 100, "name"),
   businessName: trimmed(2, 150, "business name"),
-  businessType: z.enum(businessTypes, { error: "Please choose your business type." }),
-  location: trimmed(2, 120, "city and state"),
-  email,
-  phone,
-  serviceRequired: z.enum(servicesRequired, { error: "Please choose the service you need." }),
+  location: trimmed(2, 120, "area or city"),
+  phone: whatsappNumber,
+  email: z.union([z.literal(""), email]).optional(),
   packageInterest: z.enum(["", ...packageOptions.map((p) => p.value)]).optional(),
-  venueSize: z
-    .string()
-    .trim()
-    .max(120, "Please keep this under 120 characters.")
-    .optional()
-    .or(z.literal("")),
   message: z
     .string()
     .trim()

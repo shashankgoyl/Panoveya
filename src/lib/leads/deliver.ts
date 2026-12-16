@@ -16,8 +16,8 @@ export type LeadField = { label: string; value: string };
 export type Lead = {
   kind: LeadKind;
   subject: string;
-  /** Email address of the person who submitted the form, used as reply-to. */
-  replyTo: string;
+  /** Email address of the person who submitted the form, used as reply-to (if they gave one). */
+  replyTo?: string;
   fields: LeadField[];
   /** Supabase table this lead is stored in. */
   table: "business_enquiries" | "photographer_applications";
@@ -82,7 +82,7 @@ export async function deliverLead(lead: Lead): Promise<DeliveryResult> {
     const { data, error } = await resend.emails.send({
       from: config.from,
       to: config.to,
-      replyTo: lead.replyTo,
+      ...(lead.replyTo ? { replyTo: lead.replyTo } : {}),
       subject: lead.subject,
       text: renderText(lead, `${receivedAt} IST`),
       html: renderHtml(lead, `${receivedAt} IST`),

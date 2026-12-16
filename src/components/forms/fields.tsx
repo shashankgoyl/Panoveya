@@ -195,3 +195,69 @@ export function HoneypotField({ registration }: { registration: UseFormRegisterR
     </div>
   );
 }
+
+/** Tap-to-choose pills: a radio group styled as buttons, with a visible legend and error. */
+export function ChoiceField({
+  id,
+  label,
+  options,
+  error,
+  required,
+  registration,
+  className,
+}: {
+  id: string;
+  label: string;
+  options: readonly string[];
+  error?: FieldError;
+  required?: boolean;
+  registration: UseFormRegisterReturn;
+  className?: string;
+}) {
+  return (
+    <fieldset
+      className={cn("min-w-0", className)}
+      aria-describedby={error ? `${id}-error` : undefined}
+      aria-invalid={error ? true : undefined}
+    >
+      <legend className="text-sm font-semibold text-ink-900">
+        {label}
+        {required ? (
+          <span className="ml-0.5 text-red-700" aria-hidden>
+            *
+          </span>
+        ) : (
+          <span className="ml-1.5 text-xs font-normal text-ink-500">(optional)</span>
+        )}
+      </legend>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {options.map((option, i) => (
+          <label key={option} className="relative cursor-pointer">
+            <input
+              type="radio"
+              value={option}
+              id={`${id}-${i}`}
+              className="peer absolute inset-0 size-full cursor-pointer opacity-0"
+              {...registration}
+            />
+            <span
+              className={cn(
+                "inline-flex min-h-11 items-center rounded-full border bg-white px-4 text-sm font-medium text-ink-900 transition-colors",
+                "peer-hover:border-mint-600 peer-checked:border-midnight-950 peer-checked:bg-midnight-950 peer-checked:text-white",
+                "peer-focus-visible:ring-2 peer-focus-visible:ring-mint-400 peer-focus-visible:ring-offset-2",
+                error ? "border-red-300" : "border-midnight-900/15",
+              )}
+            >
+              {option}
+            </span>
+          </label>
+        ))}
+      </div>
+      {error?.message && (
+        <p id={`${id}-error`} className="mt-2 text-sm font-medium text-red-700">
+          {error.message}
+        </p>
+      )}
+    </fieldset>
+  );
+}

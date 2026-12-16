@@ -1,23 +1,32 @@
 /** Select options shared by forms, validation and email templates. */
 
 export const businessTypes = [
-  "Hotel / resort / homestay",
-  "Restaurant / café / bar",
-  "Wedding venue / banquet hall / event space",
-  "Real estate (agent, owner or developer)",
-  "Retail store / showroom",
-  "School / college / institution",
+  "Café / restaurant",
+  "Gym / fitness",
+  "Hostel / PG",
+  "Salon / spa / clinic",
+  "Office / coworking",
+  "Hotel / homestay",
+  "Shop / showroom",
+  "Venue / banquet",
   "Other",
 ] as const;
 
 export const servicesRequired = [
-  "Google Maps 360° imagery",
-  "Branded website virtual tour",
-  "Both Google Maps and website tour",
-  "3D tour / floor-plan experience",
-  "Professional 360° photography only",
-  "Not sure yet — please advise",
+  "360° on Google Maps",
+  "3D walkthrough tour",
+  "Both",
+  "Not sure yet",
 ] as const;
+
+export const spaceSizes = [
+  "Small (1 room)",
+  "Medium (2–4 areas)",
+  "Large (5+ areas or floors)",
+  "Multiple outlets",
+] as const;
+
+export const timingOptions = ["This week", "This month", "Just exploring"] as const;
 
 export const packageOptions = [
   { value: "starter", label: "Starter — small cafés, shops and compact spaces" },
