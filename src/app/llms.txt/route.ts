@@ -1,44 +1,60 @@
 import { faqs } from "@/content/faqs";
 import { industries } from "@/content/industries";
 import { articles } from "@/content/insights";
-import { serviceStatusLabel, serviceSummaries, servicePages } from "@/content/services";
+import { instagramReels } from "@/content/reels";
 import { absoluteUrl, siteConfig } from "@/content/site";
+import { team } from "@/content/team";
+import { getPublishedShoots } from "@/lib/shoots";
 
 /**
- * /llms.txt — an optional, plain-text summary of the site for AI tools.
- * It's a supplementary resource (llmstxt.org proposal) and carries no ranking guarantee.
- * Generated from the same content files as the website, so it stays consistent.
+ * /llms.txt — a plain-text summary of SpotVibe for AI assistants (llmstxt.org).
+ * Built from the same content files as the website, so it stays accurate.
  */
-export function GET() {
+export async function GET() {
+  const shoots = await getPublishedShoots();
+  const { contact, pricing } = siteConfig;
   const lines = [
     `# ${siteConfig.name}`,
     "",
     `> ${siteConfig.description}`,
     "",
-    `Tagline: ${siteConfig.tagline}`,
-    `Mission: ${siteConfig.mission}`,
-    `Location: ${siteConfig.location}`,
+    "## Key facts",
+    `- What: 360° photos of a business's interior, published on its Google Maps listing so customers can look inside before visiting. 3D walkthrough tours are also available.`,
+    `- Who it's for: cafés, restaurants, gyms, hostels and PGs, salons, spas and clinics, coworking spaces and offices, hotels, shops and showrooms, venues, schools.`,
+    `- Where: based in ${siteConfig.location}; serves ${siteConfig.areasServed.join(", ")} (Delhi NCR).`,
+    `- Price: ${pricing.summary}`,
+    "- Timing: the on-site shoot takes 30–90 minutes; the 360° view usually goes live on Google Maps in about a week (Google decides final publication).",
+    "- Privacy: visible faces are blurred. No need to close the business for the shoot.",
+    "- Booking: reply \"Agree\" to the short agreement on WhatsApp or email; no signature needed.",
+    "- Independence: SpotVibe is not part of or affiliated with Google, and does not guarantee rankings or more customers.",
+    `- Tagline: ${siteConfig.tagline}`,
     "",
-    "Notes: SpotVibe is independent and not affiliated with Google. Portfolio items on the website are labelled concept demos until client projects are published. No guaranteed results are offered.",
+    "## Contact",
+    ...(contact.phone ? [`- Phone / WhatsApp: ${contact.phone}`] : []),
+    ...(contact.email ? [`- Email: ${contact.email}`] : []),
+    `- Website: ${siteConfig.url}`,
+    `- Book a shoot: ${absoluteUrl("/contact")}`,
+    ...siteConfig.social.filter((s) => s.href).map((s) => `- ${s.label}: ${s.href}`),
     "",
-    "## Services",
-    ...serviceSummaries.map((s) => `- ${s.title} (${serviceStatusLabel[s.status]}): ${s.summary}`),
+    "## Team",
+    ...team.map((m) => `- ${m.name}, ${m.role}: ${m.about} Phone: ${m.phone}. Instagram: https://www.instagram.com/${m.instagram}/`),
     "",
-    "## Service pages",
-    ...servicePages.map((s) => `- [${s.title}](${absoluteUrl(`/services/${s.slug}`)}): ${s.metaDescription}`),
+    "## Client shoots",
+    ...(shoots.length
+      ? shoots.map(
+          (s) =>
+            `- [${s.businessName}](${absoluteUrl(`/work/${s.slug}`)}), ${[s.area, s.city].filter(Boolean).join(", ")}${s.shootDate ? ` (shot ${s.shootDate})` : ""}: ${s.summary ?? ""}`,
+        )
+      : ["- First client shoots are being added."]),
     "",
     "## Industries",
     ...industries.map((i) => `- [${i.name}](${absoluteUrl(`/industries/${i.slug}`)}): ${i.metaDescription}`),
     "",
-    "## Insights",
-    ...articles.map((a) => `- [${a.title}](${absoluteUrl(`/insights/${a.slug}`)}): ${a.keyTakeaway}`),
-    "",
+    ...(instagramReels.length ? ["## Instagram reels", ...instagramReels.map((r) => `- ${r}`), ""] : []),
     "## Frequently asked questions",
     ...faqs.flatMap((f) => [`### ${f.question}`, f.answer, ""]),
-    "## Key pages",
-    `- [Get a free quote](${absoluteUrl("/contact")})`,
-    `- [Photographer network](${absoluteUrl("/photographer-network")})`,
-    `- [About](${absoluteUrl("/about")})`,
+    "## Guides",
+    ...articles.map((a) => `- [${a.title}](${absoluteUrl(`/insights/${a.slug}`)}): ${a.keyTakeaway}`),
     "",
   ];
 

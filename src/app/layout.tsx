@@ -27,7 +27,7 @@ const sora = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — 360° Virtual Tours for Businesses in India`,
+    default: `${siteConfig.name} — 360° Google Maps Virtual Tours in Delhi NCR`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -45,6 +45,31 @@ export const metadata: Metadata = {
   },
   formatDetection: { telephone: false, email: false, address: false },
   category: "business",
+  keywords: [
+    "360 virtual tour Delhi",
+    "Google Maps 360 photos",
+    "Google Street View photographer Delhi",
+    "360 tour for cafe",
+    "virtual tour for gym",
+    "hostel virtual tour",
+    "Google Business Profile photos Delhi",
+    "SpotVibe",
+  ],
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-video-preview": -1, "max-snippet": -1 },
+  },
+  // Search Console / Bing Webmaster verification: set these in Vercel when you have the codes.
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } }
+      : {}),
+  },
 };
 
 export const viewport: Viewport = {

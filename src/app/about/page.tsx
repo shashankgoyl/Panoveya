@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Compass, Eye, Handshake, Layers } from "lucide-react";
 import { FinalCta } from "@/components/home/final-cta";
 import { PageHero } from "@/components/layout/page-hero";
@@ -11,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "About SpotVibe",
   description:
-    "SpotVibe is an Indian startup creating 360° virtual tours for businesses and building a nationwide network of 360° photographers. Our mission, principles and roadmap.",
+    "SpotVibe is a New Delhi startup that puts cafés, gyms, hostels and local businesses on Google Maps in 360°. Meet the team, our principles and what's next.",
   path: "/about",
 });
 
@@ -33,8 +34,8 @@ const principles = [
   },
   {
     icon: Compass,
-    title: "Local, nationwide",
-    body: "A growing network of trained photographers lets us reach businesses beyond the largest metros.",
+    title: "Local first",
+    body: "We start in Delhi NCR and grow city by city with a network of trained 360° photographers.",
   },
 ];
 
@@ -90,23 +91,22 @@ export default function AboutPage() {
           <SectionHeading
             id="story"
             eyebrow="What we do"
-            title="Two businesses, one brand"
+            title="What SpotVibe does"
             description={
               <div className="space-y-4">
                 <p>
-                  {siteConfig.name} is an Indian startup with two complementary goals. First, we create
-                  immersive 360° virtual tours for hotels, restaurants, wedding venues, property,
-                  showrooms and institutions, so customers can explore a space before they visit.
+                  {siteConfig.name} is a startup from Connaught Place, New Delhi. We shoot cafés,
+                  restaurants, gyms, hostels, salons, offices and shops in 360° and publish the view on
+                  their Google Maps listing, so customers can look inside before they visit.
                 </p>
                 <p>
-                  Second, we&apos;re building a nationwide network of trained 360° photographers, so
-                  businesses in every region can get consistent, professional capture without relying on
-                  a single city-based team.
+                  A shoot takes 30–90 minutes and the view usually goes live in about a week. We work
+                  across Delhi NCR, and we&apos;re building a network of 360° photographers to reach more
+                  cities.
                 </p>
                 <p>
-                  We&apos;re at the beginning of that journey. Our portfolio currently shows concept demos
-                  rather than client work, and we&apos;ll add real projects — with permission — as
-                  they&apos;re delivered.
+                  We&apos;re a small team: Shashank (technical), Ujjawal (shoots) and Naman (social media).
+                  See our latest client work on the <Link href="/work" className="font-semibold text-mint-700 underline underline-offset-2">Shoots</Link> page.
                 </p>
               </div>
             }

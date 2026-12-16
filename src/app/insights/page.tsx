@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Insights: Virtual Tour Guides for Businesses",
   description:
-    "Practical guides on 360° virtual tours, Google Maps imagery and preparing your venue for a shoot — written for hotels, restaurants, venues and property in India.",
+    "Practical guides on 360° virtual tours, Google Maps imagery and preparing your venue for a shoot — written for cafés, gyms, hostels, hotels and local businesses in India.",
   path: "/insights",
 });
 

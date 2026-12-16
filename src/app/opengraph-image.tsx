@@ -66,7 +66,7 @@ export default async function OpengraphImage() {
               {siteConfig.tagline}
             </div>
             <div style={{ marginTop: 24, fontSize: 28, color: "#cbd5e1", lineHeight: 1.35 }}>
-              Immersive 360° virtual tours for hotels, restaurants, venues and businesses in India.
+              360° Google Maps tours for cafés, gyms, hostels and local businesses in Delhi NCR.
             </div>
           </div>
         </div>

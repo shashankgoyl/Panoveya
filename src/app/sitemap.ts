@@ -46,6 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...shoots.map((s) => ({
       url: absoluteUrl(`/work/${s.slug}`),
+      ...(s.shootDate ? { lastModified: s.shootDate } : {}),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

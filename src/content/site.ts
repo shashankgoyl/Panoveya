@@ -29,17 +29,28 @@ export type SocialLink = {
 export const siteConfig = {
   name: "SpotVibe",
   legalName: null as string | null, // e.g. "SpotVibe Technologies Pvt. Ltd." once registered
-  tagline: "Experience Every Space Before You Arrive.",
+  tagline: "Feel the place before you go.",
   mission:
     "Help people experience physical places digitally and help businesses turn online visitors into real customers.",
   description:
-    "SpotVibe is an Indian startup creating immersive 360° virtual tours for hotels, restaurants, wedding venues, real estate, retail and institutions, and building a nationwide network of professional 360° photographers.",
+    "SpotVibe is a Delhi-based startup that shoots 360° virtual tours of cafés, restaurants, gyms, hostels, PGs, salons, clinics, offices, hotels and shops, and publishes them on Google Maps so customers can look inside before they visit. It serves Delhi NCR.",
   url: resolveSiteUrl(),
   locale: "en_IN",
   country: "India",
-  city: "Delhi",
+  city: "New Delhi",
+  region: "Delhi",
   /** Where the business is based, as shown on the site. */
-  location: "Delhi, India",
+  location: "Connaught Place, New Delhi, India",
+  /** Cities served, used in structured data and answers for AI search. */
+  areasServed: ["New Delhi", "Delhi", "Gurugram", "Noida", "Ghaziabad", "Faridabad"],
+  /** Current public pricing (confirmed with each business before the shoot). */
+  pricing: {
+    advance: 199,
+    afterLiveMin: 599,
+    afterLiveMax: 1999,
+    summary:
+      "₹199 to book the shoot, then a one-time ₹599–₹1,999 after the 360° view is live on Google Maps, depending on the size of the space. No monthly fees. Multi-outlet and bulk shoots are priced on request.",
+  },
   /** Year the business started trading — used in the copyright line. */
   foundingYear: 2026,
 
@@ -57,7 +68,7 @@ export const siteConfig = {
     address: null as string | null,
     /** Short statement about service coverage shown on contact pages. */
     serviceArea:
-      "Based in Delhi, India. We are building a photographer network to serve businesses across Indian cities and towns.",
+      "Based in Connaught Place, New Delhi. We shoot across Delhi NCR: Delhi, Gurugram, Noida, Ghaziabad and Faridabad.",
     /** Typical response time statement. Keep it honest. */
     responseTime: "We aim to reply to new enquiries within two working days.",
   },

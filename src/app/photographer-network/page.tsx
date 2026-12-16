@@ -73,7 +73,7 @@ export default function PhotographerNetworkPage() {
         ]}
         eyebrow="Photographer network"
         title="Turn Your 360° Skills Into Opportunities."
-        intro="SpotVibe is building a nationwide network of trained 360° photographers to serve hotels, restaurants, venues and property across India. Register your interest and be considered for future assignments in your area."
+        intro="SpotVibe is building a network of trained 360° photographers to shoot cafés, gyms, hostels and local businesses, starting in Delhi NCR. Register your interest and be considered for future assignments in your area."
       >
         <ButtonLink href="#apply" size="lg">
           Apply to Join the Network
