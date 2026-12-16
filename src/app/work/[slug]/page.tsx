@@ -90,6 +90,32 @@ export default async function ShootPage({ params }: PageProps<"/work/[slug]">) {
       <div className="bg-mist-50 py-16 lg:py-20">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_20rem]">
           <article className="min-w-0 space-y-10">
+            {shoot.videos.length > 0 && (
+              <section aria-labelledby="videos">
+                <h2 id="videos" className="mb-4 text-2xl font-semibold text-ink-900">
+                  See the space
+                </h2>
+                <div className="grid grid-cols-2 gap-4 sm:max-w-xl">
+                  {shoot.videos.map((v) => (
+                    <figure key={v.src} className="min-w-0">
+                      <video
+                        src={v.src}
+                        poster={v.poster}
+                        controls
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        aria-label={`${shoot.businessName}: ${v.label ?? "walkthrough video"}`}
+                        className="aspect-[9/16] w-full rounded-[var(--radius-card)] bg-midnight-900 object-cover ring-1 ring-midnight-900/10"
+                      />
+                      {v.label && <figcaption className="mt-2 text-sm text-ink-500">{v.label}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {shoot.tour3dUrl && (
               <section aria-labelledby="view-3d">
                 <h2 id="view-3d" className="mb-4 text-2xl font-semibold text-ink-900">

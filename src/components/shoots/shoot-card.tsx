@@ -29,7 +29,7 @@ export function ShootCover({
   priority?: boolean;
 }) {
   const alt = `${shoot.businessName}${shoot.area ? `, ${shoot.area}` : ""} — 360° shoot by SpotVibe`;
-  if (shoot.coverImageUrl && isSupabaseImage(shoot.coverImageUrl)) {
+  if (shoot.coverImageUrl && (shoot.coverImageUrl.startsWith("/") || isSupabaseImage(shoot.coverImageUrl))) {
     return (
       <Image src={shoot.coverImageUrl} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
     );

@@ -136,6 +136,14 @@ These values flow automatically into the header, footer, contact page, form fall
 Organization JSON-LD and `llms.txt`. A `LocalBusiness` schema is intentionally **not** included —
 add one only once a verified business address exists.
 
+## Our Work: shoots kept in the code
+
+Shoots with videos live in `src/content/work.ts`, with their files in
+`public/work/<slug>/` (`cover.jpg`, and vertical `clip-N.mp4` videos with a
+`clip-N.jpg` poster, compressed to about 720 px wide). Each entry shows on
+`/work`, its own page, its industry page and the homepage, together with any
+shoots added in Supabase. A Supabase row with the same slug replaces it.
+
 ## Our Work: adding a shoot (no code needed)
 
 Every shoot you add in Supabase gets its own page at `/work/<slug>`, appears on `/work`, on the
