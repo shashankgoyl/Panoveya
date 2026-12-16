@@ -18,7 +18,7 @@ export const team: TeamMember[] = [
     about: "Website, Google Maps publishing and anything technical.",
     phone: "+91 89291 55621",
     instagram: "shashank._goyal",
-    photo: "/team/shashank.jpg",
+    photo: "/team/shashank-v2.jpg",
   },
   {
     name: "Ujjawal",
@@ -26,6 +26,7 @@ export const team: TeamMember[] = [
     about: "Booking and planning your 360° shoot on site.",
     phone: "+91 79063 38849",
     instagram: "ujjawal_764",
+    photo: "/team/ujjawal.jpg",
   },
   {
     name: "Naman",
@@ -33,6 +34,7 @@ export const team: TeamMember[] = [
     about: "Instagram and YouTube features, reels and collaborations.",
     phone: "+91 63781 38602",
     instagram: "oye._naman_",
+    photo: "/team/naman.jpg",
   },
 ];
 
