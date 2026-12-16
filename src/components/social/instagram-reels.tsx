@@ -39,7 +39,7 @@ export function InstagramReels({ hideWhenEmpty = false, limit = 6 }: { hideWhenE
           </a>
         </div>
         {reels.length > 0 ? (
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {reels.map((r, i) => (
               <li key={r.src} className="overflow-hidden rounded-[1.5rem] bg-white ring-1 ring-white/10">
                 <iframe
