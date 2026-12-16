@@ -1,0 +1,37 @@
+/** The SpotVibe team, shown on /team with direct contact buttons. */
+export type TeamMember = {
+  name: string;
+  role: string;
+  /** What to contact this person about. */
+  about: string;
+  /** Display format with country code. */
+  phone: string;
+  instagram: string;
+};
+
+export const team: TeamMember[] = [
+  {
+    name: "Shashank Goyal",
+    role: "Technical Head",
+    about: "Website, Google Maps publishing and anything technical.",
+    phone: "+91 89291 55621",
+    instagram: "shashank._goyal",
+  },
+  {
+    name: "Ujjawal",
+    role: "Shoots",
+    about: "Booking and planning your 360° shoot on site.",
+    phone: "+91 79063 38849",
+    instagram: "ujjawal_764",
+  },
+  {
+    name: "Naman",
+    role: "Social Media",
+    about: "Instagram and YouTube features, reels and collaborations.",
+    phone: "+91 63781 38602",
+    instagram: "oye._naman_",
+  },
+];
+
+/** "+91 89291 55621" → "918929155621" for tel: and wa.me links. */
+export const digitsOnly = (phone: string) => phone.replace(/\D/g, "");

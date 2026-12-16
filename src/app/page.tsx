@@ -4,6 +4,7 @@ import { Hero360 } from "@/components/home/hero-360";
 import { IndustriesStrip } from "@/components/home/industries-strip";
 import { StepsSection } from "@/components/home/steps-section";
 import { RecentShoots } from "@/components/shoots/recent-shoots";
+import { InstagramReels } from "@/components/social/instagram-reels";
 import { panoramaScenes } from "@/content/panoramas";
 import { siteConfig } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -28,6 +29,7 @@ export default function HomePage() {
     <>
       <Hero360 scenes={scenes} />
       <RecentShoots />
+      <InstagramReels hideWhenEmpty />
       <StepsSection />
       <IndustriesStrip />
       <FinalCta />
