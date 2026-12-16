@@ -7,9 +7,9 @@ import { siteConfig, whatsappUrl } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact & Free Quote",
+  title: "Book a 360° Shoot",
   description:
-    "Request a free, no-obligation quote for a 360° virtual tour of your hotel, restaurant, venue, property, showroom or campus. SpotVibe serves businesses across India.",
+    "Book a 360° Google Maps shoot for your café, gym, hostel, salon, office or shop. Tap a few options and we'll message you on WhatsApp.",
   path: "/contact",
 });
 
@@ -47,8 +47,8 @@ export default function ContactPage() {
           { name: "Contact", path: "/contact" },
         ]}
         eyebrow="Contact"
-        title="Tell us about your space"
-        intro="Share a few details and we'll recommend the right tour and send a no-obligation quote. Prices depend on your venue size, capture points, travel, editing, hosting and publishing needs."
+        title="Book your 360° shoot"
+        intro="Tap a few options. We'll message you on WhatsApp to plan it."
       />
       <section className="bg-mist-50 py-16 lg:py-24">
         <div className="container-page grid gap-10 lg:grid-cols-[1.6fr_1fr]">
@@ -56,10 +56,7 @@ export default function ContactPage() {
             id="enquiry"
             className="rounded-[1.5rem] bg-white p-6 shadow-[var(--shadow-soft)] ring-1 ring-midnight-900/6 sm:p-10"
           >
-            <h2 className="text-2xl font-semibold text-ink-900">Business enquiry</h2>
-            <p className="mt-2 mb-8 text-sm text-ink-500">
-              For hotels, restaurants, venues, property, retail and institutions.
-            </p>
+            <h2 className="sr-only">Shoot request</h2>
             <BusinessEnquiryForm
               fallback={{ email: contact.email, whatsapp: contact.whatsapp, phone: contact.phone }}
             />
