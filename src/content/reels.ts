@@ -2,7 +2,12 @@
  * Instagram reels shown on the website (newest first). Paste the reel's link,
  * e.g. "https://www.instagram.com/reel/ABC123xyz/". They play right on the page.
  */
-export const instagramReels: string[] = [];
+export const instagramReels: string[] = [
+  "https://www.instagram.com/reel/Dg_3tjBSFZI/",
+  "https://www.instagram.com/reel/Dg_roOLSrKZ/",
+  "https://www.instagram.com/reel/Dg-5ndwSNYd/",
+  "https://www.instagram.com/reel/Dg-bLyPy9tY/",
+];
 
 export const companyInstagram = { handle: "spotvibe360", url: "https://www.instagram.com/spotvibe360/" };
 
