@@ -63,7 +63,7 @@ export const siteConfig = {
   },
 
   social: [
-    { label: "Instagram", href: null },
+    { label: "Instagram", href: "https://www.instagram.com/spotvibe360/" },
     { label: "LinkedIn", href: null },
     { label: "YouTube", href: null },
     { label: "X (Twitter)", href: null },
