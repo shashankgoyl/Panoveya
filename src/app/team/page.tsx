@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Mail, Phone } from "lucide-react";
 import { siWhatsapp } from "simple-icons";
 import { FinalCta } from "@/components/home/final-cta";
@@ -54,12 +55,22 @@ export default function TeamPage() {
               return (
                 <li key={m.name} className="flex flex-col rounded-[1.5rem] bg-white p-7 ring-1 ring-midnight-900/6">
                   <div className="flex items-center gap-4">
-                    <span
-                      aria-hidden
-                      className="flex size-14 items-center justify-center rounded-2xl bg-midnight-950 font-display text-lg font-semibold text-mint-300"
-                    >
-                      {initials}
-                    </span>
+                    {m.photo ? (
+                      <Image
+                        src={m.photo}
+                        alt={`${m.name}, ${m.role} at SpotVibe`}
+                        width={80}
+                        height={80}
+                        className="size-20 shrink-0 rounded-full object-cover ring-2 ring-mint-400 ring-offset-2"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden
+                        className="flex size-20 shrink-0 items-center justify-center rounded-full bg-midnight-950 font-display text-xl font-semibold text-mint-300 ring-2 ring-mint-400/40 ring-offset-2"
+                      >
+                        {initials}
+                      </span>
+                    )}
                     <div>
                       <h2 className="text-xl font-semibold text-ink-900">{m.name}</h2>
                       <p className="text-sm font-semibold text-mint-700">{m.role}</p>

@@ -7,6 +7,8 @@ export type TeamMember = {
   /** Display format with country code. */
   phone: string;
   instagram: string;
+  /** Square profile photo in public/team/ (shows initials when missing). */
+  photo?: string;
 };
 
 export const team: TeamMember[] = [
@@ -16,6 +18,7 @@ export const team: TeamMember[] = [
     about: "Website, Google Maps publishing and anything technical.",
     phone: "+91 89291 55621",
     instagram: "shashank._goyal",
+    photo: "/team/shashank.jpg",
   },
   {
     name: "Ujjawal",
