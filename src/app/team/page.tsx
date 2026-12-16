@@ -7,10 +7,11 @@ import { InstagramIcon, InstagramReels } from "@/components/social/instagram-ree
 import { companyInstagram } from "@/content/reels";
 import { siteConfig, whatsappUrl } from "@/content/site";
 import { digitsOnly, team } from "@/content/team";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd, pageMetadata, teamJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our Team",
+  title: "Our Team — Contact SpotVibe Directly",
   description:
     "Meet the SpotVibe team: Shashank (technical head), Ujjawal (shoots) and Naman (social media). Call, WhatsApp or follow us on Instagram.",
   path: "/team",
@@ -141,6 +142,15 @@ export default function TeamPage() {
 
       <InstagramReels />
       <FinalCta />
+      <JsonLd
+        data={[
+          ...teamJsonLd(),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Team", path: "/team" },
+          ]),
+        ]}
+      />
     </>
   );
 }

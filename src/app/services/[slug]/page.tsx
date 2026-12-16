@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { getServicePage, servicePages, serviceStatusLabel } from "@/content/services";
-import { pageMetadata, serviceJsonLd } from "@/lib/seo";
+import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return servicePages.map((s) => ({ slug: s.slug }));
@@ -158,13 +158,16 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       </div>
       <FinalCta />
       <JsonLd
-        data={serviceJsonLd({
-          name: service.title,
-          description: service.metaDescription,
-          path,
-          serviceType: service.shortTitle,
-          audience: service.idealFor.map((i) => i.label),
-        })}
+        data={[
+          serviceJsonLd({
+            name: service.title,
+            description: service.metaDescription,
+            path,
+            serviceType: service.shortTitle,
+            audience: service.idealFor.map((i) => i.label),
+          }),
+          ...(service.faqs.length ? [faqJsonLd(service.faqs)] : []),
+        ]}
       />
     </>
   );

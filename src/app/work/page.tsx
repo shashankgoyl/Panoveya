@@ -8,10 +8,11 @@ import { ButtonLink } from "@/components/ui/button";
 import { industries } from "@/content/industries";
 import { panoramaScenes } from "@/content/panoramas";
 import { getPublishedShoots } from "@/lib/shoots";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd, itemListJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our Shoots: 360° Tours of Cafés, Gyms, Hostels & More",
+  title: "Our 360° Shoots in Delhi — Cafés, Gyms, Hostels & More",
   description:
     "Every space SpotVibe has shot in 360° for Google Maps: cafés, restaurants, gyms, hostels, salons and more. Watch each walkthrough and open its 360° view.",
   path: "/work",
@@ -96,6 +97,19 @@ export default async function WorkPage() {
       )}
 
       <FinalCta />
+      <JsonLd
+        data={[
+          itemListJsonLd({
+            name: "SpotVibe 360° shoots",
+            path: "/work",
+            items: shoots.map((s) => ({ name: s.businessName, path: `/work/${s.slug}` })),
+          }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Shoots", path: "/work" },
+          ]),
+        ]}
+      />
     </>
   );
 }

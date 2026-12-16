@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Virtual Tours by Industry",
   description:
-    "360° virtual tours for hotels and resorts, restaurants and cafés, wedding venues, real estate, retail showrooms and educational institutions in India.",
+    "360° Google Maps tours for cafés and restaurants, gyms, hostels and PGs, salons and clinics, coworking spaces, hotels, shops, venues and schools in Delhi NCR.",
   path: "/industries",
 });
 

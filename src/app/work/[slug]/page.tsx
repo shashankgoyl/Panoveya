@@ -7,7 +7,8 @@ import { PageHero, RelatedLinks } from "@/components/layout/page-hero";
 import { ShootCover, ShootGrid, categoryLabel } from "@/components/shoots/shoot-card";
 import { getIndustry } from "@/content/industries";
 import { getPublishedShoots, getShoot } from "@/lib/shoots";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { pageMetadata, shootJsonLd } from "@/lib/seo";
 
 const PLACEHOLDER = "__no-shoots-yet__";
 
@@ -228,6 +229,19 @@ export default async function ShootPage({ params }: PageProps<"/work/[slug]">) {
         </div>
       </div>
       <FinalCta />
+      <JsonLd
+        data={shootJsonLd({
+          businessName: shoot.businessName,
+          path,
+          description: shoot.summary ?? `${shoot.businessName} in ${place}, shot in 360° by SpotVibe.`,
+          locality: shoot.area,
+          city: shoot.city,
+          date: shoot.shootDate,
+          image: shoot.coverImageUrl,
+          mapsUrl: shoot.mapsUrl,
+          videos: shoot.videos,
+        })}
+      />
     </>
   );
 }

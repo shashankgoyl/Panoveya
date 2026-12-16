@@ -11,7 +11,7 @@ import { PageHero, RelatedLinks } from "@/components/layout/page-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ButtonLink } from "@/components/ui/button";
 import { getIndustry, industries } from "@/content/industries";
-import { pageMetadata, serviceJsonLd } from "@/lib/seo";
+import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }));
@@ -190,13 +190,16 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
       </div>
       <FinalCta />
       <JsonLd
-        data={serviceJsonLd({
-          name: `360° virtual tours for ${industry.name.toLowerCase()}`,
-          description: industry.metaDescription,
-          path,
-          serviceType: "360° virtual tour",
-          audience: [industry.name],
-        })}
+        data={[
+          serviceJsonLd({
+            name: `360° virtual tours for ${industry.name.toLowerCase()}`,
+            description: industry.metaDescription,
+            path,
+            serviceType: "360° virtual tour",
+            audience: [industry.name],
+          }),
+          ...(industry.faqs.length ? [faqJsonLd(industry.faqs)] : []),
+        ]}
       />
     </>
   );

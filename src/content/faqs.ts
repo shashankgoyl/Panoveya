@@ -1,50 +1,54 @@
 export type Faq = { question: string; answer: string };
 
-/** Homepage FAQs. Answers avoid guarantees and are rendered as crawlable HTML + FAQPage-free text. */
+/**
+ * Homepage FAQs, written as short, direct answers (the first sentence answers
+ * the question on its own) so search engines and AI assistants can quote them.
+ * Keep them true to how SpotVibe works today; no guarantees.
+ */
 export const faqs: Faq[] = [
   {
-    question: "What is a 360° virtual tour?",
+    question: "What does SpotVibe do?",
     answer:
-      "A 360° virtual tour is a series of connected panoramic photos that each show the full view around one point in a space. Visitors drag, swipe or tilt their device to look around and click to move between areas. It runs in a web browser — no app or headset needed.",
+      "SpotVibe shoots 360° photos of the inside of local businesses and publishes them on the business's Google Maps listing, so customers can look around before they visit. We work with cafés, restaurants, gyms, hostels, PGs, salons, clinics, offices, hotels and shops across Delhi NCR.",
   },
   {
-    question: "How is it different from Google Maps Street View?",
+    question: "How much does a 360° Google Maps tour cost in Delhi?",
     answer:
-      "360° imagery on Google Maps is hosted and displayed by Google inside its own interface, with no custom branding or clickable links. A website virtual tour is hosted for your own site and can include your branding, hotspots, information panels and enquiry buttons. Many businesses use both. SpotVibe is independent and not affiliated with Google.",
+      "With SpotVibe it costs ₹199 to book the shoot, then a one-time ₹599–₹1,999 after the 360° view is live on Google Maps, depending on the size of the space. There are no monthly fees, and you pay the final amount only after you've seen it live. Bulk and multi-outlet shoots are priced on request.",
   },
   {
-    question: "Can the tour be embedded on my website?",
+    question: "How long does it take for the 360° view to appear on Google Maps?",
     answer:
-      "Yes. Website tours come with an embed code that works on most website builders and custom sites, plus a share link for WhatsApp, social media and email.",
+      "Usually about a week after the shoot. The shoot itself takes 30–90 minutes on site. Google reviews and publishes the photos, so exact timing depends on Google.",
   },
   {
-    question: "Do you serve businesses outside major cities?",
+    question: "Do I need to close my café or business for the shoot?",
     answer:
-      "Yes, we welcome enquiries from across India. Availability depends on photographer coverage in your area, and travel costs are included transparently in your quote. We're actively growing our network to reach more towns and cities.",
+      "No. We shoot at a quiet time that suits you, usually before opening or during a slow hour, and visible faces of customers or staff are blurred.",
   },
   {
-    question: "How long does a project take?",
+    question: "Which areas does SpotVibe cover?",
     answer:
-      "It depends on the size of the space and the package. A compact space can often be captured in a single session, while large resorts or campuses take longer. We confirm capture and delivery timelines in your quote.",
+      "SpotVibe is based in Connaught Place, New Delhi, and shoots across Delhi NCR: Delhi, Gurugram, Noida, Ghaziabad and Faridabad.",
   },
   {
-    question: "Can customers explore different rooms?",
+    question: "What is a 360° virtual tour on Google Maps?",
     answer:
-      "Yes. Multi-area tours link scenes with navigation points, so viewers can move from an entrance to rooms, dining areas, halls and outdoor spaces.",
+      "It's a set of 360° photos added to your Google Maps and Google Search listing. People tap your listing, open the photos and drag to look around your space in every direction, on any phone or computer, with no app needed.",
   },
   {
-    question: "Is hosting included?",
+    question: "Do you also make 3D walkthrough tours?",
     answer:
-      "Hosting depends on your package and chosen platform. Your quote states where the tour is hosted, for how long and any renewal costs, so there are no surprises.",
+      "Yes. Besides 360° views on Google Maps, SpotVibe makes 3D walkthrough tours that let people move room to room through your space. They're priced on request.",
   },
   {
-    question: "Can you create tours for multiple branches?",
+    question: "Is SpotVibe part of Google?",
     answer:
-      "Yes. Multi-location businesses can be captured to a consistent standard. Scheduling depends on photographer availability in each location, which we plan with you upfront.",
+      "No. SpotVibe is an independent business. We shoot your space and submit the 360° photos to your Google Maps listing; Google decides how and when they are shown.",
   },
   {
-    question: "How can I join the photographer network?",
+    question: "How do I book a shoot?",
     answer:
-      "Complete the photographer application with your location, experience and equipment. Applications are reviewed as we expand; joining the network doesn't guarantee assignments, but it puts you in consideration for work in your area.",
+      "Message SpotVibe on WhatsApp at +91 93184 19914, or fill in the short booking form on our website. We'll confirm the price and a time that suits you before the shoot.",
   },
 ];
