@@ -1,42 +1,35 @@
 import type { Metadata } from "next";
-import { BenefitsSection } from "@/components/home/benefits-section";
-import { ExperienceSection } from "@/components/home/experience-section";
-import { FaqSection } from "@/components/home/faq-section";
 import { FinalCta } from "@/components/home/final-cta";
-import { Hero } from "@/components/home/hero";
-import { IndustriesSection } from "@/components/home/industries-section";
-import { NetworkSection } from "@/components/home/network-section";
-import { PortfolioSection } from "@/components/home/portfolio-section";
-import { PricingSection } from "@/components/home/pricing-section";
-import { ProcessSection } from "@/components/home/process-section";
-import { ServicesSection } from "@/components/home/services-section";
+import { Hero360 } from "@/components/home/hero-360";
+import { IndustriesStrip } from "@/components/home/industries-strip";
+import { StepsSection } from "@/components/home/steps-section";
 import { RecentShoots } from "@/components/shoots/recent-shoots";
-import { faqs } from "@/content/faqs";
+import { panoramaScenes } from "@/content/panoramas";
 import { siteConfig } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: `${siteConfig.name} — 360° Virtual Tours for Hotels, Venues & Businesses in India`,
+  title: `${siteConfig.name} — 360° Google Maps Tours for Cafés, Gyms, Hostels & Businesses`,
   description:
-    "SpotVibe creates immersive 360° virtual tours for hotels, restaurants, wedding venues, real estate, retail and institutions in India. Get a free quote.",
+    "SpotVibe shoots your café, gym, hostel, salon or office in 360° and puts it live on Google Maps, so customers can step inside before they visit. Delhi NCR.",
   path: "/",
   absoluteTitle: true,
 });
 
+const HERO_SCENES = ["cafe", "banquet-hall", "heritage-loft"];
+const SHORT_LABEL: Record<string, string> = { cafe: "Café", "banquet-hall": "Banquet hall", "heritage-loft": "Loft" };
+
 export default function HomePage() {
+  const scenes = HERO_SCENES.flatMap((id) => {
+    const s = panoramaScenes.find((p) => p.id === id);
+    return s ? [{ id: s.id, label: SHORT_LABEL[id] ?? s.label, src: s.src, defaultYaw: s.defaultYaw }] : [];
+  });
   return (
     <>
-      <Hero />
-      <ExperienceSection />
-      <ServicesSection />
-      <IndustriesSection />
-      <ProcessSection />
-      <BenefitsSection />
-      <NetworkSection />
-      <PricingSection />
+      <Hero360 scenes={scenes} />
       <RecentShoots />
-      <PortfolioSection />
-      <FaqSection items={faqs} />
+      <StepsSection />
+      <IndustriesStrip />
       <FinalCta />
     </>
   );

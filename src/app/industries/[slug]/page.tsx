@@ -181,8 +181,8 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
               title="Learn more"
               links={[
                 { label: "What is a 360° virtual tour?", href: "/insights/what-is-a-360-virtual-tour" },
-                { label: "See the interactive demo", href: "/#experience" },
-                { label: "Packages & pricing", href: "/#pricing" },
+                { label: "Try a sample 360° scene", href: "/work#sample-360" },
+                { label: "Book a shoot", href: "/contact#enquiry" },
               ]}
             />
           </aside>
