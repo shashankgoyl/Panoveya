@@ -1,10 +1,12 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
+import { siteShoots } from "@/content/work";
 
 /**
- * Real shoots ("Our Work"), stored in the Supabase `shoots` table
- * (supabase/shoots.sql). Add or edit rows in the Supabase dashboard;
+ * Real shoots ("Our Work"): the ones kept in code (src/content/work.ts, with
+ * their photos and videos in public/work/) plus rows in the Supabase `shoots`
+ * table (supabase/shoots.sql). A Supabase row with the same slug wins. Add or edit rows in the Supabase dashboard;
  * only rows with published = true appear. Results are cached and refreshed
  * every few minutes, so new shoots show up without redeploying.
  */
@@ -25,7 +27,11 @@ export type Shoot = {
   instagramUrl: string | null;
   youtubeUrl: string | null;
   websiteUrl: string | null;
+  /** Short walkthrough clips (vertical MP4s), each with a poster image. */
+  videos: ShootVideo[];
 };
+
+export type ShootVideo = { src: string; poster?: string; label?: string };
 
 type ShootRow = {
   slug: string;
@@ -90,6 +96,7 @@ function toShoot(row: ShootRow): Shoot {
     instagramUrl: safeUrl(row.instagram_url),
     youtubeUrl: safeUrl(row.youtube_url),
     websiteUrl: safeUrl(row.website_url),
+    videos: [],
   };
 }
 
@@ -99,6 +106,14 @@ export async function getPublishedShoots(): Promise<Shoot[]> {
   cacheLife("minutes");
   cacheTag("shoots");
 
+  const fromDb = await loadSupabaseShoots();
+  const slugs = new Set(fromDb.map((s) => s.slug));
+  const all = [...fromDb, ...siteShoots.filter((s) => !slugs.has(s.slug))];
+  // Newest shoot first; shoots without a date go last.
+  return all.sort((a, b) => (b.shootDate ?? "").localeCompare(a.shootDate ?? ""));
+}
+
+async function loadSupabaseShoots(): Promise<Shoot[]> {
   const supabase = getSupabaseAdmin();
   if (!supabase) return [];
   const load = (columns: string) =>
