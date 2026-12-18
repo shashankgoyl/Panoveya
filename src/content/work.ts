@@ -7,6 +7,32 @@ import type { Shoot } from "@/lib/shoots";
  */
 export const siteShoots: Shoot[] = [
   {
+    slug: "araba-coffee-old-rajinder-nagar",
+    businessName: "Araba Coffee",
+    category: "restaurants-cafes",
+    area: "Old Rajinder Nagar",
+    city: "New Delhi",
+    shootDate: "2026-12-18",
+    summary:
+      "A coffee house in Old Rajinder Nagar with an umbrella-shaded courtyard and a green, mural-painted café inside, shot in 360°.",
+    description:
+      "Araba Coffee (अरब कॉफी) in Old Rajinder Nagar, New Delhi, is a popular spot for students and anyone looking for a good coffee and a quiet table. We shot four 360° spots: the arched entrance from the street, the outdoor courtyard with umbrellas and a sofa corner, the coffee counter with its green tiles and cake display, and the seating area with coffee-themed murals and lit shelves.\n\nThe 360° view lets people searching on Google Maps see the courtyard, the seating and the work-friendly tables before they head over.",
+    coverImageUrl: "/work/araba-coffee-old-rajinder-nagar/cover.jpg",
+    mapsUrl: "https://maps.app.goo.gl/j5ZuayKSCeZ9UhRe9",
+    mapsEmbedSrc: null,
+    tour3dUrl: null,
+    instagramUrl: null,
+    youtubeUrl: null,
+    websiteUrl: null,
+    videos: [],
+    panoramas: [
+      { src: "/work/araba-coffee-old-rajinder-nagar/pano-courtyard.jpg", label: "Courtyard", defaultYaw: 30 },
+      { src: "/work/araba-coffee-old-rajinder-nagar/pano-counter.jpg", label: "Coffee counter", defaultYaw: -54 },
+      { src: "/work/araba-coffee-old-rajinder-nagar/pano-seating.jpg", label: "Seating area", defaultYaw: 44 },
+      { src: "/work/araba-coffee-old-rajinder-nagar/pano-street.jpg", label: "Street entrance", defaultYaw: 51 },
+    ],
+  },
+  {
     slug: "the-darzi-bar-kitchen",
     businessName: "The Darzi Bar & Kitchen",
     category: "restaurants-cafes",
