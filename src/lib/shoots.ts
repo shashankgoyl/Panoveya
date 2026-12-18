@@ -31,6 +31,8 @@ export type Shoot = {
   videos: ShootVideo[];
   /** Equirectangular 360° photos from the shoot (faces blurred), shown in a drag-to-look viewer. */
   panoramas?: ShootPanorama[];
+  /** Pinned shoots are listed first (before the newest-first order). */
+  pinned?: boolean;
 };
 
 export type ShootVideo = { src: string; poster?: string; label?: string };
@@ -113,7 +115,10 @@ export async function getPublishedShoots(): Promise<Shoot[]> {
   const slugs = new Set(fromDb.map((s) => s.slug));
   const all = [...fromDb, ...siteShoots.filter((s) => !slugs.has(s.slug))];
   // Newest shoot first; shoots without a date go last.
-  return all.sort((a, b) => (b.shootDate ?? "").localeCompare(a.shootDate ?? ""));
+  return all.sort(
+    (a, b) =>
+      Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || (b.shootDate ?? "").localeCompare(a.shootDate ?? ""),
+  );
 }
 
 async function loadSupabaseShoots(): Promise<Shoot[]> {
