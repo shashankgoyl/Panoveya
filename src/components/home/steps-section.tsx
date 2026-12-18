@@ -82,8 +82,14 @@ function MapVisual() {
       </svg>
       <div className="absolute top-[18%] left-[52%] flex -translate-x-1/2 flex-col items-center">
         <div className="animate-map-card mb-1 w-28 overflow-hidden rounded-xl bg-white shadow-[0_14px_30px_-12px_rgb(4_10_23/0.5)] ring-1 ring-midnight-900/10">
-          {/* eslint-disable-next-line @next/next/no-img-element -- decorative thumbnail */}
-          <img src="/industries-360/step-map-thumb.jpg" alt="" loading="lazy" className="h-14 w-full object-cover" />
+          <div className="relative h-14 overflow-hidden">
+            <div className="animate-pano-loop-fast absolute inset-y-0 left-0 flex w-max motion-reduce:animate-none">
+              {/* eslint-disable-next-line @next/next/no-img-element -- decorative looping 360° strip */}
+              <img src="/industries-360/step-map-360.jpg" alt="" loading="lazy" decoding="async" className="h-full w-auto max-w-none" />
+              {/* eslint-disable-next-line @next/next/no-img-element -- second copy makes the loop seamless */}
+              <img src="/industries-360/step-map-360.jpg" alt="" loading="lazy" decoding="async" className="h-full w-auto max-w-none" />
+            </div>
+          </div>
           <div className="flex items-center justify-between px-2 py-1 text-[10px] font-semibold text-ink-900">
             Your place <span className="rounded bg-mint-100 px-1 text-mint-800">360°</span>
           </div>
