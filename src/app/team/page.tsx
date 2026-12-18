@@ -124,6 +124,17 @@ export default function TeamPage() {
                         <InstagramIcon className="size-4" /> Insta
                       </a>
                     </div>
+                    {m.linkedin && (
+                      <a
+                        href={m.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${m.name} on LinkedIn`}
+                        className={`${pill} mt-2 w-full bg-[#0a66c2] text-white hover:brightness-110`}
+                      >
+                        <LinkedInIcon className="size-4" /> LinkedIn
+                      </a>
+                    )}
                   </div>
                 </li>
               );

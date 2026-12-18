@@ -173,7 +173,7 @@ export function teamJsonLd() {
     description: m.about,
     telephone: m.phone,
     ...(m.photo ? { image: absoluteUrl(m.photo) } : {}),
-    sameAs: [`https://www.instagram.com/${m.instagram}/`],
+    sameAs: [`https://www.instagram.com/${m.instagram}/`, ...(m.linkedin ? [m.linkedin] : [])],
     worksFor: { "@id": orgId() },
   }));
 }
