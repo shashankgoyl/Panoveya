@@ -28,7 +28,7 @@ function WhatsAppIcon({ className }: { className?: string }) {
 const pillWide =
   "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold transition";
 const pill =
-  "inline-flex size-[clamp(28px,8vw,38px)] shrink-0 items-center justify-center gap-1.5 rounded-full text-sm font-semibold whitespace-nowrap transition lg:h-10 lg:w-auto lg:px-3";
+  "inline-flex h-11 min-w-0 items-center justify-center gap-1.5 rounded-full px-2 text-sm font-semibold whitespace-nowrap transition";
 
 export default function TeamPage() {
   const { contact } = siteConfig;
@@ -47,9 +47,12 @@ export default function TeamPage() {
 
       <section aria-label="Team members" className="bg-mist-50 py-14 lg:py-20">
         <div className="container-page">
-          {/* Three profile cards side by side on every screen: a large photo with name and role on it,
-              then contact buttons (icon-only on phones, labelled on large screens). */}
-          <ul className="-mx-2 grid grid-cols-3 gap-2 sm:mx-0 sm:gap-4 lg:gap-6">
+          {/* Three large profile cards. Phones and tablets: a swipeable row (scroll-snap) with the next
+              card peeking in. Large screens: three columns. */}
+          <p className="mb-4 flex items-center gap-1.5 text-sm font-medium text-ink-500 lg:hidden">
+            Swipe to meet all three <span aria-hidden>→</span>
+          </p>
+          <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-6 [scrollbar-width:none] sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden">
             {team.map((m) => {
               const digits = digitsOnly(m.phone);
               const initials = m.name
@@ -57,56 +60,47 @@ export default function TeamPage() {
                 .map((w) => w[0])
                 .join("")
                 .slice(0, 2);
-              const [roleLead, roleArea] = m.role.split(" · ");
               return (
                 <li
                   key={m.name}
-                  className="flex min-w-0 flex-col overflow-hidden rounded-[1.25rem] bg-white shadow-[0_10px_30px_-12px_rgb(4_10_23/0.25)] ring-1 ring-midnight-900/8 transition hover:-translate-y-0.5 lg:rounded-[1.75rem]"
+                  className="flex w-[84%] max-w-[420px] shrink-0 snap-start flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_14px_40px_-14px_rgb(4_10_23/0.35)] ring-1 ring-midnight-900/8 transition sm:w-[58%] lg:w-auto lg:max-w-none lg:hover:-translate-y-1"
                 >
-                  <div className="relative aspect-[3/4] w-full bg-midnight-950">
+                  <div className="relative aspect-[4/5] w-full bg-midnight-950">
                     {m.photo ? (
                       <Image
                         src={m.photo}
                         alt={`${m.name}, ${m.role} at SpotVibe`}
                         fill
-                        sizes="(min-width: 1024px) 30vw, 33vw"
+                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 58vw, 84vw"
                         className="object-cover"
                       />
                     ) : (
                       <span
                         aria-hidden
-                        className="absolute inset-0 flex items-center justify-center font-display text-4xl font-semibold text-mint-300"
+                        className="absolute inset-0 flex items-center justify-center font-display text-6xl font-semibold text-mint-300"
                       >
                         {initials}
                       </span>
                     )}
                     <div
                       aria-hidden
-                      className="absolute inset-0 bg-gradient-to-t from-midnight-950/95 via-midnight-950/30 to-transparent"
+                      className="absolute inset-0 bg-gradient-to-t from-midnight-950/95 via-midnight-950/25 to-transparent"
                     />
-                    <div className="absolute inset-x-0 bottom-0 p-2.5 text-white sm:p-4 lg:p-6">
-                      <h2 className="text-[13px] leading-tight font-semibold sm:text-lg lg:text-2xl">{m.name}</h2>
-                      <p className="mt-0.5 text-[10.5px] leading-snug font-semibold text-mint-300 sm:text-xs lg:mt-1 lg:text-sm">
-                        <span className="block lg:inline">{roleLead}</span>
-                        {roleArea && (
-                          <>
-                            <span className="hidden lg:inline"> · </span>
-                            <span className="block lg:inline">{roleArea}</span>
-                          </>
-                        )}
-                      </p>
+                    <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                      <h2 className="text-2xl leading-tight font-semibold sm:text-3xl lg:text-2xl xl:text-3xl">{m.name}</h2>
+                      <p className="mt-1.5 text-sm font-semibold text-mint-300">{m.role}</p>
                     </div>
                   </div>
-                  <div className="flex flex-1 flex-col px-1.5 py-2.5 sm:p-4 lg:p-6">
-                    <p className="hidden flex-1 text-ink-500 lg:block">{m.about}</p>
-                    <p className="hidden font-semibold text-ink-900 lg:mt-4 lg:block">{m.phone}</p>
-                    <div className="flex justify-center gap-[3px] sm:gap-1.5 lg:mt-4 lg:justify-start lg:gap-2">
+                  <div className="flex flex-1 flex-col p-6">
+                    <p className="flex-1 text-ink-500">{m.about}</p>
+                    <p className="mt-4 font-semibold text-ink-900">{m.phone}</p>
+                    <div className="mt-4 grid grid-cols-3 gap-2">
                       <a
                         href={`tel:+${digits}`}
                         aria-label={`Call ${m.name}, ${m.phone}`}
                         className={`${pill} bg-midnight-950 text-white hover:bg-midnight-700`}
                       >
-                        <Phone aria-hidden className="size-4" /> <span className="hidden lg:inline">Call</span>
+                        <Phone aria-hidden className="size-4" /> Call
                       </a>
                       <a
                         href={`https://wa.me/${digits}`}
@@ -115,7 +109,7 @@ export default function TeamPage() {
                         aria-label={`WhatsApp ${m.name}`}
                         className={`${pill} bg-[#25D366] text-[#062a17] hover:brightness-95`}
                       >
-                        <WhatsAppIcon className="size-4" /> <span className="hidden lg:inline">WhatsApp</span>
+                        <WhatsAppIcon className="size-4" /> Chat
                       </a>
                       <a
                         href={`https://www.instagram.com/${m.instagram}/`}
@@ -124,7 +118,7 @@ export default function TeamPage() {
                         aria-label={`${m.name} on Instagram (@${m.instagram})`}
                         className={`${pill} bg-mist-100 text-ink-900 ring-1 ring-midnight-900/10 hover:ring-mint-600`}
                       >
-                        <InstagramIcon className="size-4" /> <span className="hidden lg:inline">Instagram</span>
+                        <InstagramIcon className="size-4" /> Insta
                       </a>
                     </div>
                   </div>
