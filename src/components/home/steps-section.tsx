@@ -3,7 +3,7 @@ import { CalendarCheck, Camera, MapPin } from "lucide-react";
 const steps = [
   { icon: CalendarCheck, title: "Book", body: "Message us on WhatsApp and pick a time that suits you." },
   { icon: Camera, title: "We shoot in 360°", body: "30–90 minutes on site. No need to close. Faces are blurred." },
-  { icon: MapPin, title: "Live on Google Maps", body: "Usually within a week. Pay the final amount only after it's live." },
+  { icon: MapPin, title: "Live on Google Maps", body: "Usually within a week. We send you the live link." },
 ];
 
 /** Three steps, one line each: the whole service at a glance. */
