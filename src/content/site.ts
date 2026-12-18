@@ -75,7 +75,7 @@ export const siteConfig = {
 
   social: [
     { label: "Instagram", href: "https://www.instagram.com/spotvibe360/" },
-    { label: "LinkedIn", href: null },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/spotvibe360/" },
     { label: "YouTube", href: null },
     { label: "X (Twitter)", href: null },
   ] satisfies SocialLink[] as SocialLink[],

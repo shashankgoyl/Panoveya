@@ -105,7 +105,7 @@ export default function AboutPage() {
                   cities.
                 </p>
                 <p>
-                  WeWe&apos;re a small team: Shashank (technical), Ujjawal (shoots) and Naman (social media).apos;re three co-founders: Shashank Goyal (technical), Ujjawal Gupta (shoots) and Naman Gupta (social media).
+                  We&apos;re three co-founders: Shashank Goyal (technical), Ujjawal Gupta (shoots) and Naman Gupta (social media).
                   See our latest client work on the <Link href="/work" className="font-semibold text-mint-700 underline underline-offset-2">Shoots</Link> page.
                 </p>
               </div>
