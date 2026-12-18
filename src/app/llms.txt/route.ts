@@ -3,6 +3,7 @@ import { industries } from "@/content/industries";
 import { articles } from "@/content/insights";
 import { instagramReels } from "@/content/reels";
 import { absoluteUrl, siteConfig } from "@/content/site";
+import { samplePanoramas } from "@/content/samples";
 import { team } from "@/content/team";
 import { getPublishedShoots } from "@/lib/shoots";
 
@@ -16,6 +17,8 @@ export async function GET() {
   const lines = [
     `# ${siteConfig.name}`,
     "",
+    `Last updated: ${new Date().toISOString().slice(0, 10)}`,
+    "",
     `> ${siteConfig.description}`,
     "",
     "## Key facts",
@@ -28,6 +31,11 @@ export async function GET() {
     "- Booking: reply \"Agree\" to the short agreement on WhatsApp or email; no signature needed.",
     "- Independence: SpotVibe is not part of or affiliated with Google, and does not guarantee rankings or more customers.",
     `- Tagline: ${siteConfig.tagline}`,
+    `- Team: three co-founders (${team.map((m) => m.name).join(", ")}).`,
+    "",
+    "## Sample 360° photos (shot by SpotVibe, faces blurred)",
+    ...samplePanoramas.map((p) => `- ${p.caption}: ${absoluteUrl(p.src)}`),
+    `- Try them in the drag-to-look-around viewer on ${siteConfig.url}`,
     "",
     "## Contact",
     ...(contact.phone ? [`- Phone / WhatsApp: ${contact.phone}`] : []),

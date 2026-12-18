@@ -49,7 +49,7 @@ export const siteConfig = {
     afterLiveMin: 599,
     afterLiveMax: 1999,
     summary:
-      "₹199 to book the shoot, then a one-time ₹599–₹1,999 after the 360° view is live on Google Maps, depending on the size of the space. No monthly fees. Multi-outlet and bulk shoots are priced on request.",
+      "₹199 to book the shoot, then a one-time ₹599–₹1,999 depending on the size of the space. No monthly fees. Multi-outlet and bulk shoots are priced on request.",
   },
   /** Year the business started trading — used in the copyright line. */
   foundingYear: 2026,
