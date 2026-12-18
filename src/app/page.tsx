@@ -6,6 +6,7 @@ import { IndustriesStrip } from "@/components/home/industries-strip";
 import { StepsSection } from "@/components/home/steps-section";
 import { RecentShoots } from "@/components/shoots/recent-shoots";
 import { InstagramReels } from "@/components/social/instagram-reels";
+import { LinkedInPosts } from "@/components/social/linkedin-posts";
 import { JsonLd } from "@/components/seo/json-ld";
 import { samplePanoramas } from "@/content/samples";
 import { siteConfig } from "@/content/site";
@@ -27,6 +28,7 @@ export default function HomePage() {
       <Hero360 scenes={scenes} />
       <RecentShoots />
       <InstagramReels hideWhenEmpty />
+      <LinkedInPosts />
       <StepsSection />
       <IndustriesStrip />
       <FaqCompact />

@@ -5,6 +5,8 @@ import { siWhatsapp } from "simple-icons";
 import { FinalCta } from "@/components/home/final-cta";
 import { InstagramIcon, InstagramReels } from "@/components/social/instagram-reels";
 import { companyInstagram } from "@/content/reels";
+import { companyLinkedIn } from "@/content/linkedin";
+import { LinkedInIcon, LinkedInPosts } from "@/components/social/linkedin-posts";
 import { siteConfig, whatsappUrl } from "@/content/site";
 import { digitsOnly, team } from "@/content/team";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -13,7 +15,7 @@ import { breadcrumbJsonLd, pageMetadata, teamJsonLd } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Our Team — Contact SpotVibe Directly",
   description:
-    "Meet SpotVibe's co-founders: Shashank Goyal (technical), Ujjawal Gupta (shoots) and Naman Gupta (social media). Call, WhatsApp or follow us on Instagram.",
+    "Meet SpotVibe's co-founders: Shashank Goyal (technical), Ujjawal Gupta (shoots) and Naman Gupta (social media). Call, WhatsApp or follow us on Instagram and LinkedIn.",
   path: "/team",
 });
 
@@ -157,12 +159,21 @@ export default function TeamPage() {
               >
                 <InstagramIcon className="size-4" /> @{companyInstagram.handle}
               </a>
+              <a
+                href={companyLinkedIn.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${pillWide} bg-[#0a66c2] text-white hover:brightness-110`}
+              >
+                <LinkedInIcon className="size-4" /> LinkedIn
+              </a>
             </div>
           </div>
         </div>
       </section>
 
       <InstagramReels />
+      <LinkedInPosts />
       <FinalCta />
       <JsonLd
         data={[

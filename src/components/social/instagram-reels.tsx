@@ -15,7 +15,7 @@ export function InstagramIcon({ className }: { className?: string }) {
  * Reels from @spotvibe360, playable on the page (Instagram's own embed).
  * With no reels listed yet it shows a follow card, or nothing when `hideWhenEmpty`.
  */
-export function InstagramReels({ hideWhenEmpty = false, limit = 6 }: { hideWhenEmpty?: boolean; limit?: number }) {
+export function InstagramReels({ hideWhenEmpty = false, limit = 12 }: { hideWhenEmpty?: boolean; limit?: number }) {
   const reels = instagramReels
     .map((link) => ({ link, src: reelEmbedSrc(link) }))
     .filter((r): r is { link: string; src: string } => Boolean(r.src))
