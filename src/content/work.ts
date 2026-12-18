@@ -7,6 +7,32 @@ import type { Shoot } from "@/lib/shoots";
  */
 export const siteShoots: Shoot[] = [
   {
+    slug: "the-darzi-bar-kitchen",
+    businessName: "The Darzi Bar & Kitchen",
+    category: "restaurants-cafes",
+    area: "Connaught Place",
+    city: "New Delhi",
+    shootDate: "2026-12-18",
+    summary:
+      "A neon-lit bar and kitchen in the Connaught Place colonnade, shot in 360° from the lit-up entrance to the bar and the stage.",
+    description:
+      "The Darzi Bar & Kitchen (द डार्ज़ी बार & किचन) sits in the Connaught Place colonnade, New Delhi. We shot four 360° spots: the entrance with its fairy lights and marigold garlands, the bar lounge, the backlit bar counter with its shelves and beer taps, and the main dining floor with the stage, neon signs and the \"Screw it, let's do it!\" wall.\n\nThe 360° view lets people searching on Google Maps see the vibe, the bar and the seating before they plan a night out.",
+    coverImageUrl: "/work/the-darzi-bar-kitchen/cover.jpg",
+    mapsUrl: "https://maps.app.goo.gl/EsoN8gKq3tPC5QLz6",
+    mapsEmbedSrc: null,
+    tour3dUrl: null,
+    instagramUrl: null,
+    youtubeUrl: null,
+    websiteUrl: null,
+    videos: [],
+    panoramas: [
+      { src: "/work/the-darzi-bar-kitchen/pano-entrance.jpg", label: "Entrance", defaultYaw: 2 },
+      { src: "/work/the-darzi-bar-kitchen/pano-bar-lounge.jpg", label: "Bar lounge", defaultYaw: -26 },
+      { src: "/work/the-darzi-bar-kitchen/pano-bar-counter.jpg", label: "Bar counter", defaultYaw: -5 },
+      { src: "/work/the-darzi-bar-kitchen/pano-dining-stage.jpg", label: "Dining & stage", defaultYaw: 20 },
+    ],
+  },
+  {
     slug: "the-ice-cream-house-cp",
     businessName: "The Ice Cream House",
     category: "restaurants-cafes",
