@@ -25,8 +25,10 @@ function WhatsAppIcon({ className }: { className?: string }) {
   );
 }
 
+const pillWide =
+  "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold transition";
 const pill =
-  "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold whitespace-nowrap transition sm:px-3 sm:text-sm";
+  "inline-flex size-[clamp(28px,8vw,36px)] shrink-0 items-center justify-center gap-1.5 rounded-full text-sm font-semibold whitespace-nowrap transition lg:h-10 lg:w-auto lg:px-3";
 
 export default function TeamPage() {
   const { contact } = siteConfig;
@@ -45,7 +47,8 @@ export default function TeamPage() {
 
       <section aria-label="Team members" className="bg-mist-50 py-14 lg:py-20">
         <div className="container-page">
-          <ul className="grid gap-6 md:grid-cols-3">
+          {/* Three profiles side by side on every screen; compact (photo, name, role, icon buttons) below lg. */}
+          <ul className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-6">
             {team.map((m) => {
               const digits = digitsOnly(m.phone);
               const initials = m.name
@@ -53,52 +56,69 @@ export default function TeamPage() {
                 .map((w) => w[0])
                 .join("")
                 .slice(0, 2);
+              const [roleLead, roleArea] = m.role.split(" · ");
               return (
-                <li key={m.name} className="flex flex-col rounded-[1.5rem] bg-white p-5 ring-1 ring-midnight-900/6 sm:p-7">
-                  <div className="flex items-center gap-4">
+                <li
+                  key={m.name}
+                  className="flex min-w-0 flex-col items-center rounded-[1.25rem] bg-white px-1.5 py-4 text-center ring-1 ring-midnight-900/6 sm:p-5 lg:items-stretch lg:rounded-[1.5rem] lg:p-7 lg:text-left"
+                >
+                  <div className="flex flex-col items-center gap-2.5 lg:flex-row lg:gap-4">
                     {m.photo ? (
                       <Image
                         src={m.photo}
                         alt={`${m.name}, ${m.role} at SpotVibe`}
                         width={80}
                         height={80}
-                        className="size-20 shrink-0 rounded-full object-cover ring-2 ring-mint-400 ring-offset-2"
+                        className="size-16 shrink-0 rounded-full object-cover ring-2 ring-mint-400 ring-offset-2 sm:size-20"
                       />
                     ) : (
                       <span
                         aria-hidden
-                        className="flex size-20 shrink-0 items-center justify-center rounded-full bg-midnight-950 font-display text-xl font-semibold text-mint-300 ring-2 ring-mint-400/40 ring-offset-2"
+                        className="flex size-16 shrink-0 items-center justify-center rounded-full bg-midnight-950 font-display text-lg font-semibold text-mint-300 ring-2 ring-mint-400/40 ring-offset-2 sm:size-20 sm:text-xl"
                       >
                         {initials}
                       </span>
                     )}
-                    <div>
-                      <h2 className="text-xl font-semibold text-ink-900">{m.name}</h2>
-                      <p className="text-sm font-semibold text-mint-700">{m.role}</p>
+                    <div className="min-w-0">
+                      <h2 className="text-sm leading-tight font-semibold text-ink-900 sm:text-base lg:text-xl">{m.name}</h2>
+                      <p className="mt-1 text-[11px] leading-snug font-semibold text-mint-700 sm:text-xs lg:mt-0 lg:text-sm">
+                        <span className="block lg:inline">{roleLead}</span>
+                        {roleArea && (
+                          <>
+                            <span className="hidden lg:inline"> · </span>
+                            <span className="block lg:inline">{roleArea}</span>
+                          </>
+                        )}
+                      </p>
                     </div>
                   </div>
-                  <p className="mt-5 flex-1 text-ink-500">{m.about}</p>
-                  <p className="mt-5 font-semibold text-ink-900">{m.phone}</p>
-                  <div className="mt-4 flex gap-1.5 sm:gap-2">
-                    <a href={`tel:+${digits}`} className={`${pill} bg-midnight-950 text-white hover:bg-midnight-700`}>
-                      <Phone aria-hidden className="size-4" /> Call
+                  <p className="mt-5 hidden flex-1 text-ink-500 lg:block">{m.about}</p>
+                  <p className="mt-5 hidden font-semibold text-ink-900 lg:block">{m.phone}</p>
+                  <div className="mt-3 flex justify-center gap-[3px] sm:gap-1.5 lg:mt-4 lg:justify-start lg:gap-2">
+                    <a
+                      href={`tel:+${digits}`}
+                      aria-label={`Call ${m.name}, ${m.phone}`}
+                      className={`${pill} bg-midnight-950 text-white hover:bg-midnight-700`}
+                    >
+                      <Phone aria-hidden className="size-4" /> <span className="hidden lg:inline">Call</span>
                     </a>
                     <a
                       href={`https://wa.me/${digits}`}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`WhatsApp ${m.name}`}
                       className={`${pill} bg-[#25D366] text-[#062a17] hover:brightness-95`}
                     >
-                      <WhatsAppIcon className="size-4" /> WhatsApp
+                      <WhatsAppIcon className="size-4" /> <span className="hidden lg:inline">WhatsApp</span>
                     </a>
                     <a
                       href={`https://www.instagram.com/${m.instagram}/`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`${pill} bg-mist-100 text-ink-900 ring-1 ring-midnight-900/10 hover:ring-mint-600`}
                       aria-label={`${m.name} on Instagram (@${m.instagram})`}
+                      className={`${pill} bg-mist-100 text-ink-900 ring-1 ring-midnight-900/10 hover:ring-mint-600`}
                     >
-                      <InstagramIcon className="size-4" /> Instagram
+                      <InstagramIcon className="size-4" /> <span className="hidden lg:inline">Instagram</span>
                     </a>
                   </div>
                 </li>
@@ -113,17 +133,17 @@ export default function TeamPage() {
             </div>
             <div className="flex flex-wrap gap-2">
               {contact.phone && (
-                <a href={`tel:+${digitsOnly(contact.phone)}`} className={`${pill} bg-midnight-950 text-white hover:bg-midnight-700`}>
+                <a href={`tel:+${digitsOnly(contact.phone)}`} className={`${pillWide} bg-midnight-950 text-white hover:bg-midnight-700`}>
                   <Phone aria-hidden className="size-4" /> {contact.phone}
                 </a>
               )}
               {companyWa && (
-                <a href={companyWa} target="_blank" rel="noopener noreferrer" className={`${pill} bg-[#25D366] text-[#062a17] hover:brightness-95`}>
+                <a href={companyWa} target="_blank" rel="noopener noreferrer" className={`${pillWide} bg-[#25D366] text-[#062a17] hover:brightness-95`}>
                   <WhatsAppIcon className="size-4" /> WhatsApp
                 </a>
               )}
               {contact.email && (
-                <a href={`mailto:${contact.email}`} className={`${pill} bg-mist-100 text-ink-900 ring-1 ring-midnight-900/10 hover:ring-mint-600`}>
+                <a href={`mailto:${contact.email}`} className={`${pillWide} bg-mist-100 text-ink-900 ring-1 ring-midnight-900/10 hover:ring-mint-600`}>
                   <Mail aria-hidden className="size-4" /> {contact.email}
                 </a>
               )}
@@ -131,7 +151,7 @@ export default function TeamPage() {
                 href={companyInstagram.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${pill} bg-mist-100 text-ink-900 ring-1 ring-midnight-900/10 hover:ring-mint-600`}
+                className={`${pillWide} bg-mist-100 text-ink-900 ring-1 ring-midnight-900/10 hover:ring-mint-600`}
               >
                 <InstagramIcon className="size-4" /> @{companyInstagram.handle}
               </a>
