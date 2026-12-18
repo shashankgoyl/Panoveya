@@ -89,6 +89,7 @@ export const siteShoots: Shoot[] = [
   },
   {
     slug: "roaffees-coffee-house",
+    pinned: true,
     businessName: "Roaffees Coffee House",
     category: "restaurants-cafes",
     area: "Majnu-ka-tilla",
