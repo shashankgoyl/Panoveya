@@ -7,6 +7,32 @@ import type { Shoot } from "@/lib/shoots";
  */
 export const siteShoots: Shoot[] = [
   {
+    slug: "the-ice-cream-house-cp",
+    businessName: "The Ice Cream House",
+    category: "restaurants-cafes",
+    area: "Connaught Place",
+    city: "New Delhi",
+    shootDate: "2026-12-18",
+    summary:
+      "A bright ice cream parlour in the Connaught Place colonnade, shot in 360° from the storefront to the rainbow-arched scoop counter.",
+    description:
+      "The Ice Cream House sits under the colonnade at @22 in Connaught Place, New Delhi. We shot four 360° spots: the storefront with its glowing signs, the seating area with its wooden slatted ceiling and rattan lamps, the café floor with its patterned tiles, and the scoop counter with its rainbow arches, gelato display and waffle station.\n\nThe 360° view lets people searching on Google Maps see the flavours on display, the seating and the colourful interiors before they walk in.",
+    coverImageUrl: "/work/the-ice-cream-house-cp/cover.jpg",
+    mapsUrl: "https://maps.app.goo.gl/1cc8KVaF9ap8MHbB7",
+    mapsEmbedSrc: null,
+    tour3dUrl: null,
+    instagramUrl: null,
+    youtubeUrl: null,
+    websiteUrl: null,
+    videos: [],
+    panoramas: [
+      { src: "/work/the-ice-cream-house-cp/pano-storefront.jpg", label: "Storefront", defaultYaw: -3 },
+      { src: "/work/the-ice-cream-house-cp/pano-counter.jpg", label: "Scoop counter", defaultYaw: 79 },
+      { src: "/work/the-ice-cream-house-cp/pano-seating.jpg", label: "Seating area", defaultYaw: -26 },
+      { src: "/work/the-ice-cream-house-cp/pano-cafe-floor.jpg", label: "Café floor", defaultYaw: 58 },
+    ],
+  },
+  {
     slug: "pishori-dhaba",
     businessName: "Pishori Dhaba",
     category: "restaurants-cafes",
