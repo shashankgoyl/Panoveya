@@ -25,6 +25,16 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
     title: industry.metaTitle,
     description: industry.metaDescription,
     path: `/industries/${industry.slug}`,
+    ...(industry.image
+      ? {
+          image: {
+            url: industry.image.src,
+            width: industry.image.width,
+            height: industry.image.height,
+            alt: industry.imageAlt ?? industry.name,
+          },
+        }
+      : {}),
   });
 }
 
@@ -197,6 +207,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
             path,
             serviceType: "360° virtual tour",
             audience: [industry.name],
+            image: industry.image?.src,
           }),
           ...(industry.faqs.length ? [faqJsonLd(industry.faqs)] : []),
         ]}

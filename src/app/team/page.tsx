@@ -63,6 +63,7 @@ export default function TeamPage() {
               return (
                 <li
                   key={m.name}
+                  id={m.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
                   className="flex w-[84%] max-w-[420px] shrink-0 snap-start flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_14px_40px_-14px_rgb(4_10_23/0.35)] ring-1 ring-midnight-900/8 transition sm:w-[58%] lg:w-auto lg:max-w-none lg:hover:-translate-y-1"
                 >
                   <div className="relative aspect-[4/5] w-full bg-midnight-950">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { samplePanoramas } from "@/content/samples";
 import { absoluteUrl, siteConfig } from "@/content/site";
 import { team } from "@/content/team";
 
@@ -11,6 +12,8 @@ type PageMetaInput = {
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
+  /** Page-specific share image (defaults to the site Open Graph card). */
+  image?: { url: string; width?: number; height?: number; alt: string };
 };
 
 /** Builds per-page metadata with canonical URL, Open Graph and Twitter card data. */
@@ -22,9 +25,10 @@ export function pageMetadata({
   type = "website",
   publishedTime,
   modifiedTime,
+  image: customImage,
 }: PageMetaInput): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${siteConfig.name}`;
-  const image = {
+  const image = customImage ?? {
     url: "/opengraph-image",
     width: 1200,
     height: 630,
@@ -73,11 +77,12 @@ export function organizationJsonLd() {
     ...(siteConfig.legalName ? { legalName: siteConfig.legalName } : {}),
     url: siteConfig.url,
     logo: absoluteUrl("/icon.svg"),
-    image: absoluteUrl("/opengraph-image"),
+    image: [absoluteUrl("/opengraph-image"), ...samplePanoramas.map((p) => absoluteUrl(p.src))],
     slogan: siteConfig.tagline,
     description: siteConfig.description,
     foundingDate: String(siteConfig.foundingYear),
-    founder: { "@id": personId("shashank-goyal") },
+    founder: team.map((m) => ({ "@id": personId(slugify(m.name)) })),
+    numberOfEmployees: { "@type": "QuantitativeValue", value: team.length },
     employee: team.map((m) => ({ "@id": personId(slugify(m.name)) })),
     address: {
       "@type": "PostalAddress",
@@ -99,6 +104,13 @@ export function organizationJsonLd() {
       "Virtual tours for cafés and restaurants",
       "Virtual tours for gyms",
       "Virtual tours for hostels and PGs",
+      "Virtual tours for salons, spas and clinics",
+      "Virtual tours for coworking spaces and offices",
+      "Virtual tours for hotels and resorts",
+      "Virtual tours for wedding venues",
+      "Virtual tours for real estate",
+      "Virtual tours for retail showrooms",
+      "Virtual tours for schools and institutes",
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -156,6 +168,8 @@ export function teamJsonLd() {
     "@id": personId(slugify(m.name)),
     name: m.name,
     jobTitle: m.role,
+    url: absoluteUrl(`/team#${slugify(m.name)}`),
+    knowsAbout: ["360° photography", "Google Maps 360° tours"],
     description: m.about,
     telephone: m.phone,
     ...(m.photo ? { image: absoluteUrl(m.photo) } : {}),
@@ -264,6 +278,7 @@ export function serviceJsonLd(input: {
   path: string;
   serviceType: string;
   audience?: string[];
+  image?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -272,6 +287,7 @@ export function serviceJsonLd(input: {
     description: input.description,
     url: absoluteUrl(input.path),
     serviceType: input.serviceType,
+    ...(input.image ? { image: absoluteUrl(input.image) } : {}),
     provider: { "@id": orgId() },
     areaServed: siteConfig.areasServed.map((name) => ({ "@type": "City", name })),
     ...(input.audience?.length
@@ -316,4 +332,20 @@ export function articleJsonLd(input: {
     publisher: { "@id": orgId() },
     image: absoluteUrl("/opengraph-image"),
   };
+}
+
+/** SpotVibe's own sample 360° photos, as ImageObjects credited to SpotVibe. */
+export function samplePhotosJsonLd() {
+  return samplePanoramas.map((p) => ({
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    contentUrl: absoluteUrl(p.src),
+    name: p.label,
+    caption: p.caption,
+    description: `${p.caption}. Equirectangular 360° panorama; faces blurred.`,
+    creator: { "@id": orgId() },
+    copyrightHolder: { "@id": orgId() },
+    creditText: siteConfig.name,
+    contentLocation: { "@type": "Place", name: siteConfig.city },
+  }));
 }

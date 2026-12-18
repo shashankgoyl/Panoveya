@@ -2,7 +2,9 @@ import type { MetadataRoute } from "next";
 import { industries } from "@/content/industries";
 import { articles } from "@/content/insights";
 import { servicePages } from "@/content/services";
+import { samplePanoramas } from "@/content/samples";
 import { absoluteUrl } from "@/content/site";
+import { team } from "@/content/team";
 import { getPublishedShoots } from "@/lib/shoots";
 
 /** Generated from the content files, so new services, industries and articles appear automatically. */
@@ -22,11 +24,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/terms", priority: 0.2 },
   ];
 
+  const pageImages: Record<string, string[]> = {
+    "/": samplePanoramas.map((p) => absoluteUrl(p.src)),
+    "/team": team.flatMap((m) => (m.photo ? [absoluteUrl(m.photo)] : [])),
+  };
+
   return [
     ...staticPages.map((p) => ({
       url: absoluteUrl(p.path),
       changeFrequency: "monthly" as const,
       priority: p.priority,
+      ...(pageImages[p.path] ? { images: pageImages[p.path] } : {}),
     })),
     ...servicePages.map((s) => ({
       url: absoluteUrl(`/services/${s.slug}`),
@@ -37,6 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: absoluteUrl(`/industries/${i.slug}`),
       changeFrequency: "monthly" as const,
       priority: 0.85,
+      ...(i.image ? { images: [absoluteUrl(i.image.src)] } : {}),
     })),
     ...articles.map((a) => ({
       url: absoluteUrl(`/insights/${a.slug}`),

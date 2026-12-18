@@ -6,8 +6,10 @@ import { IndustriesStrip } from "@/components/home/industries-strip";
 import { StepsSection } from "@/components/home/steps-section";
 import { RecentShoots } from "@/components/shoots/recent-shoots";
 import { InstagramReels } from "@/components/social/instagram-reels";
+import { JsonLd } from "@/components/seo/json-ld";
+import { samplePanoramas } from "@/content/samples";
 import { siteConfig } from "@/content/site";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, samplePhotosJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: `360° Google Maps Virtual Tours in Delhi NCR | ${siteConfig.name}`,
@@ -17,14 +19,9 @@ export const metadata: Metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-/** Real 360° photos shot by SpotVibe (faces blurred), shown in the homepage hero. */
-const HERO_SCENES = [
-  { id: "cafe-bar", label: "Café bar", src: "/panoramas/spotvibe-cafe-bar.jpg", defaultYaw: 0 },
-  { id: "cafe-dining", label: "Dining room", src: "/panoramas/spotvibe-cafe-dining.jpg", defaultYaw: 10 },
-];
 
 export default function HomePage() {
-  const scenes = HERO_SCENES;
+  const scenes = samplePanoramas.map(({ id, label, src, defaultYaw }) => ({ id, label, src, defaultYaw }));
   return (
     <>
       <Hero360 scenes={scenes} />
@@ -33,6 +30,7 @@ export default function HomePage() {
       <StepsSection />
       <IndustriesStrip />
       <FaqCompact />
+      <JsonLd data={samplePhotosJsonLd()} />
       <FinalCta />
     </>
   );
