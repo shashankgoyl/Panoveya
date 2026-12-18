@@ -221,6 +221,7 @@ export function shootJsonLd(input: {
   image?: string | null;
   mapsUrl?: string | null;
   videos: { src: string; poster?: string; label?: string }[];
+  panoramas?: { src: string; label: string }[];
 }) {
   const abs = (u: string) => (u.startsWith("http") ? u : absoluteUrl(u));
   const place = {
@@ -255,6 +256,16 @@ export function shootJsonLd(input: {
       ...(v.poster ? { thumbnailUrl: abs(v.poster) } : input.image ? { thumbnailUrl: abs(input.image) } : {}),
       uploadDate: input.date ?? undefined,
       publisher: { "@id": orgId() },
+    })),
+    ...(input.panoramas ?? []).map((p) => ({
+      "@context": "https://schema.org",
+      "@type": "ImageObject",
+      contentUrl: abs(p.src),
+      name: `${input.businessName}: ${p.label}`,
+      caption: `360° photo of ${p.label.toLowerCase()} at ${input.businessName}${input.city ? `, ${input.city}` : ""}, shot by ${siteConfig.name}`,
+      creator: { "@id": orgId() },
+      creditText: siteConfig.name,
+      ...(input.date ? { dateCreated: input.date } : {}),
     })),
   ];
 }
