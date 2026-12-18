@@ -6,6 +6,10 @@ import eventStage from "@/assets/images/event-hall-stage.jpg";
 import garden from "@/assets/images/garden-courtyard.jpg";
 import loft from "@/assets/images/heritage-loft.jpg";
 import waterfront from "@/assets/images/waterfront-architecture.jpg";
+import gymFloor from "@/assets/images/gym-floor.jpg";
+import hostelBunks from "@/assets/images/hostel-bunks.jpg";
+import salonChairs from "@/assets/images/salon-chairs.jpg";
+import coworkingHall from "@/assets/images/coworking-hall.jpg";
 
 export type IndustryIconName =
   | "hotel"
@@ -437,6 +441,8 @@ export const industries: Industry[] = [
     cardDescription:
       "Show your floor, machines, studios and changing rooms so new members know what they're signing up for before the trial visit.",
     cardCta: "Explore gym tours",
+    image: gymFloor,
+    imageAlt: "Gym floor with rows of dumbbells and training equipment by large windows",
     metaTitle: "360° Virtual Tours for Gyms & Fitness Studios",
     metaDescription:
       "360° Google Maps tours for gyms, CrossFit boxes, yoga and dance studios. Let people see your equipment, space and facilities before their first visit.",
@@ -501,6 +507,8 @@ export const industries: Industry[] = [
     cardDescription:
       "Help students and young professionals see the rooms, beds, kitchen and common areas before they visit or pay a deposit.",
     cardCta: "Explore hostel tours",
+    image: hostelBunks,
+    imageAlt: "Hostel dorm with wooden bunk beds and privacy curtains",
     metaTitle: "360° Virtual Tours for Hostels, PGs & Co-living",
     metaDescription:
       "360° Google Maps tours for backpacker hostels, PGs, student housing and co-living spaces. Show rooms, beds, common areas and facilities before booking.",
@@ -564,6 +572,8 @@ export const industries: Industry[] = [
     cardDescription:
       "Let clients see a clean, calm, well-equipped space before they book — chairs, treatment rooms and the waiting area.",
     cardCta: "Explore salon tours",
+    image: salonChairs,
+    imageAlt: "Salon with styling chairs facing a long mirror",
     metaTitle: "360° Virtual Tours for Salons, Spas & Clinics",
     metaDescription:
       "360° Google Maps tours for hair and beauty salons, spas, nail studios and wellness clinics. Show your hygiene, ambience and facilities before clients book.",
@@ -625,6 +635,8 @@ export const industries: Industry[] = [
     cardDescription:
       "Let freelancers and teams compare desks, cabins, meeting rooms and the café before they book a visit.",
     cardCta: "Explore coworking tours",
+    image: coworkingHall,
+    imageAlt: "Open coworking hall with shared desks and string lights",
     metaTitle: "360° Virtual Tours for Coworking Spaces & Offices",
     metaDescription:
       "360° Google Maps tours for coworking spaces, business centres and offices for rent. Show hot desks, private cabins, meeting rooms and amenities.",
