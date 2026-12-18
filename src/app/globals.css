@@ -215,14 +215,14 @@
   50% { transform: rotateY(16deg) rotateX(6deg); }
 }
 @keyframes pin-drop {
-  0%, 12% { transform: translateY(-60px); opacity: 0; }
-  24% { transform: translateY(0); opacity: 1; }
-  30% { transform: translateY(-8px); }
-  36%, 100% { transform: translateY(0); opacity: 1; }
+  0%, 4% { transform: translateY(-60px); opacity: 0; }
+  9% { transform: translateY(0); opacity: 1; }
+  12% { transform: translateY(-8px); }
+  15%, 100% { transform: translateY(0); opacity: 1; }
 }
 @keyframes map-card {
-  0%, 30% { transform: translateY(8px) scale(0.85); opacity: 0; }
-  42%, 92% { transform: translateY(0) scale(1); opacity: 1; }
+  0%, 14% { transform: translateY(8px) scale(0.85); opacity: 0; }
+  20%, 96% { transform: translateY(0) scale(1); opacity: 1; }
   100% { transform: translateY(0) scale(1); opacity: 0; }
 }
 @utility animate-calendar-turn {
@@ -230,11 +230,15 @@
   transform-style: preserve-3d;
 }
 @utility animate-pin-drop {
-  animation: pin-drop 5s ease-out infinite;
+  animation: pin-drop 14s ease-out infinite;
 }
 @utility animate-map-card {
-  animation: map-card 5s ease-out infinite;
+  animation: map-card 14s ease-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .animate-calendar-turn, .animate-pin-drop, .animate-map-card { animation: none; }
+}
+@utility animate-pano-loop-fast {
+  animation: industry-pano-loop 22s linear infinite;
+  will-change: transform;
 }
