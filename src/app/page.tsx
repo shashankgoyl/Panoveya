@@ -3,6 +3,7 @@ import { FaqCompact } from "@/components/home/faq-compact";
 import { FinalCta } from "@/components/home/final-cta";
 import { Hero360 } from "@/components/home/hero-360";
 import { IndustriesStrip } from "@/components/home/industries-strip";
+import { PricingSection } from "@/components/home/pricing-section";
 import { StepsSection } from "@/components/home/steps-section";
 import { RecentShoots } from "@/components/shoots/recent-shoots";
 import { InstagramReels } from "@/components/social/instagram-reels";
@@ -30,6 +31,7 @@ export default function HomePage() {
       <InstagramReels hideWhenEmpty />
       <LinkedInPosts />
       <StepsSection />
+      <PricingSection />
       <IndustriesStrip />
       <FaqCompact />
       <JsonLd data={samplePhotosJsonLd()} />

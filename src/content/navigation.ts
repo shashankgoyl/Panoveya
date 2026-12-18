@@ -5,6 +5,7 @@ export const mainNav: NavItem[] = [
   { label: "Shoots", href: "/work" },
   { label: "Industries", href: "/industries" },
   { label: "How It Works", href: "/#how-it-works" },
+  { label: "Pricing", href: "/#pricing" },
   { label: "Team", href: "/team" },
   { label: "Contact", href: "/contact" },
 ];
