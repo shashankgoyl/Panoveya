@@ -6,7 +6,6 @@ import { IndustriesStrip } from "@/components/home/industries-strip";
 import { StepsSection } from "@/components/home/steps-section";
 import { RecentShoots } from "@/components/shoots/recent-shoots";
 import { InstagramReels } from "@/components/social/instagram-reels";
-import { panoramaScenes } from "@/content/panoramas";
 import { siteConfig } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -18,14 +17,14 @@ export const metadata: Metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-const HERO_SCENES = ["cafe", "banquet-hall", "heritage-loft"];
-const SHORT_LABEL: Record<string, string> = { cafe: "Café", "banquet-hall": "Banquet hall", "heritage-loft": "Loft" };
+/** Real 360° photos shot by SpotVibe (faces blurred), shown in the homepage hero. */
+const HERO_SCENES = [
+  { id: "cafe-bar", label: "Café bar", src: "/panoramas/spotvibe-cafe-bar.jpg", defaultYaw: 0 },
+  { id: "cafe-dining", label: "Dining room", src: "/panoramas/spotvibe-cafe-dining.jpg", defaultYaw: 10 },
+];
 
 export default function HomePage() {
-  const scenes = HERO_SCENES.flatMap((id) => {
-    const s = panoramaScenes.find((p) => p.id === id);
-    return s ? [{ id: s.id, label: SHORT_LABEL[id] ?? s.label, src: s.src, defaultYaw: s.defaultYaw }] : [];
-  });
+  const scenes = HERO_SCENES;
   return (
     <>
       <Hero360 scenes={scenes} />

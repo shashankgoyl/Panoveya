@@ -20,7 +20,7 @@ function canRun360() {
 }
 
 /**
- * Full-screen hero: a sample 360° room slowly pans behind the headline (plain CSS,
+ * Full-screen hero: a real 360° room shot by SpotVibe slowly pans behind the headline (plain CSS,
  * no download), and turns into a live drag-to-look-around viewer — started
  * automatically on desktop, or with one tap on phones.
  */
@@ -120,7 +120,7 @@ export function Hero360({ scenes }: { scenes: HeroScene[] }) {
           "absolute inset-0 -z-10 transition-opacity duration-700 [&_.psv-container]:bg-transparent",
           status === "live" ? "opacity-100" : "opacity-0",
         )}
-        aria-label={status === "live" ? `Sample 360° scene: ${active?.label}. Drag to look around.` : undefined}
+        aria-label={status === "live" ? `360° view shot by SpotVibe: ${active?.label}. Drag to look around.` : undefined}
         role={status === "live" ? "application" : undefined}
       />
 
@@ -206,7 +206,7 @@ export function Hero360({ scenes }: { scenes: HeroScene[] }) {
               {status === "loading" ? "Loading 360°…" : "Look around in 360°"}
             </button>
           )}
-          <span className="w-full text-[11px] text-slate-400 lg:w-auto">Sample scene</span>
+          <span className="w-full text-[11px] text-slate-300 lg:w-auto">Shot by SpotVibe</span>
         </div>
       </div>
     </section>
