@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { IndustryIcon } from "@/components/industries/industry-visual";
@@ -13,22 +12,13 @@ export function IndustriesStrip() {
           For every space people choose with their eyes.
         </h2>
         <ul className="mt-12 grid grid-cols-2 gap-3 [perspective:1200px] sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-5">
-          {industries.map((industry) => (
+          {industries.map((industry, i) => (
             <li key={industry.slug}>
               <Link
                 href={`/industries/${industry.slug}`}
                 className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-midnight-950 shadow-[0_1px_2px_rgb(4_10_23/0.12),0_12px_28px_-10px_rgb(4_10_23/0.45)] ring-1 ring-midnight-900/10 transition duration-500 ease-out [transform-style:preserve-3d] hover:shadow-[0_2px_4px_rgb(4_10_23/0.15),0_28px_50px_-14px_rgb(4_10_23/0.6)] hover:[transform:translateY(-6px)_rotateX(6deg)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint-500"
               >
-                {industry.image && (
-                  <Image
-                    src={industry.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
-                    placeholder="blur"
-                    className="object-cover transition duration-700 ease-out group-hover:scale-110"
-                  />
-                )}
+                <IndustryBackdrop slug={industry.slug} image={industry.image?.src} index={i} />
                 {/* Depth: dark fade for legibility plus a glossy top highlight */}
                 <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-midnight-950 via-midnight-950/35 to-midnight-950/0" />
                 <span aria-hidden className="absolute inset-0 bg-gradient-to-br from-white/20 via-white/0 to-transparent opacity-60 transition group-hover:opacity-90" />
@@ -50,5 +40,52 @@ export function IndustriesStrip() {
         </ul>
       </div>
     </section>
+  );
+}
+
+/** Real 360° panoramas (cropped strips) that rotate behind the tiles; others pan a flat photo. */
+const PANORAMA_STRIPS: Record<string, string> = {
+  "hotels-resorts": "/industries-360/hotels-resorts.jpg",
+  "restaurants-cafes": "/industries-360/restaurants-cafes.jpg",
+  "wedding-venues": "/industries-360/wedding-venues.jpg",
+  "real-estate": "/industries-360/real-estate.jpg",
+  "retail-showrooms": "/industries-360/retail-showrooms.jpg",
+  "education-institutions": "/industries-360/education-institutions.jpg",
+};
+
+function IndustryBackdrop({ slug, image, index }: { slug: string; image?: string; index: number }) {
+  const strip = PANORAMA_STRIPS[slug];
+  // Stagger so the tiles never move in sync.
+  const delay = `-${(index * 7.3) % 60}s`;
+  if (strip) {
+    return (
+      <span aria-hidden className="absolute inset-0 overflow-hidden">
+        <span
+          className="animate-pano-loop absolute inset-y-0 left-0 flex w-max motion-reduce:animate-none"
+          style={{ animationDelay: delay }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- decorative looping strip */}
+          <img src={strip} alt="" loading="lazy" decoding="async" className="h-full w-auto max-w-none" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- second copy makes the loop seamless */}
+          <img src={strip} alt="" loading="lazy" decoding="async" className="h-full w-auto max-w-none" />
+        </span>
+        <span className="absolute top-3 left-3 z-10 rounded-full bg-midnight-950/55 px-2 py-0.5 text-[11px] font-semibold text-white ring-1 ring-white/20 backdrop-blur">
+          360°
+        </span>
+      </span>
+    );
+  }
+  if (!image) return null;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- decorative panning photo
+    <img
+      src={image}
+      alt=""
+      aria-hidden
+      loading="lazy"
+      decoding="async"
+      className="animate-photo-slide absolute inset-y-0 left-0 h-full w-[143%] max-w-none object-cover motion-reduce:animate-none"
+      style={{ animationDelay: delay }}
+    />
   );
 }

@@ -190,3 +190,21 @@
   border: 2px solid var(--color-mint-300);
   animation: var(--animate-pulse-ring);
 }
+
+/* Industry tiles: a 360° strip rotating forever (two copies → seamless), or a wider flat photo sliding. */
+@keyframes industry-pano-loop {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes industry-photo-slide {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-30%, 0, 0); }
+}
+@utility animate-pano-loop {
+  animation: industry-pano-loop 60s linear infinite;
+  will-change: transform;
+}
+@utility animate-photo-slide {
+  animation: industry-photo-slide 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
