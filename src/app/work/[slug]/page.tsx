@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ShootPanoramas } from "@/components/shoots/shoot-panoramas";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Box, CalendarDays, Globe, MapPin, Move3d, PlayCircle, Camera } from "lucide-react";
@@ -91,6 +92,15 @@ export default async function ShootPage({ params }: PageProps<"/work/[slug]">) {
       <div className="bg-mist-50 py-16 lg:py-20">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_20rem]">
           <article className="min-w-0 space-y-10">
+            {shoot.panoramas && shoot.panoramas.length > 0 && (
+              <section aria-labelledby="pano-360">
+                <h2 id="pano-360" className="mb-4 text-2xl font-semibold text-ink-900">
+                  Look around in 360°
+                </h2>
+                <ShootPanoramas businessName={shoot.businessName} panoramas={shoot.panoramas} />
+              </section>
+            )}
+
             {shoot.videos.length > 0 && (
               <section aria-labelledby="videos">
                 <h2 id="videos" className="mb-4 text-2xl font-semibold text-ink-900">
@@ -240,6 +250,7 @@ export default async function ShootPage({ params }: PageProps<"/work/[slug]">) {
           image: shoot.coverImageUrl,
           mapsUrl: shoot.mapsUrl,
           videos: shoot.videos,
+          panoramas: shoot.panoramas,
         })}
       />
     </>

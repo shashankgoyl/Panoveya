@@ -29,9 +29,12 @@ export type Shoot = {
   websiteUrl: string | null;
   /** Short walkthrough clips (vertical MP4s), each with a poster image. */
   videos: ShootVideo[];
+  /** Equirectangular 360° photos from the shoot (faces blurred), shown in a drag-to-look viewer. */
+  panoramas?: ShootPanorama[];
 };
 
 export type ShootVideo = { src: string; poster?: string; label?: string };
+export type ShootPanorama = { src: string; label: string; defaultYaw?: number };
 
 type ShootRow = {
   slug: string;
