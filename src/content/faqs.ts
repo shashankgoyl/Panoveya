@@ -14,7 +14,7 @@ export const faqs: Faq[] = [
   {
     question: "How much does a 360° Google Maps tour cost in Delhi?",
     answer:
-      "With SpotVibe it costs ₹199 to book the shoot, then a one-time ₹599–₹1,999 depending on the size of the space. There are no monthly fees. Bulk and multi-outlet shoots are priced on request.",
+      "With SpotVibe it costs ₹199 to book the shoot, then a one-time ₹1,999–₹9,999 depending on the size of the space. There are no monthly fees. Bulk and multi-outlet shoots are priced on request.",
   },
   {
     question: "How long does it take for the 360° view to appear on Google Maps?",

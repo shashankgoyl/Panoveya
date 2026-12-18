@@ -46,10 +46,10 @@ export const siteConfig = {
   /** Current public pricing (confirmed with each business before the shoot). */
   pricing: {
     advance: 199,
-    afterLiveMin: 599,
-    afterLiveMax: 1999,
+    afterLiveMin: 1999,
+    afterLiveMax: 9999,
     summary:
-      "₹199 to book the shoot, then a one-time ₹599–₹1,999 depending on the size of the space. No monthly fees. Multi-outlet and bulk shoots are priced on request.",
+      "₹199 to book the shoot, then a one-time ₹1,999–₹9,999 depending on the size of the space. No monthly fees. Multi-outlet and bulk shoots are priced on request.",
   },
   /** Year the business started trading — used in the copyright line. */
   foundingYear: 2026,
