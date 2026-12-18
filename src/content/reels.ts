@@ -3,6 +3,9 @@
  * e.g. "https://www.instagram.com/reel/ABC123xyz/". They play right on the page.
  */
 export const instagramReels: string[] = [
+  "https://www.instagram.com/reel/DhDzB-7y4u4/",
+  "https://www.instagram.com/reel/DhCjn8VyHvr/",
+  "https://www.instagram.com/reel/DhBH3YmyOU3/",
   "https://www.instagram.com/reel/Dg_3tjBSFZI/",
   "https://www.instagram.com/reel/Dg_roOLSrKZ/",
   "https://www.instagram.com/reel/Dg-5ndwSNYd/",
