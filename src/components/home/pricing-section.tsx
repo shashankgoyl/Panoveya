@@ -12,6 +12,7 @@ export function PricingSection() {
     {
       icon: CalendarCheck,
       step: "Step 1",
+      strip: "/industries-360/price-booking.jpg",
       name: "Booking fee",
       price: inr(pricing.advance),
       note: "Mandatory, to confirm your shoot slot",
@@ -24,6 +25,7 @@ export function PricingSection() {
     {
       icon: Camera,
       step: "Step 2",
+      strip: "/industries-360/price-shoot.jpg",
       name: "360° shoot",
       price: `${inr(pricing.afterLiveMin)}–${inr(pricing.afterLiveMax)}`,
       note: "One-time, depending on the size of the space",
@@ -37,6 +39,7 @@ export function PricingSection() {
     {
       icon: Building2,
       step: "Bulk",
+      strip: "/industries-360/price-bulk.jpg",
       name: "Multi-outlet & bulk",
       price: "On request",
       note: "For chains and several spaces at once",
@@ -55,38 +58,40 @@ export function PricingSection() {
         </p>
 
         <ul className="mt-12 grid gap-5 md:grid-cols-3">
-          {cards.map((c) => (
+          {cards.map((c, i) => (
             <li
               key={c.name}
-              className={
-                c.highlighted
-                  ? "relative flex flex-col rounded-[1.75rem] bg-midnight-950 p-7 text-white shadow-[0_20px_50px_-20px_rgb(4_10_23/0.6)] ring-1 ring-mint-400/30"
-                  : "flex flex-col rounded-[1.75rem] bg-white p-7 shadow-[0_10px_30px_-14px_rgb(4_10_23/0.2)] ring-1 ring-midnight-900/8"
-              }
+              className={`relative isolate flex flex-col overflow-hidden rounded-[1.75rem] bg-midnight-950 p-7 text-white shadow-[0_20px_50px_-20px_rgb(4_10_23/0.6)] ${c.highlighted ? "ring-2 ring-mint-400" : "ring-1 ring-white/10"}`}
             >
+              <span aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
+                <span
+                  className="animate-pano-loop absolute inset-y-0 left-0 flex w-max motion-reduce:animate-none"
+                  style={{ animationDelay: `-${i * 17}s` }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- decorative looping 360° strip */}
+                  <img src={c.strip} alt="" loading="lazy" decoding="async" className="h-full w-auto max-w-none" />
+                  {/* eslint-disable-next-line @next/next/no-img-element -- second copy makes the loop seamless */}
+                  <img src={c.strip} alt="" loading="lazy" decoding="async" className="h-full w-auto max-w-none" />
+                </span>
+                <span className="absolute inset-0 bg-gradient-to-b from-midnight-950/55 via-midnight-950/80 to-midnight-950/95" />
+              </span>
               <div className="flex items-center justify-between">
                 <span
-                  className={`flex size-11 items-center justify-center rounded-xl ${c.highlighted ? "bg-mint-400 text-midnight-950" : "bg-midnight-950 text-mint-300"}`}
+                  className={`flex size-11 items-center justify-center rounded-xl ${c.highlighted ? "bg-mint-400 text-midnight-950" : "bg-white/12 text-mint-300 ring-1 ring-white/20 backdrop-blur"}`}
                 >
                   <c.icon aria-hidden className="size-5" />
                 </span>
-                <span
-                  className={`rounded-full px-3 py-1 text-xs font-semibold ${c.highlighted ? "bg-white/10 text-mint-300" : "bg-mist-100 text-ink-500"}`}
-                >
-                  {c.step}
+                <span className="rounded-full bg-white/12 px-3 py-1 text-xs font-semibold text-mint-300 ring-1 ring-white/15 backdrop-blur">
+                  {c.step} · 360°
                 </span>
               </div>
-              <h3 className={`mt-6 text-lg font-semibold ${c.highlighted ? "text-white" : "text-ink-900"}`}>{c.name}</h3>
-              <p
-                className={`mt-2 font-display text-4xl font-semibold tracking-tight ${c.highlighted ? "text-white" : "text-ink-900"}`}
-              >
-                {c.price}
-              </p>
-              <p className={`mt-2 text-sm font-medium ${c.highlighted ? "text-mint-300" : "text-mint-700"}`}>{c.note}</p>
-              <ul className={`mt-6 space-y-3 text-sm ${c.highlighted ? "text-slate-200" : "text-ink-500"}`}>
+              <h3 className="mt-6 text-lg font-semibold text-white">{c.name}</h3>
+              <p className="mt-2 font-display text-4xl font-semibold tracking-tight text-white drop-shadow">{c.price}</p>
+              <p className="mt-2 text-sm font-medium text-mint-300">{c.note}</p>
+              <ul className="mt-6 space-y-3 text-sm text-slate-200">
                 {c.points.map((p) => (
                   <li key={p} className="flex gap-2.5">
-                    <Check aria-hidden className={`mt-0.5 size-4 shrink-0 ${c.highlighted ? "text-mint-400" : "text-mint-600"}`} />
+                    <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-mint-400" />
                     {p}
                   </li>
                 ))}
