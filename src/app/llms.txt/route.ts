@@ -45,7 +45,7 @@ export async function GET() {
     ...siteConfig.social.filter((s) => s.href).map((s) => `- ${s.label}: ${s.href}`),
     "",
     "## Team",
-    ...team.map((m) => `- ${m.name}, ${m.role}: ${m.about} Phone: ${m.phone}. Instagram: https://www.instagram.com/${m.instagram}/`),
+    ...team.map((m) => `- ${m.name}, ${m.role}: ${m.about} Phone: ${m.phone}. Instagram: https://www.instagram.com/${m.instagram}/${m.linkedin ? `. LinkedIn: ${m.linkedin}` : ""}`),
     "",
     "## Client shoots",
     ...(shoots.length
