@@ -13,7 +13,7 @@ import { breadcrumbJsonLd, pageMetadata, teamJsonLd } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Our Team — Contact SpotVibe Directly",
   description:
-    "Meet the SpotVibe team: Shashank (technical head), Ujjawal (shoots) and Naman (social media). Call, WhatsApp or follow us on Instagram.",
+    "Meet SpotVibe's co-founders: Shashank Goyal (technical), Ujjawal Gupta (shoots) and Naman Gupta (social media). Call, WhatsApp or follow us on Instagram.",
   path: "/team",
 });
 
@@ -26,7 +26,7 @@ function WhatsAppIcon({ className }: { className?: string }) {
 }
 
 const pill =
-  "inline-flex h-10 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold transition";
+  "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold whitespace-nowrap transition sm:px-3 sm:text-sm";
 
 export default function TeamPage() {
   const { contact } = siteConfig;
@@ -54,7 +54,7 @@ export default function TeamPage() {
                 .join("")
                 .slice(0, 2);
               return (
-                <li key={m.name} className="flex flex-col rounded-[1.5rem] bg-white p-7 ring-1 ring-midnight-900/6">
+                <li key={m.name} className="flex flex-col rounded-[1.5rem] bg-white p-5 ring-1 ring-midnight-900/6 sm:p-7">
                   <div className="flex items-center gap-4">
                     {m.photo ? (
                       <Image
@@ -79,7 +79,7 @@ export default function TeamPage() {
                   </div>
                   <p className="mt-5 flex-1 text-ink-500">{m.about}</p>
                   <p className="mt-5 font-semibold text-ink-900">{m.phone}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <div className="mt-4 flex gap-1.5 sm:gap-2">
                     <a href={`tel:+${digits}`} className={`${pill} bg-midnight-950 text-white hover:bg-midnight-700`}>
                       <Phone aria-hidden className="size-4" /> Call
                     </a>
@@ -98,7 +98,7 @@ export default function TeamPage() {
                       className={`${pill} bg-mist-100 text-ink-900 ring-1 ring-midnight-900/10 hover:ring-mint-600`}
                       aria-label={`${m.name} on Instagram (@${m.instagram})`}
                     >
-                      <InstagramIcon className="size-4" /> @{m.instagram}
+                      <InstagramIcon className="size-4" /> Instagram
                     </a>
                   </div>
                 </li>
