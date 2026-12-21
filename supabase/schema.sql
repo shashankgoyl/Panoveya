@@ -195,3 +195,17 @@ on conflict (id) do nothing;
 
 -- Reports are read with the server key.
 grant select on public.report_daily_traffic, public.report_top_pages, public.report_top_clicks, public.report_traffic_sources to service_role;
+
+-- Referral partners (/partners form)
+create table if not exists public.partner_applications (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  full_name text not null, email text not null, phone text not null,
+  location text not null, profession text not null,
+  referral text, message text,
+  consent boolean not null default false,
+  email_status text, source_page text, country text, submission_id text unique
+);
+alter table public.partner_applications enable row level security;
+revoke all on public.partner_applications from anon, authenticated;
+grant select, insert, update, delete on public.partner_applications to service_role;

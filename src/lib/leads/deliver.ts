@@ -9,7 +9,11 @@ import { getLeadDeliveryConfig } from "./config";
  * database or webhook later, extend `deliverLead` — the API routes and forms
  * don't need to change.
  */
-export type LeadKind = "business-enquiry" | "photographer-application" | "volunteer-application";
+export type LeadKind =
+  | "business-enquiry"
+  | "photographer-application"
+  | "volunteer-application"
+  | "partner-application";
 
 export type LeadField = { label: string; value: string };
 
@@ -20,7 +24,7 @@ export type Lead = {
   replyTo?: string;
   fields: LeadField[];
   /** Supabase table this lead is stored in. */
-  table: "business_enquiries" | "photographer_applications";
+  table: "business_enquiries" | "photographer_applications" | "partner_applications";
   /** Column values for the Supabase row (see supabase/schema.sql). */
   record: Record<string, string | boolean | null>;
 };
