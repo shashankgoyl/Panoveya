@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { mainNav, primaryCta } from "@/content/navigation";
+import { mainNav, mobileNav, primaryCta } from "@/content/navigation";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
@@ -33,7 +33,7 @@ export function SiteHeader() {
           <ButtonLink href={primaryCta.href} size="sm" className="hidden sm:inline-flex">
             {primaryCta.label}
           </ButtonLink>
-          <MobileNav items={mainNav} cta={primaryCta} />
+          <MobileNav items={mobileNav} cta={primaryCta} />
         </div>
       </div>
     </header>
