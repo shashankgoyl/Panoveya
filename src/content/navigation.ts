@@ -23,6 +23,7 @@ export const companyLinks: NavItem[] = [
   { label: "Our Shoots", href: "/work" },
   { label: "Services", href: "/services" },
   { label: "Photographer Network", href: "/photographer-network" },
+  { label: "Partners", href: "/partners" },
   { label: "Volunteer", href: "/volunteer" },
   { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },

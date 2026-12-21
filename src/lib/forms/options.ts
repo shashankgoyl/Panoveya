@@ -54,3 +54,12 @@ export const volunteerRoles = [
   "Both",
   "Shoot with my own 360° camera (anywhere in India)",
 ] as const;
+
+export const partnerProfessions = [
+  "Interior designer / architect",
+  "Property broker / real estate",
+  "Café or restaurant consultant",
+  "Event / wedding planner",
+  "Business owner (existing client)",
+  "Other",
+] as const;

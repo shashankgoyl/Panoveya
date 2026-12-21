@@ -6,6 +6,7 @@ import {
   photographyExperience,
   servicesRequired,
   spaceSizes,
+  partnerProfessions,
   timingOptions,
   volunteerRoles,
 } from "./options";
@@ -148,6 +149,31 @@ export const volunteerApplicationSchema = z.object({
 
 export type VolunteerApplicationInput = z.input<typeof volunteerApplicationSchema>;
 export type VolunteerApplication = z.output<typeof volunteerApplicationSchema>;
+
+export const partnerApplicationSchema = z.object({
+  fullName: trimmed(2, 100, "full name"),
+  email,
+  phone,
+  location: trimmed(2, 120, "area or city"),
+  profession: z.enum(partnerProfessions, { error: "Please choose what you do." }),
+  referral: z
+    .string()
+    .trim()
+    .max(500, "Please keep this under 500 characters.")
+    .optional()
+    .transform((v) => v || undefined),
+  message: z
+    .string()
+    .trim()
+    .max(1000, "Please keep this under 1000 characters.")
+    .optional()
+    .transform((v) => v || undefined),
+  consent,
+  ...antiSpam,
+});
+
+export type PartnerApplicationInput = z.input<typeof partnerApplicationSchema>;
+export type PartnerApplication = z.output<typeof partnerApplicationSchema>;
 
 /** Shape of every JSON response from the lead API routes. */
 export type LeadApiResponse =
