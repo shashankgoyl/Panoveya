@@ -9,7 +9,7 @@ import { getLeadDeliveryConfig } from "./config";
  * database or webhook later, extend `deliverLead` — the API routes and forms
  * don't need to change.
  */
-export type LeadKind = "business-enquiry" | "photographer-application";
+export type LeadKind = "business-enquiry" | "photographer-application" | "volunteer-application";
 
 export type LeadField = { label: string; value: string };
 

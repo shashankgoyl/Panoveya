@@ -47,3 +47,5 @@ export const availabilityOptions = [
   "Flexible / full-time",
   "Occasional projects only",
 ] as const;
+
+export const volunteerRoles = ["Find businesses", "Help on shoots", "Both"] as const;
