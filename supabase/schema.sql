@@ -85,6 +85,12 @@ revoke all on public.business_enquiries        from anon, authenticated;
 revoke all on public.photographer_applications from anon, authenticated;
 revoke all on public.site_events               from anon, authenticated;
 
+-- The website's server key (service_role) needs explicit table grants on newer
+-- Supabase projects; without them every insert fails with 403.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.business_enquiries, public.photographer_applications, public.site_events to service_role;
+grant usage, select on all sequences in schema public to service_role;
+
 -- 4. Ready-made reports (open them in Table Editor → Views) -------------------
 -- security_invoker = true makes the views obey the tables' RLS, so they are
 -- not readable by the public either.
@@ -186,3 +192,6 @@ revoke all on public.shoots from anon, authenticated;
 insert into storage.buckets (id, name, public)
 values ('shoots', 'shoots', true)
 on conflict (id) do nothing;
+
+-- Reports are read with the server key.
+grant select on public.report_daily_traffic, public.report_top_pages, public.report_top_clicks, public.report_traffic_sources to service_role;
