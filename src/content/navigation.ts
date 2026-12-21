@@ -11,6 +11,13 @@ export const mainNav: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
+/** Phone menu (☰): the main links plus pages with no room in the desktop header. */
+export const mobileNav: NavItem[] = [
+  ...mainNav.filter((i) => i.href !== "/contact"),
+  { label: "Partners", href: "/partners" },
+  { label: "Contact", href: "/contact" },
+];
+
 export const primaryCta: NavItem = { label: "Book a Shoot", href: "/contact#enquiry" };
 export const photographerCta: NavItem = {
   label: "Apply to Join the Network",
