@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import {
   Award,
   Camera,
+  Check,
+  IndianRupee,
   GraduationCap,
   MapPinned,
   MessageCircle,
@@ -18,7 +20,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Volunteer with SpotVibe",
   description:
-    "Volunteer with SpotVibe in Delhi NCR: help local businesses get 360° views on Google Maps, learn 360° shooting on real shoots, and earn a certificate and LinkedIn recommendation.",
+    "Volunteer with SpotVibe: help local businesses in Delhi NCR get 360° views on Google Maps, or shoot with your own Insta360 camera anywhere in India and earn a commission.",
   path: "/volunteer",
 });
 
@@ -66,21 +68,33 @@ const steps = [
   },
 ];
 
+const youDo = [
+  "Go to the business and shoot the 360° photos",
+  "Follow our simple shoot checklist",
+  "Send us the raw 360° files",
+];
+
+const weDo = [
+  "Find and book the clients",
+  "Edit, blur faces and publish on Google Maps",
+  "Pay your commission for every completed shoot",
+];
+
 const faqs = [
   {
     question: "Is this paid?",
     answer:
-      "No, this is a volunteer program. You get a certificate, a LinkedIn recommendation and hands-on 360° training instead of pay.",
+      "Finding businesses and helping on shoots in Delhi NCR are unpaid: you get a certificate, a LinkedIn recommendation and hands-on 360° training. If you shoot with your own 360° camera, you earn a commission on every completed shoot, agreed before each one.",
   },
   {
     question: "Do I need a camera or any experience?",
     answer:
-      "No. We train you on real shoots with our equipment. You just need to be curious and reliable.",
+      "Not for Delhi NCR roles: we train you on real shoots with our equipment. To shoot on your own anywhere in India, you need an Insta360 or another 360° camera; we share a simple checklist so every shoot meets our standard.",
   },
   {
     question: "Where and when?",
     answer:
-      "Across Delhi NCR, at times that suit you. Finding businesses can fit around college or work; shoots usually happen before opening hours.",
+      "Finding businesses and helping on shoots are in Delhi NCR. Shooting with your own camera works anywhere in India. Timings are flexible; shoots usually happen before opening hours.",
   },
   {
     question: "When do I get the certificate and recommendation?",
@@ -100,7 +114,7 @@ export default function VolunteerPage() {
         ]}
         eyebrow="Volunteer program"
         title="Volunteer With SpotVibe."
-        intro="Help local businesses in Delhi NCR show their space on Google Maps in 360°, learn 360° shooting on real projects, and earn a certificate and LinkedIn recommendation."
+        intro="Help local businesses show their space on Google Maps in 360°. Volunteer with us in Delhi NCR, or if you own an Insta360 camera, shoot for us anywhere in India and earn a commission."
       >
         <ButtonLink href="#volunteer-form" size="lg">
           Become a volunteer
@@ -156,6 +170,54 @@ export default function VolunteerPage() {
               </li>
             ))}
           </ul>
+
+          <div className="mt-16 overflow-hidden rounded-[1.75rem] bg-midnight-950 p-7 text-white ring-2 ring-mint-400 sm:p-10">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="rounded-full bg-mint-400 px-3 py-1 text-xs font-bold text-midnight-950">All India</span>
+              <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-mint-300 ring-1 ring-white/15">
+                Commission per shoot
+              </span>
+            </div>
+            <h2 className="mt-5 text-2xl font-semibold sm:text-4xl">Have an Insta360 camera? Shoot for SpotVibe.</h2>
+            <p className="mt-3 max-w-2xl text-slate-300">
+              Live outside Delhi? If you own an Insta360 (or any 360° camera), you can shoot businesses in your city for
+              SpotVibe. You go and shoot. We handle everything else, and you earn a commission on every shoot.
+            </p>
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
+              <div>
+                <h3 className="flex items-center gap-2 font-semibold text-mint-300">
+                  <Camera aria-hidden className="size-5" /> You do
+                </h3>
+                <ul className="mt-3 space-y-2.5 text-sm text-slate-200">
+                  {youDo.map((t) => (
+                    <li key={t} className="flex gap-2.5">
+                      <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-mint-400" />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="flex items-center gap-2 font-semibold text-mint-300">
+                  <IndianRupee aria-hidden className="size-5" /> We do
+                </h3>
+                <ul className="mt-3 space-y-2.5 text-sm text-slate-200">
+                  {weDo.map((t) => (
+                    <li key={t} className="flex gap-2.5">
+                      <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-mint-400" />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <a
+              href="#volunteer-form"
+              className="mt-8 inline-flex h-11 items-center rounded-full bg-mint-400 px-5 text-sm font-semibold text-midnight-950 hover:bg-mint-300"
+            >
+              Sign up with your camera
+            </a>
+          </div>
 
           <ol className="mt-16 grid gap-6 md:grid-cols-3">
             {steps.map((s, i) => (

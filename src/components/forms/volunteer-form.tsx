@@ -68,6 +68,7 @@ export function VolunteerForm({ fallback }: { fallback: FallbackContact }) {
       `College/occupation: ${v.occupation ?? ""}`,
       `Wants to help with: ${v.role ?? ""}`,
       `Availability: ${v.availability ?? ""}`,
+      `Camera: ${v.camera ?? ""}`,
       `Why: ${v.motivation ?? ""}`,
     ].join("\n");
   };
@@ -155,6 +156,15 @@ export function VolunteerForm({ fallback }: { fallback: FallbackContact }) {
           placeholder="https://"
           registration={register("socialUrl")}
           error={errors.socialUrl}
+        />
+        <TextField
+          id="vol-camera"
+          label="Your 360° camera (if you have one)"
+          placeholder="e.g. Insta360 X4"
+          hint="Needed only for the shoot-with-your-own-camera role."
+          registration={register("camera")}
+          error={errors.camera}
+          className="sm:col-span-2"
         />
         <TextareaField
           id="vol-why"

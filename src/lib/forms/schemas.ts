@@ -136,6 +136,12 @@ export const volunteerApplicationSchema = z.object({
   availability: z.enum(availabilityOptions, { error: "Please choose your availability." }),
   motivation: trimmed(10, 1000, "reason"),
   socialUrl: optionalUrl,
+  camera: z
+    .string()
+    .trim()
+    .max(120, "Please keep the camera model under 120 characters.")
+    .optional()
+    .transform((v) => v || undefined),
   consent,
   ...antiSpam,
 });
