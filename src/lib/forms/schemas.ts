@@ -7,6 +7,7 @@ import {
   servicesRequired,
   spaceSizes,
   timingOptions,
+  volunteerRoles,
 } from "./options";
 
 /**
@@ -124,6 +125,23 @@ export const photographerApplicationSchema = z.object({
 
 export type PhotographerApplicationInput = z.input<typeof photographerApplicationSchema>;
 export type PhotographerApplication = z.output<typeof photographerApplicationSchema>;
+
+export const volunteerApplicationSchema = z.object({
+  fullName: trimmed(2, 100, "full name"),
+  email,
+  phone,
+  location: trimmed(2, 120, "area or city"),
+  occupation: trimmed(2, 120, "college or occupation"),
+  role: z.enum(volunteerRoles, { error: "Please choose how you'd like to help." }),
+  availability: z.enum(availabilityOptions, { error: "Please choose your availability." }),
+  motivation: trimmed(10, 1000, "reason"),
+  socialUrl: optionalUrl,
+  consent,
+  ...antiSpam,
+});
+
+export type VolunteerApplicationInput = z.input<typeof volunteerApplicationSchema>;
+export type VolunteerApplication = z.output<typeof volunteerApplicationSchema>;
 
 /** Shape of every JSON response from the lead API routes. */
 export type LeadApiResponse =

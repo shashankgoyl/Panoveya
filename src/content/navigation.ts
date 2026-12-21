@@ -7,6 +7,7 @@ export const mainNav: NavItem[] = [
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Team", href: "/team" },
+  { label: "Volunteer", href: "/volunteer" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -22,6 +23,7 @@ export const companyLinks: NavItem[] = [
   { label: "Our Shoots", href: "/work" },
   { label: "Services", href: "/services" },
   { label: "Photographer Network", href: "/photographer-network" },
+  { label: "Volunteer", href: "/volunteer" },
   { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ];
