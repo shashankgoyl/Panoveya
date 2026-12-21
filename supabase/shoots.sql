@@ -44,6 +44,7 @@ create index if not exists shoots_published_idx on public.shoots (published, sor
 -- Lock it down: only the website's server (secret key) reads it; you edit it in the dashboard.
 alter table public.shoots enable row level security;
 revoke all on public.shoots from anon, authenticated;
+grant select, insert, update, delete on public.shoots to service_role;
 
 -- Public image bucket for shoot cover photos.
 -- Upload in Storage → shoots, then "Get URL" and paste it into cover_image_url.
