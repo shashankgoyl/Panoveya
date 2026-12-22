@@ -3,6 +3,7 @@ import { industries } from "@/content/industries";
 import { articles } from "@/content/insights";
 import { instagramReels } from "@/content/reels";
 import { absoluteUrl, siteConfig } from "@/content/site";
+import { areas } from "@/content/areas";
 import { samplePanoramas } from "@/content/samples";
 import { team } from "@/content/team";
 import { getPublishedShoots } from "@/lib/shoots";
@@ -57,6 +58,12 @@ export async function GET() {
     "",
     "## Industries",
     ...industries.map((i) => `- [${i.name}](${absoluteUrl(`/industries/${i.slug}`)}): ${i.metaDescription}`),
+    "",
+    "## Areas we shoot",
+    ...areas.map((a) => `- [360° virtual tours in ${a.name}, ${a.city}](${absoluteUrl(`/areas/${a.slug}`)}): ${a.intro}`),
+    "",
+    "## Free tools",
+    `- [Free Google Maps listing check](${absoluteUrl("/free-listing-check")}): send a Google Maps link, get the listing's top 3 fixes on WhatsApp within 24 hours.`,
     "",
     ...(instagramReels.length ? ["## Instagram reels", ...instagramReels.map((r) => `- ${r}`), ""] : []),
     "## Frequently asked questions",

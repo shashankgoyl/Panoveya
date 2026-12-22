@@ -8,6 +8,9 @@ import { StepsSection } from "@/components/home/steps-section";
 import { RecentShoots } from "@/components/shoots/recent-shoots";
 import { InstagramReels } from "@/components/social/instagram-reels";
 import { LinkedInPosts } from "@/components/social/linkedin-posts";
+import { preload } from "react-dom";
+import { posterOf } from "@/lib/panorama";
+import { ListingCheckBanner } from "@/components/home/listing-check-banner";
 import { JsonLd } from "@/components/seo/json-ld";
 import { samplePanoramas } from "@/content/samples";
 import { siteConfig } from "@/content/site";
@@ -23,11 +26,13 @@ export const metadata: Metadata = pageMetadata({
 
 
 export default function HomePage() {
+  preload(posterOf(samplePanoramas[0].src), { as: "image", fetchPriority: "high" });
   const scenes = samplePanoramas.map(({ id, label, src, defaultYaw }) => ({ id, label, src, defaultYaw }));
   return (
     <>
       <Hero360 scenes={scenes} />
       <RecentShoots />
+      <ListingCheckBanner />
       <InstagramReels hideWhenEmpty />
       <LinkedInPosts />
       <StepsSection />

@@ -9,6 +9,7 @@ export const businessTypes = [
   "Hotel / homestay",
   "Shop / showroom",
   "Venue / banquet",
+  "Library / reading hall",
   "Other",
 ] as const;
 

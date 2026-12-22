@@ -15,6 +15,7 @@ export const mainNav: NavItem[] = [
 export const mobileNav: NavItem[] = [
   ...mainNav.filter((i) => i.href !== "/contact"),
   { label: "Partners", href: "/partners" },
+  { label: "Free Listing Check", href: "/free-listing-check" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -28,6 +29,8 @@ export const companyLinks: NavItem[] = [
   { label: "About SpotVibe", href: "/about" },
   { label: "Team", href: "/team" },
   { label: "Our Shoots", href: "/work" },
+  { label: "Areas We Shoot", href: "/areas" },
+  { label: "Free Listing Check", href: "/free-listing-check" },
   { label: "Services", href: "/services" },
   { label: "Photographer Network", href: "/photographer-network" },
   { label: "Partners", href: "/partners" },

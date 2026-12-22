@@ -1,5 +1,6 @@
 "use client";
 
+import { posterOf } from "@/lib/panorama";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Viewer as PsvViewer } from "@photo-sphere-viewer/core";
 import { ArrowRight, Hand, Loader2, Move3d, X } from "lucide-react";
@@ -106,9 +107,9 @@ export function Hero360({ scenes }: { scenes: HeroScene[] }) {
         >
           <div className="absolute top-1/2 left-0 flex h-[170%] w-max -translate-y-1/2 animate-pano-pan">
             {/* eslint-disable-next-line @next/next/no-img-element -- equirectangular strip, sized by height */}
-            <img src={active.src} alt="" className="h-full w-auto max-w-none" fetchPriority="high" />
+            <img src={posterOf(active.src)} alt="" className="h-full w-auto max-w-none" fetchPriority="high" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={active.src} alt="" className="h-full w-auto max-w-none" />
+            <img src={posterOf(active.src)} alt="" className="h-full w-auto max-w-none" />
           </div>
         </div>
       )}

@@ -290,6 +290,8 @@ export function serviceJsonLd(input: {
   serviceType: string;
   audience?: string[];
   image?: string;
+  /** A single neighbourhood this page is about; defaults to every city we serve. */
+  areaServed?: { name: string; city: string };
 }) {
   return {
     "@context": "https://schema.org",
@@ -300,7 +302,13 @@ export function serviceJsonLd(input: {
     serviceType: input.serviceType,
     ...(input.image ? { image: absoluteUrl(input.image) } : {}),
     provider: { "@id": orgId() },
-    areaServed: siteConfig.areasServed.map((name) => ({ "@type": "City", name })),
+    areaServed: input.areaServed
+      ? {
+          "@type": "Place",
+          name: `${input.areaServed.name}, ${input.areaServed.city}`,
+          containedInPlace: { "@type": "City", name: input.areaServed.city },
+        }
+      : siteConfig.areasServed.map((name) => ({ "@type": "City", name })),
     ...(input.audience?.length
       ? {
           audience: input.audience.map((a) => ({ "@type": "BusinessAudience", audienceType: a })),
