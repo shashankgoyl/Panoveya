@@ -13,9 +13,9 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbJsonLd, pageMetadata, teamJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our Team — Contact SpotVibe Directly",
+  title: "Founders of SpotVibe 360 — Shashank Goyal, Ujjawal Gupta, Naman Gupta",
   description:
-    "Meet SpotVibe's co-founders: Shashank Goyal (technical), Ujjawal Gupta (shoots) and Naman Gupta (social media). Call, WhatsApp or follow us on Instagram and LinkedIn.",
+    "SpotVibe (SpotVibe 360), the Delhi 360° Google Maps virtual tour startup, was founded in 2026 by Shashank Goyal, Ujjawal Gupta and Naman Gupta. Call, WhatsApp or follow them on Instagram and LinkedIn.",
   path: "/team",
 });
 
@@ -43,7 +43,10 @@ export default function TeamPage() {
           <h1 id="team-heading" className="mt-4 max-w-3xl text-5xl leading-[1.02] font-semibold tracking-tight sm:text-7xl">
             The people behind <span className="text-mint-300">SpotVibe.</span>
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-slate-300">Talk to us directly. We&apos;re one call away.</p>
+          <p className="mt-5 max-w-2xl text-lg text-slate-300">
+            SpotVibe (SpotVibe 360) was founded in 2026 in New Delhi by Shashank Goyal, Ujjawal Gupta and Naman Gupta. Talk
+            to us directly. We&apos;re one call away.
+          </p>
         </div>
       </section>
 
