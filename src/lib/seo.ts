@@ -81,6 +81,7 @@ export function organizationJsonLd() {
     slogan: siteConfig.tagline,
     description: siteConfig.description,
     foundingDate: String(siteConfig.foundingYear),
+    foundingLocation: { "@type": "Place", name: "New Delhi, India" },
     founder: team.map((m) => ({ "@id": personId(slugify(m.name)) })),
     numberOfEmployees: { "@type": "QuantitativeValue", value: team.length },
     employee: team.map((m) => ({ "@id": personId(slugify(m.name)) })),

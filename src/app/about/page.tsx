@@ -95,6 +95,10 @@ export default function AboutPage() {
             description={
               <div className="space-y-4">
                 <p>
+                  {siteConfig.name} (also known as SpotVibe 360) was founded in 2026 in New Delhi by Shashank Goyal,
+                  Ujjawal Gupta and Naman Gupta.
+                </p>
+                <p>
                   {siteConfig.name} is a startup from Connaught Place, New Delhi. We shoot cafés,
                   restaurants, gyms, hostels, salons, offices and shops in 360° and publish the view on
                   their Google Maps listing, so customers can look inside before they visit.
@@ -105,7 +109,7 @@ export default function AboutPage() {
                   cities.
                 </p>
                 <p>
-                  We&apos;re three co-founders: Shashank Goyal (technical), Ujjawal Gupta (shoots) and Naman Gupta (social media).
+                  Shashank Goyal leads technology and Google Maps publishing, Ujjawal Gupta runs the shoots and Naman Gupta runs social media.
                   See our latest client work on the <Link href="/work" className="font-semibold text-mint-700 underline underline-offset-2">Shoots</Link> page.
                 </p>
               </div>

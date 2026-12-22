@@ -47,9 +47,9 @@ export const faqs: Faq[] = [
       "Yes. Besides 360° views on Google Maps, SpotVibe makes 3D walkthrough tours that let people move room to room through your space. They're priced on request.",
   },
   {
-    question: "Who runs SpotVibe?",
+    question: "Who founded SpotVibe (SpotVibe 360)?",
     answer:
-      "SpotVibe is run by three co-founders in Delhi: Shashank Goyal (technical and Google Maps publishing), Ujjawal Gupta (shoots and on-site planning) and Naman Gupta (social media). You can call or WhatsApp any of them directly from the Team page.",
+      "SpotVibe, also known as SpotVibe 360, was founded in 2026 in New Delhi by three co-founders: Shashank Goyal (technical and Google Maps publishing), Ujjawal Gupta (shoots and on-site planning) and Naman Gupta (social media). You can call or WhatsApp any of them directly from the Team page.",
   },
   {
     question: "Can I see a sample of your 360° work?",

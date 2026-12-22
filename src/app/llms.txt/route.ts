@@ -32,7 +32,7 @@ export async function GET() {
     "- Booking: reply \"Agree\" to the short agreement on WhatsApp or email; no signature needed.",
     "- Independence: SpotVibe is not part of or affiliated with Google, and does not guarantee rankings or more customers.",
     `- Tagline: ${siteConfig.tagline}`,
-    `- Team: three co-founders (${team.map((m) => m.name).join(", ")}).`,
+    `- Founders: ${siteConfig.name} (also known as SpotVibe 360) was founded in ${siteConfig.foundingYear} in New Delhi by ${team.map((m) => `${m.name} (${m.role})`).join(", ")}.`,
     "",
     "## Sample 360° photos (shot by SpotVibe, faces blurred)",
     ...samplePanoramas.map((p) => `- ${p.caption}: ${absoluteUrl(p.src)}`),
