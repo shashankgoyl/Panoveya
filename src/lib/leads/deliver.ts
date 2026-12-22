@@ -13,7 +13,8 @@ export type LeadKind =
   | "business-enquiry"
   | "photographer-application"
   | "volunteer-application"
-  | "partner-application";
+  | "partner-application"
+  | "listing-check";
 
 export type LeadField = { label: string; value: string };
 
@@ -24,7 +25,7 @@ export type Lead = {
   replyTo?: string;
   fields: LeadField[];
   /** Supabase table this lead is stored in. */
-  table: "business_enquiries" | "photographer_applications" | "partner_applications";
+  table: "business_enquiries" | "photographer_applications" | "partner_applications" | "listing_checks";
   /** Column values for the Supabase row (see supabase/schema.sql). */
   record: Record<string, string | boolean | null>;
 };

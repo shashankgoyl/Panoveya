@@ -175,6 +175,34 @@ export const partnerApplicationSchema = z.object({
 export type PartnerApplicationInput = z.input<typeof partnerApplicationSchema>;
 export type PartnerApplication = z.output<typeof partnerApplicationSchema>;
 
+export const listingCheckSchema = z.object({
+  businessName: trimmed(2, 120, "business name"),
+  mapsUrl: z
+    .string()
+    .trim()
+    .max(500, "Please keep the link under 500 characters.")
+    .refine((v) => /^https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|g\.page|maps\.google\.)/i.test(v), {
+      message: "Please paste your Google Maps link (Share → Copy link in Google Maps).",
+    }),
+  businessType: z.enum(businessTypes, { error: "Please choose your type of business." }),
+  location: trimmed(2, 120, "area or city"),
+  name: trimmed(2, 100, "name"),
+  phone,
+  email: z
+    .string()
+    .trim()
+    .max(200)
+    .optional()
+    .or(z.literal(""))
+    .refine((v) => !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), { message: "Please enter a valid email, or leave it empty." })
+    .transform((v) => v || undefined),
+  consent,
+  ...antiSpam,
+});
+
+export type ListingCheckInput = z.input<typeof listingCheckSchema>;
+export type ListingCheck = z.output<typeof listingCheckSchema>;
+
 /** Shape of every JSON response from the lead API routes. */
 export type LeadApiResponse =
   | { ok: true; message: string }

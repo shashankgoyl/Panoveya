@@ -209,3 +209,16 @@ create table if not exists public.partner_applications (
 alter table public.partner_applications enable row level security;
 revoke all on public.partner_applications from anon, authenticated;
 grant select, insert, update, delete on public.partner_applications to service_role;
+
+-- Free Google Maps listing checks (/free-listing-check form)
+create table if not exists public.listing_checks (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  business_name text not null, maps_url text not null, business_type text not null,
+  location text not null, name text not null, phone text not null, email text,
+  consent boolean not null default false, status text not null default 'new',
+  email_status text, source_page text, country text, submission_id text unique
+);
+alter table public.listing_checks enable row level security;
+revoke all on public.listing_checks from anon, authenticated;
+grant select, insert, update, delete on public.listing_checks to service_role;

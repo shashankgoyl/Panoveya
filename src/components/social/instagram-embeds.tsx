@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 type Instgrm = { Embeds: { process: () => void } };
 
@@ -9,22 +9,43 @@ type Instgrm = { Embeds: { process: () => void } };
  * the reel itself shows: no header, likes or comments, and no scrolling inside.
  */
 export function InstagramEmbeds({ permalinks }: { permalinks: string[] }) {
+  const listRef = useRef<HTMLUListElement>(null);
+
+  // Instagram's script (~1.5 MB with its videos) loads only when the reels are about to scroll into view.
   useEffect(() => {
-    const w = window as Window & { instgrm?: Instgrm };
-    if (w.instgrm) {
-      w.instgrm.Embeds.process();
+    const load = () => {
+      const w = window as Window & { instgrm?: Instgrm };
+      if (w.instgrm) {
+        w.instgrm.Embeds.process();
+        return;
+      }
+      if (document.getElementById("instagram-embed-js")) return;
+      const s = document.createElement("script");
+      s.id = "instagram-embed-js";
+      s.async = true;
+      s.src = "https://www.instagram.com/embed.js";
+      document.body.appendChild(s);
+    };
+    const el = listRef.current;
+    if (!el || !("IntersectionObserver" in window)) {
+      load();
       return;
     }
-    if (document.getElementById("instagram-embed-js")) return;
-    const s = document.createElement("script");
-    s.id = "instagram-embed-js";
-    s.async = true;
-    s.src = "https://www.instagram.com/embed.js";
-    document.body.appendChild(s);
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          load();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, [permalinks]);
 
   return (
-    <ul aria-label="Reels" className="mt-12 flex snap-x snap-mandatory items-start gap-5 overflow-x-auto pb-4">
+    <ul ref={listRef} aria-label="Reels" className="mt-12 flex snap-x snap-mandatory items-start gap-5 overflow-x-auto pb-4">
       {permalinks.map((link) => (
         // Only the video is shown: the frame is clipped above and below Instagram's
         // header and footer (profile name, likes, comments) and the black side bars.

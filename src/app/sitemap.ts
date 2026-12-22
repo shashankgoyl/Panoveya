@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { industries } from "@/content/industries";
 import { articles } from "@/content/insights";
 import { servicePages } from "@/content/services";
+import { areas } from "@/content/areas";
 import { samplePanoramas } from "@/content/samples";
 import { absoluteUrl } from "@/content/site";
 import { team } from "@/content/team";
@@ -20,6 +21,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/photographer-network", priority: 0.8 },
     { path: "/volunteer", priority: 0.7 },
     { path: "/partners", priority: 0.7 },
+    { path: "/free-listing-check", priority: 0.8 },
+    { path: "/areas", priority: 0.8 },
+    ...areas.map((a) => ({ path: `/areas/${a.slug}`, priority: 0.85 })),
     { path: "/about", priority: 0.6 },
     { path: "/insights", priority: 0.7 },
     { path: "/privacy", priority: 0.2 },
